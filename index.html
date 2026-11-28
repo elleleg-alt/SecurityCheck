@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A 90-day personal exposure playbook: find out what leaked, lock your accounts and phone number, freeze your identity, and erase your digital footprint.">
+<meta name="referrer" content="no-referrer">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>SecurityCheck Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  /* Layout: a runbook. One sticky bar; a six-stop route line across the hero for the 90 days;
+     each stop is a two-column spread (the stop on the left, its plays on the right);
+     the toolkit is drawn as seven coloured lines with every tool a station. */
+  --bg:#F2F4F9; --surface:#FFFFFF; --sunk:#E4E9F2; --rule:#CFD6E4;
+  --ink:#0E1930; --ink-2:#3C4862; --ink-3:#5A6682;
+  --accent:#F5B700; --on-accent:#0E1930;
+  --link:#1746C4; --focus:#1746C4;
+  --urgent:#B3261A; --urgent-bg:#FBE9E6; --ok:#0F6E45;
+  --flash:rgba(245,183,0,.30);
+  --band:#0E1930; --band-ink:#F2F4F9; --band-soft:#C5CEE2; --band-dim:#8E9BB8; --band-rule:#2A3656; --band-hover:#17244A;
+  --l-detect:#1B5FD9; --l-accounts:#6A3FD0; --l-phone:#B85C00; --l-money:#0F7A55; --l-erase:#C0362B; --l-private:#0A7684; --l-recover:#A62872; --on-line:#FFFFFF;
+  --font-display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1120; --surface:#121C31; --sunk:#18243D; --rule:#27344F;
+    --ink:#E9EEF8; --ink-2:#B4BFD6; --ink-3:#8A97B2;
+    --accent:#FFC42E; --on-accent:#0A1120;
+    --link:#93B5FF; --focus:#FFC42E;
+    --urgent:#FF9482; --urgent-bg:#3A1A17; --ok:#62D6A0;
+    --flash:rgba(255,196,46,.22);
+    --band:#111B33; --band-ink:#EEF2FA; --band-soft:#C0CAE0; --band-dim:#8A97B5; --band-rule:#2B3859; --band-hover:#1A2850;
+    --l-detect:#74A7FF; --l-accounts:#B49AFF; --l-phone:#FFAE57; --l-money:#55D3A2; --l-erase:#FF8E82; --l-private:#52CFDD; --l-recover:#F590C8; --on-line:#0A1120;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1120; --surface:#121C31; --sunk:#18243D; --rule:#27344F;
+  --ink:#E9EEF8; --ink-2:#B4BFD6; --ink-3:#8A97B2;
+  --accent:#FFC42E; --on-accent:#0A1120;
+  --link:#93B5FF; --focus:#FFC42E;
+  --urgent:#FF9482; --urgent-bg:#3A1A17; --ok:#62D6A0;
+  --flash:rgba(255,196,46,.22);
+  --band:#111B33; --band-ink:#EEF2FA; --band-soft:#C0CAE0; --band-dim:#8A97B5; --band-rule:#2B3859; --band-hover:#1A2850;
+  --l-detect:#74A7FF; --l-accounts:#B49AFF; --l-phone:#FFAE57; --l-money:#55D3A2; --l-erase:#FF8E82; --l-private:#52CFDD; --l-recover:#F590C8; --on-line:#0A1120;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 4.25rem)}
+a{color:var(--link);text-underline-offset:.18em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.bar :focus-visible,.hero :focus-visible{outline-color:var(--accent)}
+.wrap{max-width:70rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--font-mono)}
+
+/* ---------- bar ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--band);color:var(--band-ink);border-bottom:1px solid var(--band-rule)}
+.bar .wrap{display:flex;align-items:center;gap:1rem;min-height:3.25rem}
+.brand{font-family:var(--font-display);font-weight:800;font-stretch:112%;font-size:1.05rem;letter-spacing:-.01em;color:var(--band-ink);text-decoration:none;white-space:nowrap}
+.brand span{font-family:var(--font-mono);font-weight:400;font-stretch:100%;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--band-dim);margin-left:.55rem}
+.bar nav{display:none;gap:1.15rem;margin-left:auto}
+.bar nav a,.subnav a{color:var(--band-soft);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.bar nav a:hover,.subnav a:hover{color:var(--accent)}
+.meter{margin-left:auto;display:grid;gap:.25rem;min-width:7.5rem;text-decoration:none;color:var(--band-ink);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-align:right}
+.meter-track{display:block;height:4px;border-radius:2px;background:var(--band-rule);overflow:hidden}
+.meter-fill{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .3s ease}
+@media (min-width:68rem){ .bar nav{display:flex} .meter{margin-left:.5rem} .subnav{display:none!important} }
+
+/* ---------- hero ---------- */
+.hero{background:var(--band);color:var(--band-ink)}
+.subnav{display:flex;gap:1.1rem;overflow-x:auto;padding-block:.7rem;border-bottom:1px solid var(--band-rule);scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.hero-grid{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr);padding-block:clamp(2rem,5vw,3.75rem) 0}
+@media (min-width:58rem){ .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3.5rem;align-items:end} }
+.eyebrow{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--band-dim);margin-bottom:1rem}
+h1{font-family:var(--font-display);font-weight:800;font-stretch:118%;font-size:clamp(2.15rem,5.6vw,4.1rem);line-height:.98;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:1.125rem;line-height:1.5;color:var(--band-soft);max-width:37rem;margin-top:1.25rem}
+.trust{font-family:var(--font-mono);font-size:.8rem;color:var(--band-ink);margin-top:1.1rem;display:flex;gap:.55rem;align-items:baseline}
+.trust::before{content:"";flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);transform:translateY(-.05rem)}
+.start{border:1px solid var(--band-rule);border-radius:var(--r);overflow:hidden}
+.start h2{font-family:var(--font-mono);font-weight:600;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--band-dim);margin:0;padding:.75rem 1rem;border-bottom:1px solid var(--band-rule)}
+.start a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 1rem;color:var(--band-ink);text-decoration:none;border-bottom:1px solid var(--band-rule)}
+.start a:last-child{border-bottom:0}
+.start a:hover{background:var(--band-hover)}
+.start .to{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+.start .to::after{content:" \2192"}
+
+.route{list-style:none;margin:clamp(2.25rem,5vw,3.5rem) 0 0;padding:0 0 1.75rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.5rem}
+@media (min-width:48rem){ .route{grid-template-columns:repeat(6,minmax(0,1fr))} }
+.stop{position:relative}
+.stop::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;background:var(--band-rule)}
+.stop a{position:relative;display:grid;justify-items:start;gap:.1rem;padding-right:.75rem;text-decoration:none;color:var(--band-ink)}
+.ring{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p,0) * 1%),var(--band-dim) 0);margin-bottom:.55rem}
+.ring::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--band)}
+.stop.done .ring::after{background:var(--accent)}
+.stop.skipped .ring{background:var(--band-rule)}
+.stop .code{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--band-dim)}
+.stop .label{font-family:var(--font-display);font-weight:800;font-stretch:88%;font-size:1.3rem;line-height:1.1}
+.stop .name{font-size:.9rem;color:var(--band-soft)}
+.stop .count{font-family:var(--font-mono);font-size:.74rem;color:var(--band-dim);font-variant-numeric:tabular-nums}
+.stop a:hover .label{color:var(--accent)}
+
+/* ---------- blocks ---------- */
+.block{padding-block:clamp(2.75rem,6vw,4.5rem)}
+.block + .block{border-top:1px solid var(--rule)}
+.block-head{display:grid;gap:.6rem;margin-bottom:2rem}
+.kicker{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+h2{font-family:var(--font-display);font-weight:800;font-stretch:112%;font-size:clamp(1.6rem,3.3vw,2.4rem);line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h3{font-family:var(--font-display);font-weight:800;font-size:1.2rem;line-height:1.2;margin:0;text-wrap:balance}
+.intro{max-width:41rem;color:var(--ink-2);font-size:1.0625rem}
+.sub{margin-top:2.5rem;display:grid;gap:1rem}
+.sub > p{max-width:41rem;color:var(--ink-2)}
+
+/* five moves */
+.five{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.five li + li{border-top:1px solid var(--rule)}
+@media (min-width:58rem){ .five{grid-template-columns:repeat(5,minmax(0,1fr))} .five li + li{border-top:0;border-left:1px solid var(--rule)} }
+.five a{display:grid;gap:.3rem;align-content:start;height:100%;padding:1rem 1.1rem;text-decoration:none;color:var(--ink)}
+.five a:hover{background:var(--sunk)}
+.five .n{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-3)}
+.five .t{font-weight:700;line-height:1.3}
+.five .s{font-size:.9rem;color:var(--ink-2)}
+.five .state{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--link);margin-top:.35rem}
+.five a.done .state{color:var(--ok)}
+.five a.done .t{text-decoration:line-through;text-decoration-thickness:1px;color:var(--ink-3)}
+
+/* check */
+.two{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:58rem){ .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem} }
+.rows{list-style:none;margin:.9rem 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.rows strong{display:block;line-height:1.35}
+.rows span{display:block;color:var(--ink-2);font-size:.95rem}
+.rows a{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.04em;white-space:nowrap}
+.rows a.ext::after,.links a:not(.in)::after{content:" \2197"}
+.stale{margin-top:.9rem;font-size:.92rem;color:var(--ink-2)}
+.feature{margin-top:2.75rem;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:clamp(1.1rem,3vw,1.75rem);display:grid;gap:1rem}
+.feature-grid{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:58rem){ .feature-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem} }
+.feature-grid > div{display:grid;gap:.8rem;align-content:start;color:var(--ink-2)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;align-content:start}
+.notes li{padding-left:1.1rem;position:relative;color:var(--ink-2)}
+.notes li::before{content:"";position:absolute;left:0;top:.6em;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
+.notes strong{color:var(--ink)}
+.then{padding-top:1rem;border-top:1px solid var(--rule)}
+.fieldnote{margin-top:1.5rem;border:1.5px dashed var(--ink-3);border-radius:var(--r);padding:1.1rem 1.25rem;display:grid;gap:.5rem}
+.fieldnote p:not(.kicker){max-width:48rem;color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.95rem}
+.links a{font-weight:600}
+
+.table-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.95rem}
+th{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--ink-3);padding:.7rem .9rem;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td strong{white-space:nowrap}
+td.num{font-family:var(--font-mono);font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums;user-select:all}
+
+/* ---------- plan ---------- */
+.phase{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);padding-block:2.25rem;border-top:1px solid var(--rule)}
+@media (min-width:58rem){ .phase{grid-template-columns:17rem minmax(0,1fr);gap:3.25rem} .phase-head{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4.5rem)} }
+.phase-head{display:grid;gap:.55rem;align-self:start;align-content:start}
+.phase-code{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.12em;color:var(--ink-3)}
+.phase-label{display:block;font-family:var(--font-display);font-weight:800;font-stretch:78%;font-size:clamp(2.75rem,7vw,4rem);line-height:.88;letter-spacing:-.01em}
+.phase-name{display:block;font-family:var(--font-display);font-weight:700;font-stretch:105%;font-size:1.2rem;margin-top:.5rem}
+.phase-outcome{color:var(--ink-2);font-size:.96rem}
+.phase-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.phase-bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.phase-bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s ease}
+.linkbtn{font:inherit;font-size:.92rem;color:var(--link);background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.18em;cursor:pointer;justify-self:start}
+.skipped-note{color:var(--ink-2);padding:1rem 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.plays{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.play{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;padding:1.05rem .5rem 1.05rem 0;border-bottom:1px solid var(--rule)}
+.play input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:1.6rem;height:1.6rem;margin:.05rem 0 0;border:2px solid var(--ink-3);border-radius:.45rem;background:var(--surface);display:grid;place-content:center;cursor:pointer;flex:none}
+.play input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
+.play input[type="checkbox"]:checked::after{content:"";width:.75rem;height:.42rem;border-left:2.5px solid var(--on-accent);border-bottom:2.5px solid var(--on-accent);transform:translateY(-1px) rotate(-45deg)}
+.play-title{display:block;font-weight:700;font-size:1.0625rem;line-height:1.35;cursor:pointer}
+.play.done .play-title{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.play-why{margin:.25rem 0 .6rem;color:var(--ink-2);max-width:43rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:.12rem .55rem;border:1px solid var(--rule);border-radius:99px;color:var(--ink-2);background:var(--surface)}
+.chip i{width:.55rem;height:.55rem;border-radius:50%;background:var(--lc,var(--ink-3))}
+.chip.urgent{border-color:var(--urgent);color:var(--urgent);background:var(--urgent-bg)}
+details.how{margin-top:.65rem}
+details.how summary{width:fit-content;cursor:pointer;color:var(--link);font-weight:600;font-size:.95rem}
+details.how ol{margin:.6rem 0 0;padding-left:1.3rem;display:grid;gap:.4rem;max-width:43rem}
+details.how .links{margin-top:.75rem}
+.play.flash{animation:flash 1.8s ease-out}
+@keyframes flash{from{background:var(--flash)}to{background:transparent}}
+@media (prefers-reduced-motion: reduce){ .play.flash{animation:none;outline:2px solid var(--accent)} .meter-fill,.phase-bar span{transition:none} }
+
+[data-layer="detect"]{--lc:var(--l-detect)} [data-layer="accounts"]{--lc:var(--l-accounts)} [data-layer="phone"]{--lc:var(--l-phone)}
+[data-layer="money"]{--lc:var(--l-money)} [data-layer="erase"]{--lc:var(--l-erase)} [data-layer="private"]{--lc:var(--l-private)} [data-layer="recover"]{--lc:var(--l-recover)}
+
+/* ---------- phone ---------- */
+.facts{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:48rem){ .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem} }
+.facts > div{display:grid;gap:.4rem;align-content:start;padding-top:.9rem;border-top:1.5px solid var(--ink)}
+.facts p{color:var(--ink-2)}
+.moves{list-style:none;margin:2.75rem 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);row-gap:1.75rem}
+@media (min-width:40rem){ .moves{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:64rem){ .moves{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.move{position:relative;display:grid;gap:.35rem;align-content:start;padding-right:1.25rem}
+.move::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--lc)}
+.move > .dot{position:relative;width:22px;height:22px;border-radius:50%;border:4px solid var(--lc);background:var(--bg);margin-bottom:.5rem}
+.move.done > .dot{background:var(--lc)}
+.move-n{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.move > p:not(.move-n){color:var(--ink-2);font-size:.95rem}
+.move ul{list-style:none;margin:.35rem 0 0;padding:0;display:grid;gap:.35rem;font-size:.93rem}
+.move ul a.done{color:var(--ink-3);text-decoration:line-through}
+
+/* ---------- spyware ---------- */
+.cols{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr);margin-top:2.75rem}
+@media (min-width:58rem){ .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem} }
+.cols > div{display:grid;gap:.9rem;align-content:start}
+.ranked{margin:0;padding:0;list-style:none;counter-reset:r;border-top:1.5px solid var(--ink)}
+.ranked li{counter-increment:r;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.25rem;padding:.8rem 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.ranked li::before{content:counter(r);font-family:var(--font-mono);font-size:.8rem;color:var(--ink-3);padding-top:.15rem}
+.ranked strong{color:var(--ink)}
+.plain{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.plain li{padding:.8rem 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.plain strong{color:var(--ink)}
+
+/* ---------- map ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;justify-content:space-between;padding:.9rem 1.1rem;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surface);margin-bottom:1rem}
+.toolbar p{flex:1 1 20rem;min-width:0}
+.toolbar label{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.toolbar input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.line{padding-block:1.6rem;border-bottom:1px solid var(--rule)}
+.line-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-bottom:1.1rem}
+.bullet{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:inline-grid;place-items:center;background:var(--lc);color:var(--on-line);font-family:var(--font-display);font-weight:800;font-size:1rem}
+.line-name{font-size:1.3rem}
+.line-blurb{color:var(--ink-2);flex:1 1 100%;min-width:0}
+@media (min-width:40rem){ .line-blurb{flex-basis:14rem} }
+.line-count{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;color:var(--ink-3);white-space:nowrap}
+.line.gap .line-count{color:var(--urgent)}
+.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));row-gap:1.1rem}
+.station{position:relative;min-width:0}
+.station::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--lc)}
+.station button{position:relative;display:grid;justify-items:center;align-content:start;gap:.3rem;width:100%;padding:0 .35rem .2rem;background:none;border:0;border-radius:6px;font:inherit;color:var(--ink);text-align:center;cursor:pointer}
+.station .dot{width:22px;height:22px;border-radius:50%;border:4px solid var(--lc);background:var(--bg);transition:transform .15s ease}
+.station.mine .dot{background:var(--lc)}
+.station button:hover .dot{transform:scale(1.15)}
+.station button[aria-expanded="true"] .dot{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
+.station .nm{font-size:.88rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.station .cost{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.free-only .station[data-cost="paid"]{display:none}
+.detail{margin-top:1.1rem;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:1.1rem 1.2rem;display:grid;gap:.8rem}
+.detail h4{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.2rem}
+.detail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1rem}
+.detail dt{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:.28rem;white-space:nowrap}
+.detail dd{margin:0;max-width:44rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:.95rem;line-height:1.2;padding:.55rem .95rem;border-radius:.5rem;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(.95);background:var(--accent)}
+.btn.small{font-size:.82rem;padding:.3rem .6rem;font-weight:600}
+
+/* ---------- log ---------- */
+.log-form{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));align-items:end;margin-bottom:1.25rem}
+.log-form label{display:grid;gap:.3rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);min-width:0}
+.log-form input,.log-form select,td select{font:inherit;font-family:var(--font-body);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink-3);border-radius:.5rem;padding:.5rem .65rem;width:100%;min-width:0}
+td select{font-size:.92rem;padding:.3rem .45rem;width:auto}
+.log-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center;justify-content:space-between;margin-top:.9rem;color:var(--ink-2);font-size:.92rem}
+.log-meta p{flex:1 1 18rem;min-width:0}
+tr.example td{color:var(--ink-3);font-style:italic}
+td .due{color:var(--urgent);font-weight:700}
+#log-out{width:100%;min-height:7rem;margin-top:.9rem;font-family:var(--font-mono);font-size:.82rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink-3);border-radius:.5rem;padding:.6rem}
+
+/* ---------- answers + footer ---------- */
+.qa{display:grid;gap:2rem 3.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:58rem){ .qa{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.qa > div{display:grid;gap:.45rem;align-content:start;padding-top:.9rem;border-top:1.5px solid var(--ink)}
+.qa p{color:var(--ink-2)}
+footer{background:var(--band);color:var(--band-soft)}
+footer .wrap{padding-block:clamp(2.5rem,6vw,4rem);display:grid;gap:1.5rem}
+.close{font-family:var(--font-display);font-weight:800;font-stretch:112%;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.08;letter-spacing:-.015em;color:var(--band-ink);max-width:36rem;text-wrap:balance}
+.close em{font-style:normal;color:var(--accent)}
+.fine{display:grid;gap:.6rem;max-width:46rem;font-size:.92rem}
+footer a{color:var(--band-ink)}
+footer .btn{background:transparent;border-color:var(--band-dim);color:var(--band-ink);justify-self:start}
+footer .btn:hover{background:var(--band-hover)}
+footer :focus-visible{outline-color:var(--accent)}
+noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);color:var(--urgent)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">SecurityCheck<span>Playbook</span></a>
+    <nav aria-label="Sections">
+      <a href="#check">Check</a><a href="#plan">Plan</a><a href="#phone">Phone</a><a href="#spyware">Spyware</a><a href="#clear">Clear your name</a><a href="#map">Tool map</a><a href="#log">Log</a><a href="#answers">Answers</a>
+    </nav>
+    <a class="meter" href="#plan" aria-label="Your progress. Go to the plan."><span id="meter-text">0 of 39 plays</span><span class="meter-track"><span class="meter-fill" id="meter-fill"></span></span></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <nav class="subnav" aria-label="Sections">
+      <a href="#check">Check</a><a href="#plan">Plan</a><a href="#phone">Phone</a><a href="#spyware">Spyware</a><a href="#clear">Clear your name</a><a href="#map">Tool map</a><a href="#log">Log</a><a href="#answers">Answers</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Personal exposure playbook · reviewed November 2026</p>
+        <h1>Find what's exposed. Shut it down, <em>in order.</em></h1>
+        <p class="lede">Most people learn they've been breached from a charge they didn't make or a text they didn't expect. By then their data has often been circulating for months. Americans reported nearly $16 billion in fraud losses in 2025. This playbook gives you the order of operations: the first hour, the first day, and the next 90 days, with the right tool at each step.</p>
+        <p class="trust">No sign-up. Nothing you tick or type leaves this browser.</p>
+      </div>
+      <nav class="start" aria-label="Start where you are">
+        <h2>Start where you are</h2>
+        <a href="#t-h1"><span>Something is wrong right now</span><span class="to">Hour 1</span></a>
+        <a href="#t-d1"><span>I got a breach notice</span><span class="to">Day 1</span></a>
+        <a href="#clear"><span>Someone used my identity</span><span class="to">Clear your name</span></a>
+        <a href="#phone"><span>My number is everywhere</span><span class="to">Phone play</span></a>
+        <a href="#five"><span>Nothing's wrong. I want to get ahead of it.</span><span class="to">Five moves</span></a>
+      </nav>
+    </div>
+    <ol class="route" id="route" aria-label="The 90-day route"></ol>
+  </div>
+</section>
+
+<main>
+<noscript><div class="wrap"><p>This playbook needs JavaScript to show the plan, the tool map, and your progress.</p></div></noscript>
+
+<section class="block" id="five">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">Short on time</p>
+      <h2>Five moves cover most of the risk</h2>
+      <p class="intro">If you do nothing else this week, do these. Each one closes a door attackers use every day, and every one is free.</p>
+    </header>
+    <ol class="five" id="five-list"></ol>
+  </div>
+</section>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">Step zero</p>
+      <h2>First, find out what's already out there</h2>
+      <p class="intro">Two questions decide where you start. Is something wrong right now? And what do the breach databases already hold on you? Both take about ten minutes to answer.</p>
+    </header>
+
+    <div class="two">
+      <div>
+        <h3>Signs you're compromised</h3>
+        <ul class="rows">
+          <li><div><strong>Password resets or sign-in codes you didn't request</strong><span>Someone has your password and is working on the second factor.</span></div><a href="#task-h1-email">Hour 1</a></li>
+          <li><div><strong>Your phone drops to No Service or SOS for no reason</strong><span>Possible SIM swap. Your text codes may be going to someone else.</span></div><a href="#task-h1-carrier">Hour 1</a></li>
+          <li><div><strong>Friends get messages you didn't send</strong><span>An account, or a signed-in session, is in someone else's hands.</span></div><a href="#task-h1-email">Hour 1</a></li>
+          <li><div><strong>Charges, accounts, or credit checks you don't recognize</strong><span>Your identity is being used.</span></div><a href="#clear">Clear your name</a></li>
+          <li><div><strong>The IRS says a return was already filed</strong><span>Tax identity theft.</span></div><a href="#task-cn-tax">Clear your name</a></li>
+          <li><div><strong>A breach notice from a company</strong><span>Your data left their systems. That isn't yet proof of misuse.</span></div><a href="#t-d1">Day 1</a></li>
+          <li><div><strong>Apple or Google warns you of a state-backed or mercenary spyware attack</strong><span>Rare and serious. Don't ignore it, and don't wipe the phone.</span></div><a href="#spyware">Spyware</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Four safe checks</h3>
+        <ul class="rows">
+          <li><div><strong>Have I Been Pwned</strong><span>The reference breach database. Enter an email address and see every known breach it appears in. Free.</span></div><a class="ext" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Open</a></li>
+          <li><div><strong>Pentester</strong><span>Founded by ethical hacker Ryan Montgomery. The free check covers breach exposure, leaked passwords, and exposed personal data. Paid plans add monitoring.</span></div><a class="ext" href="https://pentester.com/checker/" target="_blank" rel="noopener noreferrer">Open</a></li>
+          <li><div><strong>Mozilla Monitor</strong><span>Free breach alerts for up to 20 email addresses.</span></div><a class="ext" href="https://monitor.mozilla.org/" target="_blank" rel="noopener noreferrer">Open</a></li>
+          <li><div><strong>Your own account activity</strong><span>Google, Microsoft, and Apple each list the devices signed in to your account right now.</span></div><a class="ext" href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Google</a></li>
+        </ul>
+        <p class="stale">Google retired its Dark Web Report in February 2026. A guide that still sends you there is out of date.</p>
+      </div>
+    </div>
+
+    <article class="feature" id="npd">
+      <p class="kicker">The breach to check by name</p>
+      <h3>National Public Data: was your Social Security number in it?</h3>
+      <div class="feature-grid">
+        <div>
+          <p>In August 2024, about 2.9 billion records from the background-check firm National Public Data leaked online: names, Social Security numbers, address histories, and phone numbers. The records aren't tied to email addresses, so an email-based breach check can miss you.</p>
+          <p>Pentester runs a free lookup that searches the leaked dataset by first name, last name, state, and birth year. Sensitive values stay masked until you verify it's you. The form also has an email field, so use an alias if you've set one up. New Jersey records aren't shown on the public page because of state privacy law.</p>
+          <p class="links"><a href="https://pentester.com/npd" target="_blank" rel="noopener noreferrer">Open the NPD breach check</a><a href="https://haveibeenpwned.com/Breach/NationalPublicData" target="_blank" rel="noopener noreferrer">How Have I Been Pwned lists this breach</a></p>
+        </div>
+        <ul class="notes">
+          <li><strong>It never needs your full SSN.</strong> A breach checker that asks you to type one is a scam. Close the tab.</li>
+          <li><strong>A match is common, and messy.</strong> Most people appear several times, next to namesakes and old addresses. Much of the data is out of date.</li>
+          <li><strong>No match covers one dataset.</strong> Your details can still sit in other breaches and broker files.</li>
+          <li><strong>Search your own name.</strong> For family, sit down and run it with them.</li>
+        </ul>
+      </div>
+      <p class="then">Found yourself? Treat your SSN as public. <a href="#task-w1-freeze">Freeze your credit</a>, <a href="#task-w1-irs">get an IRS IP PIN</a>, and expect scam calls that quote your real address.</p>
+    </article>
+
+    <div class="fieldnote">
+      <p class="kicker">Field note</p>
+      <h3>You don't need to go to the dark web</h3>
+      <p>Stolen data moves through criminal forums, marketplaces, and Telegram channels that sell access, plant malware, and vanish every few months. Visiting them tells you nothing a breach service can't, and buying your own data pays the people who stole it. The checks above index the same dumps and report back safely. That's how professionals check, too.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Think like the attacker</h3>
+      <p>A penetration tester asks one question: what's the cheapest way in? For most people it's one of these six. Each has a play that closes it.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Way in</th><th>How it works</th><th>The play that closes it</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Credential stuffing</strong></td><td>They try your leaked password on every other site you use.</td><td><a href="#task-d1-manager">A password manager and unique passwords</a></td></tr>
+            <tr><td><strong>Infostealer malware</strong></td><td>A fake download copies the saved passwords and login cookies out of your browser.</td><td><a href="#task-d1-clean">Scan first, then change passwords</a></td></tr>
+            <tr><td><strong>Phishing</strong></td><td>A look-alike login page collects your password and your text code.</td><td><a href="#task-d1-mfa">Passkeys, which only work on the real site</a></td></tr>
+            <tr><td><strong>SIM swap</strong></td><td>They talk your carrier into moving your number, then reset your accounts by text.</td><td><a href="#task-d1-sim">A carrier lock, and no SMS codes</a></td></tr>
+            <tr><td><strong>New-account fraud</strong></td><td>Your SSN and birth date from a breach open credit in your name.</td><td><a href="#task-w1-freeze">Credit freezes and an IRS IP PIN</a></td></tr>
+            <tr><td><strong>Pretexting</strong></td><td>Your address, relatives, and phone from people-search sites make an impersonator convincing.</td><td><a href="#task-d30-brokers">Broker opt-outs and a second number</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="plan">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">The 90-day plan</p>
+      <h2>Six stops. One direction.</h2>
+      <p class="intro">The order matters. Lock the accounts that reset everything else. Freeze what can be opened in your name. Erase what strangers can find. Then stop handing out the real thing. Tick each play as you finish it.</p>
+    </header>
+    <div id="phases"></div>
+  </div>
+</section>
+
+<section class="block" id="phone" data-layer="phone">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">The phone-number play</p>
+      <h2>Your phone number is a master key</h2>
+      <p class="intro">You can rotate a password in a minute. Your number stays with you for years, and it's wired into everything. Five moves take that power back.</p>
+    </header>
+    <div class="facts">
+      <div><h3>It resets your accounts</h3><p>Text codes and account recovery both route through it. Whoever controls the number can walk into your email and bank.</p></div>
+      <div><h3>It links your records</h3><p>Breach dumps and broker files use it as the key that joins your name, addresses, and accounts into one profile.</p></div>
+      <div><h3>It's how they reach you</h3><p>Scam calls, phishing texts, and phone spyware all need the number first.</p></div>
+    </div>
+    <ol class="moves" id="moves"></ol>
+
+    <div class="sub">
+      <h3>The carrier locks, by name</h3>
+      <p>These are free and take minutes. Menu names move around, so search the app for the feature name if the path has changed. Your carrier will never call or text asking you to turn a lock off.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Carrier</th><th>Blocks SIM changes</th><th>Blocks number transfers</th><th>Where</th><th>Support line</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AT&amp;T</strong></td><td colspan="2">Wireless Account Lock covers both</td><td>myAT&amp;T app: Services, Mobile Security</td><td class="num">800-331-0500</td></tr>
+            <tr><td><strong>Verizon</strong></td><td>SIM Protection</td><td>Number Lock</td><td>My Verizon app: account security settings</td><td class="num">800-922-0204</td></tr>
+            <tr><td><strong>T-Mobile</strong></td><td>SIM Protection</td><td>Port-Out Protection</td><td>Account: Profile, Privacy and Notifications</td><td class="num">800-937-8997</td></tr>
+            <tr><td><strong>Other carriers</strong></td><td>Ask for a SIM lock</td><td>Ask for a port-out PIN or number lock</td><td>Account security settings, or call support</td><td>On your bill</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="spyware">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">Pegasus and phone spyware</p>
+      <h2>When the phone itself is the target</h2>
+      <p class="intro">Pegasus is spyware built by NSO Group and sold to governments. Once it's on a phone it can read messages, including encrypted ones, and switch on the microphone, camera, and location. Some attacks are zero-click: the exploit arrives through a message or call to your number or Apple account, and you never tap anything.</p>
+    </header>
+    <div class="facts">
+      <div><h3>Who it's aimed at</h3><p>Journalists, activists, lawyers, officials, executives, and the people close to them. Each deployment costs a government real money, so it isn't used for mass fraud. If that list doesn't describe you, SIM swaps, phishing, and stalkerware are far more likely, and the plan above covers them.</p></div>
+      <div><h3>What you'd notice</h3><p>Usually nothing. Apple sends a threat notification by email and iMessage, and shows it at the top of account.apple.com, when it believes someone was individually targeted. Google sends its own government-backed attack warnings. Battery drain and heat are not reliable signs.</p></div>
+      <div><h3>Why your number matters</h3><p>Your phone number and Apple account are the delivery address. The fewer people and databases that hold your real number, the fewer ways there are to aim an exploit at you. The phone-number play is your first layer here too.</p></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Defenses, strongest first</h3>
+        <ol class="ranked">
+          <li><span><strong>Update the day a patch lands.</strong> Turn on automatic updates. Spyware lives on flaws that haven't been patched yet.</span></li>
+          <li><span><strong>Restart your phone at least once a week.</strong> Many implants don't survive a reboot. The NSA recommends the habit.</span></li>
+          <li><span><strong>iPhone: turn on Lockdown Mode.</strong> Settings, Privacy &amp; Security, Lockdown Mode. It blocks the attachments, link previews, and web features these exploits ride on. Apple has said it knows of no successful mercenary spyware attack on a device with Lockdown Mode on.</span></li>
+          <li><span><strong>Android: turn on Advanced Protection.</strong> Settings, Security &amp; privacy, Advanced Protection, on Android 16 or later.</span></li>
+          <li><span><strong>Keep your real number private.</strong> Hand out a <a href="#task-d60-number">second number</a> in public and share a Signal username with new contacts.</span></li>
+        </ol>
+        <p class="links"><a href="https://support.apple.com/en-us/105120" target="_blank" rel="noopener noreferrer">Apple: about Lockdown Mode</a><a href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple: threat notifications</a></p>
+      </div>
+      <div>
+        <h3>If you think you're targeted</h3>
+        <ul class="plain">
+          <li><strong>Don't wipe the phone yet.</strong> Stop using it for anything sensitive and reach out from a different device. Investigators need the evidence.</li>
+          <li><strong>Access Now Digital Security Helpline.</strong> Free, around the clock, for journalists, activists, and civil society. Apple points notified users here.</li>
+          <li><strong>Amnesty International Security Lab.</strong> Forensic help for civil society. It also publishes MVT, a free command-line toolkit that checks a phone backup for known traces.</li>
+          <li><strong>iVerify.</strong> A paid app that scans for known indicators. A clean scan can't prove a phone is clean.</li>
+          <li><strong>More likely: stalkerware.</strong> For most people, phone spyware means a tracking app installed by someone who had the phone in hand. The Coalition Against Stalkerware lists detection steps and support groups. Contact them from a device that person can't reach.</li>
+        </ul>
+        <p class="links"><a href="https://www.accessnow.org/help/" target="_blank" rel="noopener noreferrer">Access Now helpline</a><a href="https://securitylab.amnesty.org/get-help/" target="_blank" rel="noopener noreferrer">Amnesty Security Lab</a><a href="https://docs.mvt.re/" target="_blank" rel="noopener noreferrer">MVT</a><a href="https://iverify.io/" target="_blank" rel="noopener noreferrer">iVerify</a><a href="https://stopstalkerware.org/" target="_blank" rel="noopener noreferrer">Coalition Against Stalkerware</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="clear">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">If your identity was used</p>
+      <h2>Clear your name</h2>
+      <p class="intro">Someone opened an account, filed a return, or posted as you. The law is on your side here, and the process is paperwork you can finish. Work these in order. <span class="mono" id="branch-count"></span></p>
+    </header>
+    <ul class="plays" id="branch"></ul>
+  </div>
+</section>
+
+<section class="block" id="map">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">The tool map</p>
+      <h2>Seven lines of defense, every tool a station</h2>
+      <p class="intro">This is your second brain for the toolkit. Each line is a job. Each station is a tool that does it, with what it costs and what it won't do. Select a station to read it. Mark the ones you use and the map shows where you have no coverage.</p>
+    </header>
+    <div class="toolbar">
+      <p id="stack-summary" aria-live="polite"></p>
+      <label for="free-only"><input type="checkbox" id="free-only"> Hide paid-only tools</label>
+    </div>
+    <div id="lines"></div>
+  </div>
+</section>
+
+<section class="block" id="log">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">Removal log</p>
+      <h2>Track every listing until it stays gone</h2>
+      <p class="intro">Record each site that exposes you, when you asked for removal, and when to look again. Listings return, so the re-check date lands 45 days after your request. Keep passwords and ID numbers out of this log.</p>
+    </header>
+    <form class="log-form" id="log-form">
+      <label for="log-site">Site<input id="log-site" name="site" required maxlength="80" autocomplete="off" placeholder="Site name"></label>
+      <label for="log-exposed">What's exposed<input id="log-exposed" name="exposed" maxlength="120" autocomplete="off" placeholder="Address, phone, relatives"></label>
+      <label for="log-date">Removal requested<input id="log-date" name="date" type="date"></label>
+      <label for="log-status">Status<select id="log-status" name="status"><option>Found</option><option selected>Requested</option><option>Removed</option><option>Came back</option></select></label>
+      <button class="btn primary" type="submit">Add to log</button>
+    </form>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Site</th><th>What's exposed</th><th>Requested</th><th>Re-check</th><th>Status</th><th><span class="mono">Remove</span></th></tr></thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </div>
+    <div class="log-meta">
+      <p id="log-status-line" aria-live="polite"></p>
+      <button class="btn" type="button" id="log-copy">Copy log as text</button>
+    </div>
+    <textarea id="log-out" hidden readonly aria-label="Your removal log as text"></textarea>
+  </div>
+</section>
+
+<section class="block" id="answers">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="kicker">Straight answers</p>
+      <h2>What people ask before they start</h2>
+    </header>
+    <div class="qa">
+      <div><h3>Is DuckDuckGo the answer?</h3><p>It's one layer. DuckDuckGo keeps your searches and browsing from being profiled, and its free Email Protection gives you aliases. It doesn't remove data that's already out, and it doesn't tell you about breaches. Its paid subscription adds a VPN and, for US subscribers on desktop, data-broker removal. Use it at Day 60 to stop new exposure. The earlier stops deal with what already leaked.</p></div>
+      <div><h3>Is Cloaked worth paying for?</h3><p>Cloaked bundles phone and email aliases, data-broker removal, and monitoring in one app. The bundle is the product. You can assemble the same coverage from Google Voice, a free alias service, and a budget removal service for less money and more setup. If you pick it, test the phone aliases on the accounts you care about before you rely on them.</p></div>
+      <div><h3>Should I worry about Pegasus?</h3><p>If you're a journalist, activist, official, or executive, yes, and Lockdown Mode is where you start. For everyone else it's the wrong fear. The attacks that empty accounts are SIM swaps, reused passwords, and phishing. Run those plays first.</p></div>
+      <div><h3>Do I need a paid identity-theft plan?</h3><p>The free steps do the preventing: freezes, the IRS IP PIN, and a second factor on your email. Paid plans add alerts, insurance, and a caseworker after something goes wrong. Check what your bank, employer, or insurer already gives you before you buy.</p></div>
+      <div><h3>Will a VPN protect me?</h3><p>From a nosy network, yes. A VPN hides your browsing from your internet provider and public Wi-Fi, and your IP address from the sites you visit. It does nothing about breaches, phishing, SIM swaps, or data brokers, which is where most identity theft starts.</p></div>
+      <div><h3>How much of this costs money?</h3><p>Almost none. Every play from Hour 1 through Week 1 has a free route. The paid options are conveniences: a removal service, a second-number app, a VPN, hardware keys. Start free, and pay only where your time is worth more than the fee.</p></div>
+      <div><h3>Can I erase myself completely?</h3><p>No. Public records refill broker databases, and a breach can't be recalled. The goal is to be expensive to target: no reused passwords, nothing unfrozen, little to find. Ninety days gets you there. The quarterly cadence keeps you there.</p></div>
+      <div><h3>Is this a penetration test?</h3><p>A penetration test is an authorized attack on systems you own, run under a written scope. This is the personal version: you assess your own exposure the way an attacker would, then close what you find. Check only accounts, numbers, and addresses that are yours, or that the owner asked you to check.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="close">Your exposure is a to-do list. <em>Start with the next unchecked play.</em></p>
+    <div class="fine">
+      <p>Built for US residents. Credit bureaus, the IRS, and the FTC have different counterparts elsewhere. Tools are listed as examples, with no sponsorship or affiliate links. Confirm current pricing and features before you buy. This is general guidance, and it doesn't replace a lawyer or a forensic examiner when the stakes call for one.</p>
+      <p>Sources for the facts that changed recently: <a href="https://support.google.com/websearch/answer/16767242" target="_blank" rel="noopener noreferrer">Google on retiring Dark Web Report</a>, <a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down" target="_blank" rel="noopener noreferrer">Mozilla on Monitor Plus</a>, <a href="https://privacy.ca.gov/drop/" target="_blank" rel="noopener noreferrer">California DROP</a>, <a href="https://innovation.consumerreports.org/new-report-data-defense-evaluating-people-search-site-removal-services/" target="_blank" rel="noopener noreferrer">Consumer Reports on removal services</a>, <a href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple on mercenary spyware</a>. Fraud-loss figure: FTC Consumer Sentinel data for 2025.</p>
+      <p>Your ticks, your stack, and your log are saved in this browser only. Clearing site data erases them.</p>
+    </div>
+    <button class="btn" type="button" id="reset">Reset my progress</button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- data ---------------- */
+  const PHASES = [
+    { id: 'h1',  code: 'T+1h',  label: 'Hour 1',  name: 'Contain',          skippable: true,
+      outcome: 'Only if something is wrong right now. The attacker loses access faster than they can use it.' },
+    { id: 'd1',  code: 'T+24h', label: 'Day 1',   name: 'Lock the core',
+      outcome: 'Your five most important accounts sit behind unique passwords and a second factor that isn\'t a text message.' },
+    { id: 'w1',  code: 'T+7d',  label: 'Week 1',  name: 'Freeze and harden',
+      outcome: 'Nobody can open credit, file taxes, or claim benefits in your name.' },
+    { id: 'd30', code: 'T+30d', label: 'Day 30',  name: 'Erase',
+      outcome: 'A stranger searching your name or number finds far less.' },
+    { id: 'd60', code: 'T+60d', label: 'Day 60',  name: 'Replace',
+      outcome: 'New signups get an alias. Your real number and email stop spreading.' },
+    { id: 'd90', code: 'T+90d', label: 'Day 90',  name: 'Sustain',
+      outcome: 'Protection runs on a calendar. You know what changed, and you can prove it.' }
+  ];
+
+  const LAYERS = [
+    { id: 'detect',   code: 'D', name: 'Detect',             blurb: 'Know when your data leaks, and what leaked.' },
+    { id: 'accounts', code: 'A', name: 'Accounts & devices', blurb: 'Unique passwords, strong second factors, hardened phones.' },
+    { id: 'phone',    code: 'P', name: 'Phone number',       blurb: 'Lock it, hide it, replace it.' },
+    { id: 'money',    code: 'M', name: 'Money & identity',   blurb: 'Freezes, PINs, and government accounts claimed by you.' },
+    { id: 'erase',    code: 'E', name: 'Erase',              blurb: 'Pull your details out of brokers and search results.' },
+    { id: 'private',  code: 'S', name: 'Stay private',       blurb: 'Search, browse, email, and message without feeding trackers.' },
+    { id: 'recover',  code: 'R', name: 'Recover',            blurb: 'Report, dispute, restore, and get expert help.' }
+  ];
+
+  const PLAYS = [
+    /* ---- Hour 1 ---- */
+    { id: 'h1-device', phase: 'h1', layer: 'accounts', time: '5 min', cost: 'Free', urgent: true,
+      title: 'Move to a device you trust',
+      why: 'If malware is on your phone or laptop, every new password you type there goes straight to the attacker.',
+      how: ['Use a different phone, tablet, or computer for the next steps.', 'No second device? Borrow one from family. Avoid public computers.', 'Take the suspect device off Wi-Fi and mobile data until you scan it on Day 1.'] },
+    { id: 'h1-email', phase: 'h1', layer: 'accounts', time: '15 min', cost: 'Free', urgent: true,
+      title: 'Take back your primary email',
+      why: 'Email resets every other account. Whoever holds it holds everything.',
+      how: ['Change the password to a long one you have never used anywhere.', 'Sign out of all other sessions and devices.', 'Check forwarding rules, filters, and delegates. Attackers add these to keep reading your mail after the password changes.', 'Confirm the recovery email and recovery phone are yours.'],
+      links: [{ t: 'Google Security Checkup', u: 'https://myaccount.google.com/security-checkup' }, { t: 'Microsoft account security', u: 'https://account.microsoft.com/security' }, { t: 'Apple Account', u: 'https://account.apple.com/' }] },
+    { id: 'h1-carrier', phase: 'h1', layer: 'phone', time: '20 min', cost: 'Free', urgent: true,
+      title: 'Call your carrier if your phone lost service',
+      why: 'A sudden No Service or SOS can mean someone moved your number to their SIM. Every text code now goes to them.',
+      how: ['Call from another phone, or walk into a store with ID.', 'Say: “I believe my number was SIM-swapped or ported without my permission.”', 'Ask them to restore the line, then add a SIM lock and a port-out lock.', 'Change your carrier account password and PIN.'],
+      links: [{ t: 'Carrier support lines', u: '#phone', internal: true }] },
+    { id: 'h1-bank', phase: 'h1', layer: 'money', time: '20 min', cost: 'Free', urgent: true,
+      title: 'Call your bank and card issuers',
+      why: 'Fraud windows are short. Federal rules limit your debit-card losses most when you report within two business days.',
+      how: ['Use the number on the back of the card. Never one from a text or email.', 'Freeze or replace any card that was exposed.', 'Dispute every charge you don\'t recognize.', 'Turn on an alert for every transaction.'] },
+    { id: 'h1-evidence', phase: 'h1', layer: 'recover', time: '10 min', cost: 'Free',
+      title: 'Write down what you see',
+      why: 'Reports, disputes, and insurance claims all ask for dates, amounts, and screenshots. Memory fades within a week.',
+      how: ['Screenshot suspicious emails, texts, charges, and login alerts.', 'Note the date and time you noticed each one.', 'Keep everything in one folder. You\'ll use it at IdentityTheft.gov.'] },
+
+    /* ---- Day 1 ---- */
+    { id: 'd1-scan', phase: 'd1', layer: 'detect', time: '15 min', cost: 'Free',
+      title: 'Run the breach checks',
+      why: 'You can\'t fix what you can\'t see. These services search the leaked data criminals trade, so you don\'t have to.',
+      how: ['Search each of your email addresses at Have I Been Pwned.', 'Run Pentester\'s free breach check for a second opinion.', 'Sign up for Mozilla Monitor alerts on every address you use.', 'List every breached account. Those passwords change first.'],
+      links: [{ t: 'Have I Been Pwned', u: 'https://haveibeenpwned.com/' }, { t: 'Pentester breach check', u: 'https://pentester.com/checker/' }, { t: 'Mozilla Monitor', u: 'https://monitor.mozilla.org/' }] },
+    { id: 'd1-npd', phase: 'd1', layer: 'detect', time: '5 min', cost: 'Free',
+      title: 'Check the National Public Data breach by name',
+      why: 'That 2024 leak held names, Social Security numbers, and address histories. It isn\'t searchable by email, so the checks above can miss it.',
+      how: ['Open Pentester\'s NPD breach check and search your first name, last name, state, and birth year.', 'It never needs your full SSN. Leave any site that asks for one.', 'Found yourself? Move the Week 1 freezes to today.'],
+      links: [{ t: 'NPD breach check', u: 'https://pentester.com/npd' }, { t: 'Why this breach matters', u: '#npd', internal: true }] },
+    { id: 'd1-clean', phase: 'd1', layer: 'accounts', time: '30 min', cost: 'Free',
+      title: 'Scan your devices before you change passwords',
+      why: 'Infostealer malware copies saved passwords and login cookies. Change passwords on an infected device and you hand over the new ones.',
+      how: ['Install pending operating system and browser updates.', 'Windows: run a Microsoft Defender Offline scan. Mac or Windows: run a Malwarebytes scan.', 'Remove browser extensions you don\'t recognize.', 'If the scan finds a stealer, treat every password saved in that browser as stolen.'],
+      links: [{ t: 'Malwarebytes', u: 'https://www.malwarebytes.com/' }] },
+    { id: 'd1-manager', phase: 'd1', layer: 'accounts', time: '20 min', cost: 'Free option',
+      title: 'Set up a password manager',
+      why: 'Reused passwords turn one breach into ten. A manager makes every password long, random, and different.',
+      how: ['Pick one: Bitwarden (free), Proton Pass (free tier), 1Password (paid), or the one built into your Apple or Google account.', 'Create one master passphrase of four or more random words. Write it down and store it with your important papers.', 'Save accounts into it as you sign in over the next week.'],
+      links: [{ t: 'Bitwarden', u: 'https://bitwarden.com/' }, { t: 'Proton Pass', u: 'https://proton.me/pass' }, { t: '1Password', u: 'https://1password.com/' }] },
+    { id: 'd1-five', phase: 'd1', layer: 'accounts', time: '30 min', cost: 'Free',
+      title: 'Change the passwords on your critical five',
+      why: 'Email, bank, phone carrier, Apple or Google account, and your main social account. These five unlock the rest.',
+      how: ['Generate a new random password for each one in your manager.', 'Start with anything the breach checks flagged.', 'Sign out other sessions after each change.'] },
+    { id: 'd1-mfa', phase: 'd1', layer: 'accounts', time: '30 min', cost: 'Free',
+      title: 'Turn on a second factor that isn\'t SMS',
+      why: 'Text codes can be intercepted by a SIM swap. Passkeys and authenticator apps stay on your device.',
+      how: ['Add a passkey wherever it\'s offered. It only works on the real site, so a fake login page gets nothing.', 'Otherwise use an authenticator app: Ente Auth, Aegis, or the one in your password manager.', 'Once the stronger method works, remove SMS as a sign-in method where the service allows it.', 'Save the backup codes in your password manager or on paper.'],
+      links: [{ t: 'About passkeys', u: 'https://fidoalliance.org/passkeys/' }, { t: 'Ente Auth', u: 'https://ente.io/auth/' }, { t: 'Aegis', u: 'https://getaegis.app/' }] },
+    { id: 'd1-sim', phase: 'd1', layer: 'phone', time: '10 min', cost: 'Free',
+      title: 'Lock your phone number at the carrier',
+      why: 'It takes one fooled support agent to move your number. A lock makes the carrier refuse.',
+      how: ['AT&T: turn on Wireless Account Lock in the myAT&T app.', 'Verizon: turn on SIM Protection and Number Lock in My Verizon.', 'T-Mobile: turn on SIM Protection and Port-Out Protection in your account.', 'Other carriers: ask for a SIM lock and a port-out PIN.', 'Set an account PIN that isn\'t your birthday or the last four of your SSN.'],
+      links: [{ t: 'Carrier lock table', u: '#phone', internal: true }] },
+    { id: 'd1-sessions', phase: 'd1', layer: 'accounts', time: '15 min', cost: 'Free',
+      title: 'Remove devices and apps you don\'t recognize',
+      why: 'A new password doesn\'t always end an attacker\'s session or revoke an app they connected.',
+      how: ['Review signed-in devices on Google, Apple, Microsoft, and your social accounts.', 'Sign out anything you don\'t recognize.', 'Review third-party apps with account access. Remove the ones you don\'t use.'],
+      links: [{ t: 'Google Security Checkup', u: 'https://myaccount.google.com/security-checkup' }] },
+
+    /* ---- Week 1 ---- */
+    { id: 'w1-freeze', phase: 'w1', layer: 'money', time: '20 min', cost: 'Free',
+      title: 'Freeze your credit at all three bureaus',
+      why: 'A freeze stops lenders from pulling your file, which stops new accounts from opening. It\'s free by federal law and doesn\'t touch your score.',
+      how: ['Place a freeze at Equifax, Experian, and TransUnion. Each takes about five minutes online.', 'Save each login or PIN in your password manager.', 'Lift a freeze temporarily when you apply for credit. It takes minutes.'],
+      links: [{ t: 'Equifax', u: 'https://www.equifax.com/personal/credit-report-services/credit-freeze/' }, { t: 'Experian', u: 'https://www.experian.com/freeze/center.html' }, { t: 'TransUnion', u: 'https://www.transunion.com/credit-freeze' }] },
+    { id: 'w1-freeze2', phase: 'w1', layer: 'money', time: '20 min', cost: 'Free',
+      title: 'Freeze the three bureaus most people miss',
+      why: 'ChexSystems is checked when someone opens a bank account. NCTUE is checked for phone and utility accounts. Innovis is a fourth credit bureau.',
+      how: ['Request a security freeze at each one.', 'Save the confirmation numbers in your password manager.'],
+      links: [{ t: 'ChexSystems', u: 'https://www.chexsystems.com/security-freeze/place-freeze' }, { t: 'NCTUE', u: 'https://www.nctue.com/consumers' }, { t: 'Innovis', u: 'https://www.innovis.com/personal/securityFreeze' }] },
+    { id: 'w1-reports', phase: 'w1', layer: 'money', time: '30 min', cost: 'Free',
+      title: 'Read your credit reports',
+      why: 'This is where accounts you never opened show up.',
+      how: ['Pull all three reports at AnnualCreditReport.com. They\'re free every week.', 'Look for accounts, addresses, and hard inquiries you don\'t recognize.', 'Found something? Go to Clear your name.'],
+      links: [{ t: 'AnnualCreditReport.com', u: 'https://www.annualcreditreport.com/' }, { t: 'Clear your name', u: '#clear', internal: true }] },
+    { id: 'w1-irs', phase: 'w1', layer: 'money', time: '15 min', cost: 'Free',
+      title: 'Get an IRS Identity Protection PIN',
+      why: 'Tax refund fraud needs little more than your SSN. With an IP PIN, a return filed without the six-digit code is rejected.',
+      how: ['Request it through your IRS online account.', 'You get a new PIN each January. Use it when you file.'],
+      links: [{ t: 'IRS: get an IP PIN', u: 'https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin' }] },
+    { id: 'w1-claim', phase: 'w1', layer: 'money', time: '25 min', cost: 'Free',
+      title: 'Claim your government accounts before someone else does',
+      why: 'Whoever registers first owns the account. An unclaimed Social Security or USPS account is an opening.',
+      how: ['Create your my Social Security account and check your earnings record.', 'Sign up for USPS Informed Delivery for your address.', 'Create your IRS online account if you don\'t have one.'],
+      links: [{ t: 'my Social Security', u: 'https://www.ssa.gov/myaccount/' }, { t: 'USPS Informed Delivery', u: 'https://www.usps.com/manage/informed-delivery.htm' }] },
+    { id: 'w1-device', phase: 'w1', layer: 'accounts', time: '20 min', cost: 'Free',
+      title: 'Harden your phone and laptop',
+      why: 'A stolen, unlocked phone is a stolen identity. Thieves watch you type the passcode, then take the phone.',
+      how: ['Use a passcode of six digits or more, plus Face ID or fingerprint.', 'Turn on automatic updates, and restart the phone once a week. Many phone implants don\'t survive a reboot.', 'iPhone: turn on Stolen Device Protection under Face ID & Passcode.', 'Android: turn on Theft Protection under Google, All services.', 'Turn on Find My or Find Hub so you can lock and wipe it remotely.', 'Laptop: turn on FileVault on a Mac, or BitLocker or Device Encryption on Windows.'] },
+    { id: 'w1-voicemail', phase: 'w1', layer: 'phone', time: '5 min', cost: 'Free',
+      title: 'Set a voicemail PIN',
+      why: 'Some services read verification codes over a phone call. An unprotected voicemail box catches them.',
+      how: ['Set a PIN in your carrier\'s voicemail settings.', 'Don\'t reuse your carrier account PIN.'] },
+
+    /* ---- Day 30 ---- */
+    { id: 'd30-search', phase: 'd30', layer: 'erase', time: '30 min', cost: 'Free',
+      title: 'Search yourself the way a stranger would',
+      why: 'This is your baseline. You\'ll run it again at Day 90 to measure what changed.',
+      how: ['Search your full name plus city, then your phone number in quotes, then your email in quotes.', 'Use Google, Bing, and DuckDuckGo. The results differ.', 'Record every site that shows your address, phone, or relatives in the Removal log.'],
+      links: [{ t: 'Removal log', u: '#log', internal: true }] },
+    { id: 'd30-google', phase: 'd30', layer: 'erase', time: '15 min', cost: 'Free',
+      title: 'Turn on Google\'s Results about you',
+      why: 'Google watches for results that show your phone, address, or email and lets you request removal in a few taps.',
+      how: ['Open Results about you and enter the details to monitor.', 'Request removal for each result it finds.', 'This removes the result from Google only. The source page still exists, so do the next play too.'],
+      links: [{ t: 'Results about you', u: 'https://goo.gle/resultsaboutyou' }] },
+    { id: 'd30-brokers', phase: 'd30', layer: 'erase', time: '2 to 3 hours', cost: 'Free or paid',
+      title: 'Opt out of people-search sites',
+      why: 'People-search sites sell your address, phone, and relatives for a few dollars. That\'s where scammers, stalkers, and SIM swappers start.',
+      how: ['Do it yourself with a maintained opt-out list. In Consumer Reports\' 2024 test, manual opt-outs cleared about 70% of listings within a week, ahead of every paid service in that window.', 'Or pay a service to file and re-file for you: EasyOptOuts (budget), Optery, DeleteMe, or Incogni.', 'California residents: file one request through DROP and it reaches every registered data broker.', 'Log each request. Listings come back, so set a re-check date.'],
+      links: [{ t: 'Big-Ass Data Broker Opt-Out List', u: 'https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List' }, { t: 'Privacy Guides: removal guide', u: 'https://www.privacyguides.org/en/data-broker-removals/' }, { t: 'California DROP', u: 'https://privacy.ca.gov/drop/' }] },
+    { id: 'd30-social', phase: 'd30', layer: 'phone', time: '30 min', cost: 'Free',
+      title: 'Hide your phone number on social and messaging apps',
+      why: 'Find-friends-by-phone lets anyone turn your number into your name and profile.',
+      how: ['Facebook, Instagram, LinkedIn, X, TikTok, Snapchat: set who can look you up by phone or email to the most restrictive option.', 'Signal: under Privacy, Phone Number, set both who can see and who can find your number to Nobody. Share a username.', 'Telegram: under Privacy and Security, set Phone Number to Nobody.', 'Unlist your number from Truecaller.'],
+      links: [{ t: 'Truecaller unlisting', u: 'https://www.truecaller.com/unlisting' }] },
+    { id: 'd30-old', phase: 'd30', layer: 'erase', time: '1 hour', cost: 'Free',
+      title: 'Delete accounts you no longer use',
+      why: 'Every dormant account is a future breach notice. An account that doesn\'t exist can\'t leak.',
+      how: ['Search your inbox for “welcome”, “verify your email”, and “your account”.', 'Check the saved logins in your browser and password manager.', 'Use JustDeleteMe to find each site\'s deletion page.'],
+      links: [{ t: 'JustDeleteMe', u: 'https://justdeleteme.xyz/' }] },
+    { id: 'd30-offers', phase: 'd30', layer: 'erase', time: '10 min', cost: 'Free',
+      title: 'Cut off the marketing lists',
+      why: 'A prescreened credit offer in your mailbox is a half-finished application for a thief. Fewer lists also means fewer calls.',
+      how: ['Opt out of prescreened credit offers at OptOutPrescreen.com.', 'Add your number to the National Do Not Call Registry. Legitimate telemarketers stop, which makes the callers who remain easier to spot as scams.'],
+      links: [{ t: 'OptOutPrescreen', u: 'https://www.optoutprescreen.com/' }, { t: 'Do Not Call Registry', u: 'https://www.donotcall.gov/' }] },
+
+    /* ---- Day 60 ---- */
+    { id: 'd60-number', phase: 'd60', layer: 'phone', time: '20 min', cost: 'Free option',
+      title: 'Get a second number for everything public',
+      why: 'Your real number is tied to your bank and your identity. Signups, deliveries, marketplaces, and dating apps don\'t need it.',
+      how: ['Google Voice is free in the US. MySudo and Cloaked are paid and offer several numbers.', 'Give the second number to stores, apps, forms, and people you just met.', 'Keep the real number for family, your bank, and your carrier.', 'Some banks reject internet numbers for codes. Use an authenticator app or passkey there.'],
+      links: [{ t: 'Google Voice', u: 'https://voice.google.com/' }, { t: 'MySudo', u: 'https://mysudo.com/' }, { t: 'Cloaked', u: 'https://www.cloaked.com/' }] },
+    { id: 'd60-alias', phase: 'd60', layer: 'private', time: '15 min', cost: 'Free option',
+      title: 'Use an email alias for every new signup',
+      why: 'When an alias leaks, you know exactly who leaked it, and you switch it off. Your real address never enters the breach.',
+      how: ['Free: DuckDuckGo Email Protection. Free tiers: SimpleLogin and addy.io. Built in: Apple Hide My Email with iCloud+.', 'Create one alias per site.', 'Move existing accounts to aliases over time, starting with shopping sites.'],
+      links: [{ t: 'DuckDuckGo Email Protection', u: 'https://duckduckgo.com/email' }, { t: 'SimpleLogin', u: 'https://simplelogin.io/' }, { t: 'addy.io', u: 'https://addy.io/' }] },
+    { id: 'd60-browse', phase: 'd60', layer: 'private', time: '20 min', cost: 'Free',
+      title: 'Switch your search and browser defaults',
+      why: 'Private search and tracker blocking shrink the profile advertisers and brokers build from here on. They don\'t remove what already leaked.',
+      how: ['Search: DuckDuckGo, Brave Search, or Startpage.', 'Browser: Firefox with uBlock Origin, Brave, or the DuckDuckGo browser.', 'iPhone: under Privacy & Security, Tracking, turn off Allow Apps to Request to Track.', 'Android: under Privacy, Ads, choose Delete advertising ID.'],
+      links: [{ t: 'DuckDuckGo', u: 'https://duckduckgo.com/' }, { t: 'Firefox', u: 'https://www.mozilla.org/firefox/' }, { t: 'Brave', u: 'https://brave.com/' }] },
+    { id: 'd60-cards', phase: 'd60', layer: 'money', time: '15 min', cost: 'Free option',
+      title: 'Pay online with virtual card numbers',
+      why: 'A merchant breach then exposes a number you can kill in one tap, while the card in your wallet keeps working.',
+      how: ['Check whether your card issuer offers virtual numbers. Several large issuers do.', 'Or use Privacy.com in the US to create a card per merchant with its own spending limit.'],
+      links: [{ t: 'Privacy.com', u: 'https://www.privacy.com/' }] },
+    { id: 'd60-signal', phase: 'd60', layer: 'phone', time: '10 min', cost: 'Free',
+      title: 'Lock down your messaging apps',
+      why: 'A hijacked WhatsApp or Signal account gets used to scam your contacts in your name.',
+      how: ['Signal: turn on Registration Lock under Account.', 'WhatsApp: turn on Two-Step Verification under Account, and add a passkey.', 'Never share a six-digit code that someone asks you for. No real support agent needs it.'],
+      links: [{ t: 'Signal', u: 'https://signal.org/' }] },
+    { id: 'd60-permissions', phase: 'd60', layer: 'private', time: '20 min', cost: 'Free',
+      title: 'Audit your app permissions',
+      why: 'Apps sell location and contact data to the same brokers you just opted out of.',
+      how: ['Review which apps have Location, Contacts, Photos, and Microphone access.', 'Set location to While Using or Never. Turn off Precise Location for anything that isn\'t a map.', 'Delete apps you haven\'t opened in three months.'] },
+    { id: 'd60-vpn', phase: 'd60', layer: 'private', time: '15 min', cost: 'Paid',
+      title: 'Decide whether you need a VPN',
+      why: 'A VPN hides your browsing from your internet provider and public Wi-Fi, and your IP address from sites. It doesn\'t stop breaches, phishing, or data brokers.',
+      how: ['Worth it if you use public Wi-Fi often or want your IP address hidden.', 'Pick one with independent audits: Mullvad, Proton VPN, or IVPN.', 'Skip free VPNs from unknown publishers. Many sell the traffic they carry.'],
+      links: [{ t: 'Mullvad', u: 'https://mullvad.net/' }, { t: 'Proton VPN', u: 'https://protonvpn.com/' }, { t: 'IVPN', u: 'https://www.ivpn.net/' }] },
+
+    /* ---- Day 90 ---- */
+    { id: 'd90-rescan', phase: 'd90', layer: 'detect', time: '30 min', cost: 'Free',
+      title: 'Re-run your searches and scans',
+      why: 'Compare against your Day 30 baseline. This is how you see what the work changed.',
+      how: ['Repeat the name, phone, and email searches.', 'Re-check the breach services.', 'Update the Removal log: what\'s gone, and what came back.'],
+      links: [{ t: 'Removal log', u: '#log', internal: true }] },
+    { id: 'd90-relist', phase: 'd90', layer: 'erase', time: '1 hour', cost: 'Free or paid',
+      title: 'Re-file opt-outs for anything that came back',
+      why: 'Brokers re-list people when they buy fresh data. Removal is maintenance.',
+      how: ['Re-submit for every listing that reappeared.', 'If the do-it-yourself round took more time than you have, this is where a paid service earns its fee.'] },
+    { id: 'd90-family', phase: 'd90', time: '1 hour', cost: 'Free',
+      title: 'Bring your household in',
+      why: 'Attackers go through the least-protected person. A parent\'s email or a teenager\'s phone is a door into your life.',
+      how: ['Agree on a family safe word for emergency calls. Voice cloning makes a call from a child in trouble sound real.', 'Freeze your children\'s credit. A child\'s clean file can be abused for years before anyone looks.', 'Walk one relative through Day 1 of this playbook.'] },
+    { id: 'd90-kit', phase: 'd90', layer: 'accounts', time: '30 min', cost: 'Free',
+      title: 'Build your recovery kit',
+      why: 'The worst time to look for backup codes is when you\'re locked out.',
+      how: ['Print your password manager\'s emergency sheet and your backup codes. Store them with your important papers.', 'Set a recovery contact and a legacy contact on your Apple and Google accounts.', 'Confirm the recovery email and phone on your critical five are current.'] },
+    { id: 'd90-cadence', phase: 'd90', time: '10 min', cost: 'Free',
+      title: 'Put the cadence on your calendar',
+      why: 'Three recurring reminders keep everything above from decaying.',
+      how: ['Monthly: read your breach alerts and bank statements.', 'Quarterly: re-run searches, re-file opt-outs, review app permissions.', 'Every January: pull credit reports, get your new IRS IP PIN, review recovery details.'] },
+    { id: 'd90-highrisk', phase: 'd90', layer: 'accounts', time: '1 hour', cost: 'Paid',
+      title: 'Higher risk? Turn on the advanced modes',
+      why: 'If you\'re a public figure, an executive, a journalist, or a target of harassment, consumer defaults aren\'t enough.',
+      how: ['iPhone: turn on Lockdown Mode, and Advanced Data Protection for iCloud.', 'Google: enroll in the Advanced Protection Program. Android 16 and later: turn on Advanced Protection on the device.', 'Buy two hardware security keys. Register both and keep one somewhere else.'],
+      links: [{ t: 'Google Advanced Protection', u: 'https://landing.google.com/advancedprotection/' }, { t: 'Pegasus and phone spyware', u: '#spyware', internal: true }, { t: 'EFF Surveillance Self-Defense', u: 'https://ssd.eff.org/' }] }
+  ];
+
+  const BRANCH = [
+    { id: 'cn-report', layer: 'recover', time: '30 min', cost: 'Free',
+      title: 'File an FTC Identity Theft Report',
+      why: 'This report is your proof. It unlocks extended fraud alerts and obliges the credit bureaus to block fraudulent entries.',
+      how: ['Go to IdentityTheft.gov and answer the questions.', 'You get a personal recovery plan and pre-filled letters.', 'Save the report as a PDF.'],
+      links: [{ t: 'IdentityTheft.gov', u: 'https://www.identitytheft.gov/' }] },
+    { id: 'cn-alert', layer: 'recover', time: '10 min', cost: 'Free',
+      title: 'Place a fraud alert',
+      why: 'Lenders must take extra steps to confirm it\'s you. Tell one bureau and it must tell the other two.',
+      how: ['An initial alert lasts one year.', 'With your Identity Theft Report, ask for an extended alert. It lasts seven years.', 'Keep your freezes on. An alert asks lenders to check; a freeze blocks the file.'] },
+    { id: 'cn-dispute', layer: 'recover', time: '1 to 2 hours', cost: 'Free',
+      title: 'Dispute every fraudulent entry in writing',
+      why: 'The bureaus must block identity-theft entries within four business days of receiving your Identity Theft Report.',
+      how: ['Send each bureau the report, proof of identity, and a list of the fraudulent items.', 'Send the same to each company where an account was opened. Ask them to close it and confirm in writing.', 'Keep copies. Use certified mail when the amounts are large.'] },
+    { id: 'cn-police', layer: 'recover', time: '1 hour', cost: 'Free',
+      title: 'File a police report if a creditor asks for one',
+      why: 'Some lenders and debt collectors won\'t act without a case number.',
+      how: ['Bring your FTC report, ID, and proof of address.', 'Report online crime at IC3.gov as well. The FBI uses those reports to link cases.'],
+      links: [{ t: 'IC3', u: 'https://www.ic3.gov/' }] },
+    { id: 'cn-tax', layer: 'recover', time: '45 min', cost: 'Free',
+      title: 'Fix tax and benefits fraud',
+      why: 'A rejected return or an unexpected IRS letter means someone filed first.',
+      how: ['File IRS Form 14039, the Identity Theft Affidavit. IdentityTheft.gov can submit it for you.', 'Check your my Social Security earnings record for work you didn\'t do.', 'Report unemployment claims you didn\'t file to your state workforce agency.'],
+      links: [{ t: 'my Social Security', u: 'https://www.ssa.gov/myaccount/' }] },
+    { id: 'cn-search', layer: 'recover', time: '30 min', cost: 'Free',
+      title: 'Remove harmful content about you',
+      why: 'What appears under your name is part of your identity. Some content has a fast lane.',
+      how: ['Doxxing, meaning your address, phone, or ID numbers: use Google\'s Results about you removal request.', 'Intimate images shared without consent: StopNCII.org creates a fingerprint that participating platforms use to block the image. The image never leaves your device.', 'Images of someone under 18: use NCMEC\'s Take It Down.', 'Impersonation accounts: report through the platform\'s impersonation form, with ID if asked.'],
+      links: [{ t: 'Results about you', u: 'https://goo.gle/resultsaboutyou' }, { t: 'StopNCII.org', u: 'https://stopncii.org/' }, { t: 'Take It Down', u: 'https://takeitdown.ncmec.org/' }] },
+    { id: 'cn-help', layer: 'recover', time: '20 min', cost: 'Free',
+      title: 'Get a human on your side',
+      why: 'Recovery is paperwork and persistence. You shouldn\'t carry it alone.',
+      how: ['The Identity Theft Resource Center gives victims free one-on-one help.', 'Check whether your bank, employer benefits, or home insurance already include identity restoration.', 'Paid monitoring plans add insurance and a caseworker. Your freezes do the preventing.'],
+      links: [{ t: 'Identity Theft Resource Center', u: 'https://www.idtheftcenter.org/' }] }
+  ];
+
+  const TOOLS = [
+    /* detect */
+    { id: 'hibp', layer: 'detect', cost: 'free', name: 'Have I Been Pwned', url: 'https://haveibeenpwned.com/', step: 'd1-scan',
+      does: 'Searches an email address against known breaches, and sends free alerts when it shows up in a new one.',
+      limit: 'Cover breaches nobody has found yet. A clean result isn\'t proof you\'re safe.' },
+    { id: 'pentester', layer: 'detect', cost: 'tier', name: 'Pentester', url: 'https://pentester.com/checker/', step: 'd1-scan',
+      does: 'Free check for breach exposure, leaked passwords, and exposed personal data. Founded by ethical hacker Ryan Montgomery.',
+      limit: 'Keep watching for free. Ongoing monitoring and data removal are paid plans.' },
+    { id: 'npd', layer: 'detect', cost: 'free', name: 'NPD breach check', url: 'https://pentester.com/npd', step: 'd1-npd',
+      does: 'Searches the 2024 National Public Data leak by name, state, and birth year. Sensitive values stay masked.',
+      limit: 'Cover anything beyond that one dataset, and its records are often old or mixed with namesakes.' },
+    { id: 'monitor', layer: 'detect', cost: 'free', name: 'Mozilla Monitor', url: 'https://monitor.mozilla.org/', step: 'd1-scan',
+      does: 'Free breach alerts for up to 20 email addresses, from the makers of Firefox.',
+      limit: 'Remove anything. Its paid data-broker removal shut down in December 2025.' },
+    { id: 'checkups', layer: 'detect', cost: 'free', name: 'Account checkups', url: 'https://myaccount.google.com/security-checkup', step: 'd1-sessions',
+      does: 'Google, Microsoft, and Apple each show the devices and sessions signed in to your account right now.',
+      limit: 'Tell you where a password leaked. Each one covers a single account.' },
+    { id: 'iverify', layer: 'detect', cost: 'paid', name: 'iVerify', url: 'https://iverify.io/',
+      does: 'A phone app that scans for known indicators of spyware such as Pegasus.',
+      limit: 'Prove a phone is clean. It finds known traces only.' },
+    { id: 'mvt', layer: 'detect', cost: 'free', name: 'MVT', url: 'https://docs.mvt.re/',
+      does: 'Amnesty International\'s open-source toolkit for checking a phone backup for spyware traces.',
+      limit: 'Suit beginners. It\'s command-line software, and results need expert reading.' },
+    /* accounts & devices */
+    { id: 'bitwarden', layer: 'accounts', cost: 'tier', name: 'Bitwarden', url: 'https://bitwarden.com/', step: 'd1-manager',
+      does: 'Open-source password manager. The free plan syncs unlimited passwords across your devices.',
+      limit: 'Protect accounts you haven\'t moved into it. Budget an hour to migrate.' },
+    { id: '1password', layer: 'accounts', cost: 'paid', name: '1Password', url: 'https://1password.com/', step: 'd1-manager',
+      does: 'Polished password manager with family sharing and built-in breach warnings.',
+      limit: 'Come free. There\'s no free plan.' },
+    { id: 'protonpass', layer: 'accounts', cost: 'tier', name: 'Proton Pass', url: 'https://proton.me/pass', step: 'd1-manager',
+      does: 'Password manager with email aliases built in.',
+      limit: 'Give unlimited aliases on the free plan.' },
+    { id: 'passkeys', layer: 'accounts', cost: 'free', name: 'Passkeys', url: 'https://fidoalliance.org/passkeys/', step: 'd1-mfa',
+      does: 'Sign in with your fingerprint, face, or device PIN. There\'s no password to steal, and a passkey only works on the real site.',
+      limit: 'Work everywhere yet. Keep a strong password and backup codes behind them.' },
+    { id: 'enteauth', layer: 'accounts', cost: 'free', name: 'Ente Auth', url: 'https://ente.io/auth/', step: 'd1-mfa',
+      does: 'Open-source authenticator app with encrypted backup, for iPhone and Android.',
+      limit: 'Stop you typing a code into a convincing fake site. Prefer passkeys where offered.' },
+    { id: 'aegis', layer: 'accounts', cost: 'free', name: 'Aegis', url: 'https://getaegis.app/', step: 'd1-mfa',
+      does: 'Open-source authenticator for Android with an encrypted local vault.',
+      limit: 'Run on iPhone, or back itself up. You manage your own backups.' },
+    { id: 'yubikey', layer: 'accounts', cost: 'paid', name: 'Hardware key', url: 'https://www.yubico.com/', step: 'd90-highrisk',
+      does: 'A physical security key such as a YubiKey. Signing in requires the key in your hand, which defeats phishing and SIM swaps.',
+      limit: 'Forgive a lost key. Buy two and register both.' },
+    { id: 'lockdown', layer: 'accounts', cost: 'free', name: 'Lockdown Mode', url: 'https://support.apple.com/en-us/105120', step: 'd90-highrisk',
+      does: 'Apple\'s extreme protection for iPhone, iPad, and Mac. It blocks the attachments, previews, and web features that mercenary spyware exploits.',
+      limit: 'Feel normal. Some sites, attachments, and incoming FaceTime calls are restricted.' },
+    { id: 'androidap', layer: 'accounts', cost: 'free', name: 'Android Advanced Protection', url: 'https://landing.google.com/advancedprotection/', step: 'd90-highrisk',
+      does: 'One switch on Android 16 and later that enforces Google\'s strongest device defenses. Pairs with the Advanced Protection Program for your Google account.',
+      limit: 'Allow app installs from outside the Play Store, or run on older Android versions.' },
+    /* phone */
+    { id: 'simlock', layer: 'phone', cost: 'free', name: 'Carrier SIM lock', url: '', step: 'd1-sim',
+      does: 'AT&T Wireless Account Lock, Verizon SIM Protection and Number Lock, T-Mobile SIM Protection and Port-Out Protection. The carrier refuses SIM changes and transfers until you switch it off.',
+      limit: 'Turn itself off. You unlock it yourself before you upgrade phones or change carriers.' },
+    { id: 'gvoice', layer: 'phone', cost: 'free', name: 'Google Voice', url: 'https://voice.google.com/', step: 'd60-number',
+      does: 'A free second US number for calls and texts. Ideal for signups and forms.',
+      limit: 'Work outside the US, or with every bank. Some services reject internet numbers.' },
+    { id: 'mysudo', layer: 'phone', cost: 'paid', name: 'MySudo', url: 'https://mysudo.com/', step: 'd60-number',
+      does: 'Several phone numbers and email addresses in separate profiles, one for each part of your life.',
+      limit: 'Come free, and its numbers hit the same bank limits as any internet number.' },
+    { id: 'cloaked', layer: 'phone', cost: 'paid', name: 'Cloaked', url: 'https://www.cloaked.com/', step: 'd60-number',
+      does: 'One app for phone and email aliases, data-broker removal, and monitoring.',
+      limit: 'Beat the specialists in each category. Test phone aliases on the accounts you care about before relying on them.' },
+    { id: 'truecaller', layer: 'phone', cost: 'free', name: 'Truecaller unlisting', url: 'https://www.truecaller.com/unlisting', step: 'd30-social',
+      does: 'Removes your number from Truecaller\'s caller-ID directory.',
+      limit: 'Touch other caller-ID apps. Each keeps its own list.' },
+    { id: 'dnc', layer: 'phone', cost: 'free', name: 'Do Not Call Registry', url: 'https://www.donotcall.gov/', step: 'd30-offers',
+      does: 'Tells legitimate US telemarketers to stop calling your number.',
+      limit: 'Stop scammers. Treat the calls that still come as suspect.' },
+    /* money */
+    { id: 'freeze3', layer: 'money', cost: 'free', name: 'Credit freeze ×3', url: 'https://www.usa.gov/credit-freeze', step: 'w1-freeze',
+      does: 'Equifax, Experian, and TransUnion refuse to release your file, so new credit can\'t be opened in your name.',
+      limit: 'Protect accounts you already have. You lift it yourself when you apply for credit.' },
+    { id: 'freezeplus', layer: 'money', cost: 'free', name: 'ChexSystems, NCTUE, Innovis', url: 'https://www.chexsystems.com/security-freeze/place-freeze', step: 'w1-freeze2',
+      does: 'Freezes the files checked for new bank, phone, and utility accounts.',
+      limit: 'Come as one form. That\'s three more requests to file and keep track of.' },
+    { id: 'acr', layer: 'money', cost: 'free', name: 'Free credit reports', url: 'https://www.annualcreditreport.com/', step: 'w1-reports',
+      does: 'AnnualCreditReport.com is the official site for free weekly reports from all three bureaus.',
+      limit: 'Block anything, or show your score. It reports what already happened.' },
+    { id: 'ippin', layer: 'money', cost: 'free', name: 'IRS IP PIN', url: 'https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin', step: 'w1-irs',
+      does: 'A six-digit code the IRS requires on your tax return, so nobody else can file as you.',
+      limit: 'Last. It changes every January and you retrieve the new one before you file.' },
+    { id: 'ssa', layer: 'money', cost: 'free', name: 'my Social Security', url: 'https://www.ssa.gov/myaccount/', step: 'w1-claim',
+      does: 'Claims your Social Security account and shows your earnings record.',
+      limit: 'Lock your number. It shows misuse of your SSN for work after the fact.' },
+    { id: 'usps', layer: 'money', cost: 'free', name: 'USPS Informed Delivery', url: 'https://www.usps.com/manage/informed-delivery.htm', step: 'w1-claim',
+      does: 'Emails you a scan of each day\'s incoming mail, so missing mail gets noticed.',
+      limit: 'Stop mail theft. It tells you when it happens.' },
+    { id: 'privacycom', layer: 'money', cost: 'tier', name: 'Privacy.com', url: 'https://www.privacy.com/', step: 'd60-cards',
+      does: 'Virtual card numbers, one per merchant, each with its own spending limit.',
+      limit: 'Work outside the US. It also connects to your bank account.' },
+    { id: 'prescreen', layer: 'money', cost: 'free', name: 'OptOutPrescreen', url: 'https://www.optoutprescreen.com/', step: 'd30-offers',
+      does: 'The official opt-out from prescreened credit and insurance offers.',
+      limit: 'Stop other junk mail. It covers offers built from credit-bureau lists.' },
+    /* erase */
+    { id: 'gresults', layer: 'erase', cost: 'free', name: 'Results about you', url: 'https://goo.gle/resultsaboutyou', step: 'd30-google',
+      does: 'Google monitors Search for your phone, address, and email, and removes matching results when you ask.',
+      limit: 'Delete the source page. The listing stays up on the site itself.' },
+    { id: 'drop', layer: 'erase', cost: 'free', name: 'California DROP', url: 'https://privacy.ca.gov/drop/', step: 'd30-brokers',
+      does: 'One verified request reaches every data broker registered in California. Brokers must pick up and process requests every 45 days.',
+      limit: 'Help non-residents, or reach people-search sites that aren\'t registered brokers.' },
+    { id: 'optlist', layer: 'erase', cost: 'free', name: 'Opt-out list (DIY)', url: 'https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List', step: 'd30-brokers',
+      does: 'A maintained list of data brokers with direct opt-out links and priority ratings, kept by journalist Yael Grauer.',
+      limit: 'Do the work for you. You file each request, and repeat when listings return.' },
+    { id: 'optery', layer: 'erase', cost: 'tier', name: 'Optery', url: 'https://www.optery.com/', step: 'd30-brokers',
+      does: 'A free scan shows which brokers list you, with screenshots. Paid plans file the removals.',
+      limit: 'Remove anything on the free plan. No service clears every site.' },
+    { id: 'deleteme', layer: 'erase', cost: 'paid', name: 'DeleteMe', url: 'https://joindeleteme.com/', step: 'd30-brokers',
+      does: 'Long-running removal service with human operators and regular reports.',
+      limit: 'Come cheap. It\'s among the pricier options.' },
+    { id: 'incogni', layer: 'erase', cost: 'paid', name: 'Incogni', url: 'https://incogni.com/', step: 'd30-brokers',
+      does: 'Automated, recurring removal requests across a large broker list.',
+      limit: 'Guarantee your sites are covered. Compare its list with what showed up in your own search.' },
+    { id: 'easyoptouts', layer: 'erase', cost: 'paid', name: 'EasyOptOuts', url: 'https://easyoptouts.com/', step: 'd30-brokers',
+      does: 'Budget removal service at about $20 a year.',
+      limit: 'Match the reporting and extras of pricier services.' },
+    { id: 'justdeleteme', layer: 'erase', cost: 'free', name: 'JustDeleteMe', url: 'https://justdeleteme.xyz/', step: 'd30-old',
+      does: 'A directory of direct links for deleting your account on hundreds of services, rated by difficulty.',
+      limit: 'Delete anything itself. You still submit each request.' },
+    /* stay private */
+    { id: 'ddg', layer: 'private', cost: 'free', name: 'DuckDuckGo', url: 'https://duckduckgo.com/', step: 'd60-browse',
+      does: 'Private search, a tracker-blocking browser, and free Email Protection aliases.',
+      limit: 'Remove existing data or alert you to breaches. It reduces tracking from here on.' },
+    { id: 'brave', layer: 'private', cost: 'free', name: 'Brave', url: 'https://brave.com/', step: 'd60-browse',
+      does: 'Browser with tracker and ad blocking on by default, plus its own search engine.',
+      limit: 'Arrive clean. Switch off the crypto and rewards features you don\'t want.' },
+    { id: 'firefox', layer: 'private', cost: 'free', name: 'Firefox + uBlock Origin', url: 'https://www.mozilla.org/firefox/', step: 'd60-browse',
+      does: 'Independent browser with strong tracking protection, plus a leading open-source content blocker.',
+      limit: 'Configure itself. Allow five minutes of setup.' },
+    { id: 'simplelogin', layer: 'private', cost: 'tier', name: 'SimpleLogin', url: 'https://simplelogin.io/', step: 'd60-alias',
+      does: 'Email aliases that forward to your real inbox. Owned by Proton.',
+      limit: 'Give unlimited aliases for free.' },
+    { id: 'addy', layer: 'private', cost: 'tier', name: 'addy.io', url: 'https://addy.io/', step: 'd60-alias',
+      does: 'Open-source email aliasing with a generous free plan.',
+      limit: 'Remember where you used each alias. Keep them in your password manager.' },
+    { id: 'signal', layer: 'private', cost: 'free', name: 'Signal', url: 'https://signal.org/', step: 'd60-signal',
+      does: 'End-to-end encrypted messages and calls. Usernames let you connect without sharing your number.',
+      limit: 'Let you sign up without a phone number.' },
+    { id: 'nextdns', layer: 'private', cost: 'tier', name: 'NextDNS or Quad9', url: 'https://nextdns.io/',
+      does: 'Encrypted DNS that blocks known malicious and tracking domains for every app on a device.',
+      limit: 'See inside apps, or stop a convincing phish on a brand-new domain.' },
+    { id: 'mullvad', layer: 'private', cost: 'paid', name: 'Mullvad VPN', url: 'https://mullvad.net/', step: 'd60-vpn',
+      does: 'Audited VPN with a flat price and no email address needed to sign up.',
+      limit: 'Stop breaches, phishing, or data brokers. It hides your IP address and traffic from the network.' },
+    { id: 'protonvpn', layer: 'private', cost: 'tier', name: 'Proton VPN', url: 'https://protonvpn.com/', step: 'd60-vpn',
+      does: 'Audited VPN with a usable free tier.',
+      limit: 'Do more than any VPN does. The free tier also limits servers and speed.' },
+    /* recover */
+    { id: 'idtheft', layer: 'recover', cost: 'free', name: 'IdentityTheft.gov', url: 'https://www.identitytheft.gov/', step: 'cn-report',
+      does: 'The FTC\'s recovery site. It builds your Identity Theft Report and a step-by-step plan with pre-filled letters.',
+      limit: 'Send the letters for you, or help outside the US.' },
+    { id: 'fraudalert', layer: 'recover', cost: 'free', name: 'Fraud alert', url: 'https://www.identitytheft.gov/', step: 'cn-alert',
+      does: 'Flags your credit file so lenders must verify identity. One bureau notifies the other two.',
+      limit: 'Block your file. Lenders can still pull it, which is why you keep the freeze.' },
+    { id: 'reportfraud', layer: 'recover', cost: 'free', name: 'ReportFraud (FTC)', url: 'https://reportfraud.ftc.gov/',
+      does: 'Where you report scams and fraud that didn\'t involve identity theft.',
+      limit: 'Resolve your individual case. Reports feed investigations.' },
+    { id: 'ic3', layer: 'recover', cost: 'free', name: 'IC3', url: 'https://www.ic3.gov/', step: 'cn-police',
+      does: 'The FBI\'s intake for internet crime: account takeovers, extortion, online fraud.',
+      limit: 'Reply to most reports. File anyway, because they link cases.' },
+    { id: 'itrc', layer: 'recover', cost: 'free', name: 'Identity Theft Resource Center', url: 'https://www.idtheftcenter.org/', step: 'cn-help',
+      does: 'A nonprofit that gives identity theft victims free one-on-one help.',
+      limit: 'File on your behalf. Advisors guide you through it.' },
+    { id: 'stopncii', layer: 'recover', cost: 'free', name: 'StopNCII.org', url: 'https://stopncii.org/', step: 'cn-search',
+      does: 'Creates a digital fingerprint of an intimate image so participating platforms can block it. The image stays on your device.',
+      limit: 'Reach platforms that haven\'t joined. For anyone under 18, use Take It Down.' },
+    { id: 'takeitdown', layer: 'recover', cost: 'free', name: 'Take It Down', url: 'https://takeitdown.ncmec.org/', step: 'cn-search',
+      does: 'NCMEC\'s service for removing nude or sexual images of people under 18.',
+      limit: 'Reach platforms that haven\'t joined.' },
+    { id: 'accessnow', layer: 'recover', cost: 'free', name: 'Access Now Helpline', url: 'https://www.accessnow.org/help/',
+      does: 'Free, round-the-clock digital security help for journalists, activists, and civil society, including suspected spyware.',
+      limit: 'Serve the general public. It\'s for civil society at risk.' },
+    { id: 'stalkerware', layer: 'recover', cost: 'free', name: 'Coalition Against Stalkerware', url: 'https://stopstalkerware.org/',
+      does: 'Explains how to spot tracking apps on your phone and lists support organizations by country.',
+      limit: 'Remove anything remotely. Reach out from a device the other person can\'t access.' }
+  ];
+
+  const FIVE = [
+    { id: 'd1-manager', t: 'A password manager', s: 'One breach stops becoming ten.' },
+    { id: 'd1-mfa',     t: 'A passkey or authenticator on your email', s: 'Text codes can be hijacked. These stay on your device.' },
+    { id: 'd1-sim',     t: 'A carrier lock on your number', s: 'SIM swaps get refused at the source.' },
+    { id: 'w1-freeze',  t: 'A credit freeze at all three bureaus', s: 'No new accounts in your name.' },
+    { id: 'd1-scan',    t: 'Breach alerts on your email', s: 'You hear about the next leak first.' }
+  ];
+
+  const MOVES = [
+    { n: 'Lock it',    s: 'Make the carrier refuse to move your number.',           plays: ['d1-sim', 'w1-voicemail'] },
+    { n: 'Demote it',  s: 'Stop using it as the key to your accounts.',             plays: ['d1-mfa', 'd60-signal'] },
+    { n: 'Hide it',    s: 'Pull it out of lookups, listings, and search results.',  plays: ['d30-social', 'd30-brokers', 'd30-google'] },
+    { n: 'Replace it', s: 'Hand out a second number from now on.',                  plays: ['d60-number'] },
+    { n: 'Watch it',   s: 'Search it every quarter, and know the alarm sign.',      plays: ['d30-search', 'd90-rescan', 'h1-carrier'] }
+  ];
+
+  const COST = { free: 'Free', tier: 'Free tier', paid: 'Paid' };
+  const COST_LONG = { free: 'Free.', tier: 'Free to start, with paid upgrades.', paid: 'Paid.' };
+
+  /* ---------------- helpers + state ---------------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const byId = (list) => list.reduce((m, x) => { m[x.id] = x; return m; }, {});
+  const LAYER = byId(LAYERS), TOOL = byId(TOOLS), PHASE = byId(PHASES);
+  const PLAY = byId(PLAYS.concat(BRANCH));
+
+  const KEY = 'securitycheck.playbook.v1';
+  const state = { done: {}, skip: {}, stack: {}, log: [] };
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && typeof s === 'object') {
+        state.done = s.done || {}; state.skip = s.skip || {}; state.stack = s.stack || {};
+        state.log = Array.isArray(s.log) ? s.log : [];
+      }
+    } catch (e) { /* storage unavailable: the page still works for this visit */ }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+
+  /* ---------------- render: plan ---------------- */
+  function playHTML(p) {
+    const L = p.layer ? LAYER[p.layer] : null;
+    let chips = '';
+    if (p.urgent) chips += '<span class="chip urgent">Minutes matter</span>';
+    if (L) chips += '<span class="chip" data-layer="' + L.id + '"><i></i>' + esc(L.name) + '</span>';
+    chips += '<span class="chip">' + esc(p.time) + '</span><span class="chip">' + esc(p.cost) + '</span>';
+    const how = p.how.map((h) => '<li>' + esc(h) + '</li>').join('');
+    const links = (p.links || []).map((l) => l.internal
+      ? '<a class="in" href="' + esc(l.u) + '">' + esc(l.t) + '</a>'
+      : '<a href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + esc(l.t) + '</a>').join('');
+    return '<li class="play" id="task-' + p.id + '">' +
+      '<input type="checkbox" id="cb-' + p.id + '" data-play="' + p.id + '">' +
+      '<div><label class="play-title" for="cb-' + p.id + '">' + esc(p.title) + '</label>' +
+      '<p class="play-why">' + esc(p.why) + '</p><div class="chips">' + chips + '</div>' +
+      '<details class="how"><summary>How to do it</summary><ol>' + how + '</ol>' +
+      (links ? '<p class="links">' + links + '</p>' : '') + '</details></div></li>';
+  }
+
+  function renderRoute() {
+    $('#route').innerHTML = PHASES.map((ph) =>
+      '<li class="stop" id="stop-' + ph.id + '"><a href="#t-' + ph.id + '"><span class="ring" aria-hidden="true"></span>' +
+      '<span class="code">' + esc(ph.code) + '</span><span class="label">' + esc(ph.label) + '</span>' +
+      '<span class="name">' + esc(ph.name) + '</span><span class="count" id="stopcount-' + ph.id + '"></span></a></li>').join('');
+  }
+
+  function renderPhases() {
+    $('#phases').innerHTML = PHASES.map((ph) => {
+      const plays = PLAYS.filter((p) => p.phase === ph.id).map(playHTML).join('');
+      const skip = ph.skippable ? '<button type="button" class="linkbtn" id="skip-' + ph.id + '" data-skip="' + ph.id + '"></button>' : '';
+      return '<section class="phase" id="t-' + ph.id + '" data-phase="' + ph.id + '">' +
+        '<div class="phase-head"><p class="phase-code">' + esc(ph.code) + '</p>' +
+        '<h3><span class="phase-label">' + esc(ph.label) + '</span><span class="phase-name">' + esc(ph.name) + '</span></h3>' +
+        '<p class="phase-outcome">' + esc(ph.outcome) + '</p>' +
+        '<p class="phase-count" id="count-' + ph.id + '"></p>' +
+        '<div class="phase-bar" aria-hidden="true"><span id="bar-' + ph.id + '"></span></div>' + skip + '</div>' +
+        '<div><p class="skipped-note" id="skipnote-' + ph.id + '" hidden>Skipped. If something changes, bring this stop back.</p>' +
+        '<ul class="plays" id="plays-' + ph.id + '">' + plays + '</ul></div></section>';
+    }).join('');
+    $('#branch').innerHTML = BRANCH.map(playHTML).join('');
+  }
+
+  function renderMirrors() {
+    $('#five-list').innerHTML = FIVE.map((f, i) =>
+      '<li><a href="#task-' + f.id + '" data-mirror="' + f.id + '"><span class="n">' + (i + 1) + ' of 5</span>' +
+      '<span class="t">' + esc(f.t) + '</span><span class="s">' + esc(f.s) + '</span><span class="state"></span></a></li>').join('');
+    $('#moves').innerHTML = MOVES.map((m, i) =>
+      '<li class="move" id="move-' + i + '"><span class="dot" aria-hidden="true"></span>' +
+      '<p class="move-n">Move ' + (i + 1) + ' · <span id="movecount-' + i + '"></span></p>' +
+      '<h3>' + esc(m.n) + '</h3><p>' + esc(m.s) + '</p><ul>' +
+      m.plays.map((id) => '<li><a href="#task-' + id + '" data-mirror="' + id + '">' + esc(PLAY[id].title) + '</a></li>').join('') +
+      '</ul></li>').join('');
+  }
+
+  function refresh() {
+    let tDone = 0, tAll = 0;
+    PHASES.forEach((ph) => {
+      const list = PLAYS.filter((p) => p.phase === ph.id);
+      const d = list.filter((p) => state.done[p.id]).length, n = list.length, skipped = !!state.skip[ph.id];
+      const pct = skipped ? 0 : Math.round((d / n) * 100);
+      if (!skipped) { tDone += d; tAll += n; }
+      const stop = $('#stop-' + ph.id);
+      stop.style.setProperty('--p', pct);
+      stop.classList.toggle('done', !skipped && d === n);
+      stop.classList.toggle('skipped', skipped);
+      $('#stopcount-' + ph.id).textContent = skipped ? 'skipped' : d + '/' + n;
+      $('#count-' + ph.id).textContent = skipped ? 'Skipped' : d + ' of ' + n + ' plays done';
+      $('#bar-' + ph.id).style.width = pct + '%';
+      $('#plays-' + ph.id).hidden = skipped;
+      $('#skipnote-' + ph.id).hidden = !skipped;
+      const sb = $('#skip-' + ph.id);
+      if (sb) sb.textContent = skipped ? 'Bring this stop back' : 'Nothing is actively wrong. Skip this stop.';
+    });
+    $('#meter-text').textContent = tDone + ' of ' + tAll + ' plays';
+    $('#meter-fill').style.width = (tAll ? Math.round((tDone / tAll) * 100) : 0) + '%';
+    $$('[data-play]').forEach((cb) => {
+      const on = !!state.done[cb.dataset.play];
+      cb.checked = on;
+      cb.closest('.play').classList.toggle('done', on);
+    });
+    const bd = BRANCH.filter((p) => state.done[p.id]).length;
+    $('#branch-count').textContent = bd + ' of ' + BRANCH.length + ' done.';
+    $$('[data-mirror]').forEach((el) => {
+      const on = !!state.done[el.dataset.mirror];
+      el.classList.toggle('done', on);
+      const st = $('.state', el);
+      if (st) st.textContent = on ? 'Done' : 'Open the play';
+    });
+    MOVES.forEach((m, i) => {
+      const d = m.plays.filter((id) => state.done[id]).length;
+      $('#movecount-' + i).textContent = d + '/' + m.plays.length + ' done';
+      $('#move-' + i).classList.toggle('done', d === m.plays.length);
+    });
+  }
+
+  /* ---------------- render: map ---------------- */
+  let openId = null;
+  function renderMap() {
+    $('#lines').innerHTML = LAYERS.map((L) => {
+      const st = TOOLS.filter((t) => t.layer === L.id).map((t) =>
+        '<li class="station" id="st-' + t.id + '" data-cost="' + t.cost + '"><button type="button" data-tool="' + t.id + '" aria-expanded="false" aria-controls="detail-' + L.id + '">' +
+        '<span class="dot" aria-hidden="true"></span><span class="nm">' + esc(t.name) + '</span><span class="cost">' + COST[t.cost] + '</span></button></li>').join('');
+      return '<section class="line" id="line-' + L.id + '" data-layer="' + L.id + '"><div class="line-head">' +
+        '<span class="bullet" aria-hidden="true">' + L.code + '</span><h3 class="line-name">' + esc(L.name) + '</h3>' +
+        '<p class="line-blurb">' + esc(L.blurb) + '</p><p class="line-count" id="linecount-' + L.id + '"></p></div>' +
+        '<ul class="stations">' + st + '</ul><div class="detail" id="detail-' + L.id + '" hidden></div></section>';
+    }).join('');
+  }
+
+  function stepLabel(p) { return (p.phase ? PHASE[p.phase].label : 'Clear your name') + ': ' + p.title; }
+
+  function openTool(id) {
+    $$('.detail').forEach((d) => { d.hidden = true; d.innerHTML = ''; });
+    $$('.station button').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    if (!id || openId === id) { openId = null; return; }
+    const t = TOOL[id]; openId = id;
+    const play = t.step ? PLAY[t.step] : null;
+    const d = $('#detail-' + t.layer);
+    d.innerHTML = '<h4>' + esc(t.name) + '</h4><dl>' +
+      '<dt>Does</dt><dd>' + esc(t.does) + '</dd>' +
+      '<dt>Won\'t</dt><dd>' + esc(t.limit) + '</dd>' +
+      '<dt>Cost</dt><dd>' + COST_LONG[t.cost] + '</dd>' +
+      (play ? '<dt>Used in</dt><dd><a href="#task-' + play.id + '">' + esc(stepLabel(play)) + '</a></dd>' : '') + '</dl>' +
+      '<div class="actions"><button type="button" class="btn" data-stack="' + t.id + '"></button>' +
+      (t.url ? '<a class="btn" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(t.name) + ' ↗</a>'
+             : '<a class="btn" href="#phone">See the carrier table</a>') + '</div>';
+    d.hidden = false;
+    $('[data-tool="' + id + '"]').setAttribute('aria-expanded', 'true');
+    refreshStack();
+  }
+
+  function refreshStack() {
+    let total = 0; const gaps = []; const started = anyStack();
+    LAYERS.forEach((L) => {
+      const mine = TOOLS.filter((t) => t.layer === L.id && state.stack[t.id]).length;
+      total += mine;
+      $('#linecount-' + L.id).textContent = mine ? mine + ' in your stack' : (started ? 'No coverage yet' : '');
+      $('#line-' + L.id).classList.toggle('gap', !mine && started);
+      if (!mine) gaps.push(L.name);
+    });
+    TOOLS.forEach((t) => $('#st-' + t.id).classList.toggle('mine', !!state.stack[t.id]));
+    $$('[data-stack]').forEach((b) => {
+      const on = !!state.stack[b.dataset.stack];
+      b.textContent = on ? 'In my stack. Remove.' : 'Add to my stack';
+      b.classList.toggle('primary', !on);
+    });
+    $('#stack-summary').textContent = !total
+      ? 'Mark the tools you already use. The map then shows which lines have no coverage.'
+      : 'Your stack: ' + total + (total === 1 ? ' tool' : ' tools') + ' across ' + (LAYERS.length - gaps.length) + ' of ' + LAYERS.length + ' lines. ' +
+        (gaps.length ? 'No coverage yet on: ' + gaps.join(', ') + '.' : 'Every line is covered.');
+  }
+  function anyStack() { return TOOLS.some((t) => state.stack[t.id]); }
+
+  /* ---------------- render: log ---------------- */
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  function parseISO(s) { const p = String(s || '').split('-').map(Number); return p.length === 3 && p.every((x) => !isNaN(x)) ? new Date(p[0], p[1] - 1, p[2]) : null; }
+  function shift(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  const fmt = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  const STATUSES = ['Found', 'Requested', 'Removed', 'Came back'];
+  let lastDeleted = null;
+
+  function cell(text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; }
+
+  function renderLog() {
+    const body = $('#log-body'); body.textContent = '';
+    const today = new Date(); const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const isExample = !state.log.length;
+    const rows = isExample ? [
+      { site: 'Example: a people-search site', exposed: 'Home address, phone, relatives', date: iso(shift(t0, -12)), status: 'Requested' },
+      { site: 'Example: a marketing data broker', exposed: 'Old phone number, email', date: iso(shift(t0, -50)), status: 'Removed' }
+    ] : state.log;
+    rows.forEach((r, i) => {
+      const tr = document.createElement('tr'); if (isExample) tr.className = 'example';
+      const req = parseISO(r.date);
+      tr.appendChild(cell(r.site)); tr.appendChild(cell(r.exposed || ''));
+      tr.appendChild(cell(req ? fmt(req) : ''));
+      const re = cell('');
+      if (req) {
+        const due = shift(req, 45); const s = document.createElement('span');
+        s.textContent = fmt(due) + (due <= t0 && !isExample ? ' (due)' : '');
+        if (due <= t0 && !isExample) s.className = 'due';
+        re.appendChild(s);
+      }
+      tr.appendChild(re);
+      const st = document.createElement('td');
+      if (isExample) { st.textContent = r.status; } else {
+        const sel = document.createElement('select'); sel.id = 'log-row-status-' + i; sel.dataset.logstatus = String(i);
+        sel.setAttribute('aria-label', 'Status for ' + r.site);
+        STATUSES.forEach((x) => { const o = document.createElement('option'); o.textContent = x; if (x === r.status) o.selected = true; sel.appendChild(o); });
+        st.appendChild(sel);
+      }
+      tr.appendChild(st);
+      const del = document.createElement('td');
+      if (!isExample) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.dataset.logdel = String(i);
+        b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + r.site + ' from the log'); del.appendChild(b);
+      }
+      tr.appendChild(del); body.appendChild(tr);
+    });
+    setLogLine(isExample ? 'Two examples are shown. They disappear when you add your first entry.'
+      : state.log.length + (state.log.length === 1 ? ' entry' : ' entries') + ', saved in this browser.');
+  }
+  function setLogLine(text, undo) {
+    const p = $('#log-status-line'); p.textContent = text + ' ';
+    if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn'; b.id = 'log-undo'; b.textContent = 'Undo'; p.appendChild(b); }
+  }
+  function logText() {
+    return ['Site\tExposed\tRequested\tRe-check\tStatus'].concat(state.log.map((r) => {
+      const req = parseISO(r.date);
+      return [r.site, r.exposed || '', req ? iso(req) : '', req ? iso(shift(req, 45)) : '', r.status].join('\t');
+    })).join('\n');
+  }
+
+  /* ---------------- events ---------------- */
+  function reveal(id) {
+    const el = id && document.getElementById(id); if (!el) return;
+    const ph = el.closest('.phase');
+    if (ph && state.skip[ph.dataset.phase]) {
+      delete state.skip[ph.dataset.phase]; save(); refresh();
+      requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+    }
+    if (el.classList.contains('play')) {
+      const det = $('details', el); if (det) det.open = true;
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    }
+  }
+
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.matches('[data-play]')) {
+      if (t.checked) state.done[t.dataset.play] = true; else delete state.done[t.dataset.play];
+      save(); refresh();
+    } else if (t.id === 'free-only') {
+      $('#lines').classList.toggle('free-only', t.checked);
+    } else if (t.matches('[data-logstatus]')) {
+      const r = state.log[Number(t.dataset.logstatus)]; if (r) { r.status = t.value; save(); }
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a) { const id = a.getAttribute('href').slice(1); setTimeout(() => reveal(id), 0); return; }
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.skip) {
+      if (state.skip[b.dataset.skip]) delete state.skip[b.dataset.skip]; else state.skip[b.dataset.skip] = true;
+      save(); refresh();
+    } else if (b.dataset.tool) {
+      openTool(b.dataset.tool);
+    } else if (b.dataset.stack) {
+      if (state.stack[b.dataset.stack]) delete state.stack[b.dataset.stack]; else state.stack[b.dataset.stack] = true;
+      save(); refreshStack();
+    } else if (b.dataset.logdel) {
+      const i = Number(b.dataset.logdel); lastDeleted = { i: i, row: state.log.splice(i, 1)[0] };
+      save(); renderLog(); setLogLine('Removed ' + lastDeleted.row.site + '.', true);
+    } else if (b.id === 'log-undo') {
+      if (lastDeleted) { state.log.splice(lastDeleted.i, 0, lastDeleted.row); lastDeleted = null; save(); renderLog(); }
+    } else if (b.id === 'log-copy') {
+      if (!state.log.length) { setLogLine('Nothing to copy yet. Add your first entry above.'); return; }
+      const text = logText(); const out = $('#log-out');
+      const fallback = () => { out.value = text; out.hidden = false; out.focus(); out.select(); setLogLine('Copy didn\'t go through. The log is selected below, so press copy.'); };
+      try { navigator.clipboard.writeText(text).then(() => setLogLine('Copied. Paste it into a note or spreadsheet.'), fallback); } catch (err) { fallback(); }
+    } else if (b.id === 'reset') {
+      if (b.dataset.armed) {
+        state.done = {}; state.skip = {}; state.stack = {}; state.log = []; save();
+        delete b.dataset.armed; b.textContent = 'Progress cleared';
+        openId = null; openTool(null); refresh(); refreshStack(); renderLog();
+        setTimeout(() => { b.textContent = 'Reset my progress'; }, 2500);
+      } else {
+        b.dataset.armed = '1'; b.textContent = 'Confirm: erase my ticks, stack, and log';
+        setTimeout(() => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'Reset my progress'; } }, 6000);
+      }
+    }
+  });
+
+  $('#log-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const site = $('#log-site').value.trim(); if (!site) return;
+    state.log.push({ site: site, exposed: $('#log-exposed').value.trim(), date: $('#log-date').value || iso(new Date()), status: $('#log-status').value });
+    save(); $('#log-site').value = ''; $('#log-exposed').value = ''; renderLog(); $('#log-site').focus();
+  });
+
+  window.addEventListener('hashchange', () => reveal(location.hash.slice(1)));
+
+  /* ---------------- boot ---------------- */
+  load();
+  renderRoute(); renderPhases(); renderMirrors(); renderMap();
+  refresh(); refreshStack();
+  $('#log-date').value = iso(new Date());
+  renderLog();
+  if (location.hash) {
+    const id = location.hash.slice(1);
+    requestAnimationFrame(() => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); reveal(id); } });
+  }
+})();
+</script>
+</body>
+</html>
