@@ -8,240 +8,310 @@
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>SecurityCheck Playbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=DM+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  /* Layout: an app shell. A grey canvas with white cards; a left rail (a tab row on phones) switches
-     between short views, so nobody faces the whole playbook at once.
-     Green marks progress, blue navigates, orange asks for action, grey carries the structure. */
-  --bg:#F2F4F6; --surface:#FFFFFF; --sunk:#E8ECF0; --line:#D5DBE2;
-  --ink:#17212B; --ink-2:#44515E; --ink-3:#5E6B78;
-  --green:#0A7A53; --green-fill:#0A7A53; --on-green:#FFFFFF; --green-soft:#E0F3EA;
-  --blue:#1A5AC8; --blue-fill:#1A5AC8; --on-blue:#FFFFFF; --blue-soft:#E4EDFB;
-  --orange:#A94C06; --orange-fill:#F28B22; --on-orange:#2B1702; --orange-soft:#FDEFDD;
-  --shadow:0 1px 2px rgba(23,33,43,.06),0 4px 14px rgba(23,33,43,.05);
-  --float:0 10px 32px rgba(23,33,43,.22);
-  --flash:rgba(242,139,34,.28);
-  --font-head:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --r-card:14px; --r-ctl:10px;
+  /* Layout: a security product site. A black top bar; every view opens on a rounded dark hero
+     panel with a soft glow and a big, tightly set headline with one gradient phrase; the work sits
+     below in outlined cards. Blue leads and navigates, green marks progress, orange flags what
+     needs attention, grey carries the structure. */
+  --bg:#EEF1F7; --surface:#FFFFFF; --raised:#F6F8FB; --sunk:#E6EBF2; --line:#DCE2EB; --line-2:#C5CEDA;
+  --ink:#0B111D; --ink-2:#3D485A; --ink-3:#5A6578;
+  --blue:#1E53D8; --blue-fill:#2F66EE; --on-blue:#FFFFFF; --blue-soft:#E2EAFD;
+  --green:#06774B; --green-fill:#15B06A; --on-green:#03150C; --green-soft:#DBF3E7;
+  --orange:#AC4800; --orange-fill:#FF7A1A; --on-orange:#1F0C00; --orange-soft:#FFE9D9;
+  --grad-ink:linear-gradient(92deg,#1E53D8 0%,#0B8B86 55%,#06774B 100%);
+  --wash1:rgba(47,102,238,.13); --wash2:rgba(21,176,106,.08);
+  --shadow:0 1px 2px rgba(11,17,29,.05),0 10px 28px rgba(11,17,29,.06);
+  --float:0 16px 44px rgba(11,17,29,.30);
+  --glow:0 8px 24px rgba(47,102,238,.35);
+  --flash:rgba(255,122,26,.30);
+  /* Always-dark surfaces: the top bar, hero panels, the five-moves band and the footer. */
+  --hero-bg:#05070D; --hero-bg-2:#0B1120; --hero-ink:#F3F6FB; --hero-ink-2:#BCC6D7; --hero-ink-3:#8C98AD;
+  --hero-line:rgba(255,255,255,.11); --hero-line-2:rgba(255,255,255,.32); --hero-card:rgba(255,255,255,.05);
+  --hero-blue:#86ADFF; --hero-green:#4BE2A3; --hero-orange:#FF9C55; --on-hero-green:#03140B;
+  --grad:linear-gradient(92deg,#86ADFF 0%,#52D9CB 52%,#4BE2A3 100%);
+  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r-card:18px; --r-ctl:10px; --r-hero:28px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#11161B; --surface:#192027; --sunk:#232C35; --line:#323D48;
-    --ink:#E7EBEF; --ink-2:#B6C0CA; --ink-3:#909CA8;
-    --green:#55D8A4; --green-fill:#3CC892; --on-green:#052A1B; --green-soft:#13352A;
-    --blue:#8DB6FF; --blue-fill:#6EA1FF; --on-blue:#07182F; --blue-soft:#182B48;
-    --orange:#FFB066; --orange-fill:#F59A3A; --on-orange:#2B1702; --orange-soft:#3B2913;
-    --shadow:none; --flash:rgba(245,154,58,.25); --float:0 10px 32px rgba(0,0,0,.55);
+    --bg:#05070D; --surface:#0C111C; --raised:#111826; --sunk:#151E30; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
+    --ink:#EEF2F8; --ink-2:#B5BFD1; --ink-3:#8C98AD;
+    --blue:#8DB1FF; --blue-fill:#2F66EE; --on-blue:#FFFFFF; --blue-soft:rgba(47,102,238,.18);
+    --green:#55E0A7; --green-fill:#22C77F; --on-green:#03140B; --green-soft:rgba(34,199,127,.14);
+    --orange:#FFA463; --orange-fill:#FF7A1A; --on-orange:#1F0C00; --orange-soft:rgba(255,122,26,.15);
+    --grad-ink:linear-gradient(92deg,#86ADFF 0%,#52D9CB 52%,#4BE2A3 100%);
+    --wash1:rgba(47,102,238,.16); --wash2:rgba(34,199,127,.07);
+    --shadow:none; --float:0 16px 44px rgba(0,0,0,.65); --glow:0 8px 28px rgba(47,102,238,.45); --flash:rgba(255,122,26,.25);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#11161B; --surface:#192027; --sunk:#232C35; --line:#323D48;
-  --ink:#E7EBEF; --ink-2:#B6C0CA; --ink-3:#909CA8;
-  --green:#55D8A4; --green-fill:#3CC892; --on-green:#052A1B; --green-soft:#13352A;
-  --blue:#8DB6FF; --blue-fill:#6EA1FF; --on-blue:#07182F; --blue-soft:#182B48;
-  --orange:#FFB066; --orange-fill:#F59A3A; --on-orange:#2B1702; --orange-soft:#3B2913;
-  --shadow:none; --flash:rgba(245,154,58,.25); --float:0 10px 32px rgba(0,0,0,.55);
+  --bg:#05070D; --surface:#0C111C; --raised:#111826; --sunk:#151E30; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
+  --ink:#EEF2F8; --ink-2:#B5BFD1; --ink-3:#8C98AD;
+  --blue:#8DB1FF; --blue-fill:#2F66EE; --on-blue:#FFFFFF; --blue-soft:rgba(47,102,238,.18);
+  --green:#55E0A7; --green-fill:#22C77F; --on-green:#03140B; --green-soft:rgba(34,199,127,.14);
+  --orange:#FFA463; --orange-fill:#FF7A1A; --on-orange:#1F0C00; --orange-soft:rgba(255,122,26,.15);
+  --grad-ink:linear-gradient(92deg,#86ADFF 0%,#52D9CB 52%,#4BE2A3 100%);
+  --wash1:rgba(47,102,238,.16); --wash2:rgba(34,199,127,.07);
+  --shadow:none; --float:0 16px 44px rgba(0,0,0,.65); --glow:0 8px 28px rgba(47,102,238,.45); --flash:rgba(255,122,26,.25);
   color-scheme:dark;
 }
 
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
-h1,h2,h3,h4{font-family:var(--font-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.55;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(72rem 40rem at 88% -8%,var(--wash1),transparent 62%),radial-gradient(60rem 36rem at -12% 4%,var(--wash2),transparent 60%),var(--bg);background-repeat:no-repeat;background-color:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero-bg)}
+[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 5.5rem)}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.04;letter-spacing:-.032em}
 h1:focus{outline:none}
-h2{font-weight:600;font-size:1.3rem;line-height:1.25}
-h3{font-weight:600;font-size:1.05rem;line-height:1.3}
-h4{font-weight:600;font-size:1rem;line-height:1.3}
+h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.022em}
+h3{font-size:1.08rem;line-height:1.3;letter-spacing:-.012em}
+h4{font-size:1rem}
 p{margin:0}
 a{color:var(--blue);text-underline-offset:.18em}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--blue-fill);outline-offset:2px;border-radius:6px}
+em{font-style:normal}
+h1 em,h2 em,.close em{background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:78rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* ---------- shell ---------- */
-.side{display:contents}
-.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--surface);padding-block:.75rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
-.brand-mark{display:grid;place-items:center;width:2rem;height:2rem;border-radius:9px;background:var(--green-fill);color:var(--on-green)}
-.mini{display:grid;gap:.3rem;min-width:8.5rem;font-size:.84rem;font-weight:600;color:var(--ink-2);text-decoration:none;font-variant-numeric:tabular-nums}
-.mini-track{display:block;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
-.mini-fill{display:block;height:100%;width:0;background:var(--green-fill);border-radius:3px;transition:width .3s ease}
-.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:.3rem;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--line);padding-block:.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border-radius:99px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.93rem;white-space:nowrap}
-.tabs a:hover{background:var(--sunk)}
-.tabs a[aria-current="page"]{background:var(--blue-soft);color:var(--blue)}
-.tabs .group{display:none}
-.main{padding-block:1.5rem 6.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.main-inner{max-width:58rem;margin-inline:auto}
-@media (min-width:62rem){
-  .shell{display:grid;grid-template-columns:16rem minmax(0,1fr);align-items:start}
-  .side{display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:env(safe-area-inset-top,0px);min-height:100dvh;max-height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding-block:1.25rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
-  .top{flex-direction:column;align-items:stretch;gap:1.1rem;padding:0;background:none}
-  .tabs{position:static;flex-direction:column;gap:.15rem;overflow:visible;border:0;padding:0;background:none}
-  .tabs a{border-radius:var(--r-ctl);padding:.55rem .7rem}
-  .tabs .group{display:block;font-size:.76rem;font-weight:700;color:var(--ink-3);padding:.9rem .7rem .3rem}
-  .tabs .group:first-child{padding-top:0}
-  .main{padding-block:2.5rem 7rem}
-  .main-inner{padding-inline:1.5rem}
-  [id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 1.5rem)}
-}
+/* ---------- top of page ---------- */
+.utility{background:var(--hero-bg-2);color:var(--hero-ink-3);font-size:.8rem;border-bottom:1px solid var(--hero-line)}
+.utility .wrap{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 1.1rem;padding-block:.45rem}
+.utility span + span::before{content:"";display:inline-block;width:1px;height:.8em;margin-right:1.1rem;background:var(--hero-line-2);vertical-align:-1px}
+@media (max-width:40rem){ .utility .wrap{justify-content:center} .utility span:nth-child(n+2){display:none} }
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--hero-bg);border-bottom:1px solid var(--hero-line)}
+.topbar .wrap{display:flex;align-items:center;gap:1.25rem;min-height:4.25rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.22rem;letter-spacing:-.03em;color:var(--hero-ink);text-decoration:none;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:9px;background:var(--grad);color:var(--hero-bg)}
+.nav{display:none;gap:.15rem;margin-left:1rem}
+.nav a{padding:.5rem .7rem;border-radius:8px;color:var(--hero-ink-2);text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}
+.nav a:hover{color:var(--hero-ink);background:var(--hero-card)}
+.nav a[aria-current="page"]{color:var(--hero-ink);box-shadow:inset 0 -2px 0 var(--hero-blue);border-radius:8px 8px 0 0}
+.bar-right{display:flex;align-items:center;gap:.6rem;margin-left:auto}
+.mini{display:none;gap:.3rem;min-width:9rem;padding:.45rem .8rem;border:1px solid var(--hero-line);border-radius:99px;color:var(--hero-ink);text-decoration:none;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.mini:hover{border-color:var(--hero-line-2)}
+.mini-track{display:block;height:4px;border-radius:2px;background:var(--hero-line);overflow:hidden}
+.mini-fill{display:block;height:100%;width:0;background:var(--hero-green);border-radius:2px;transition:width .3s ease}
+.menu-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:2.6rem;padding:.4rem .85rem;border:1px solid var(--hero-line);border-radius:var(--r-ctl);background:var(--hero-card);color:var(--hero-ink);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.menu-btn:hover{border-color:var(--hero-line-2)}
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--hero-bg);border-bottom:1px solid var(--hero-line);box-shadow:0 24px 40px rgba(0,0,0,.45);max-height:calc(100dvh - 5rem);overflow-y:auto}
+.menu .wrap{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));padding-block:1rem 1.25rem}
+.menu a{display:flex;align-items:center;gap:.75rem;padding:.7rem .8rem;border-radius:12px;color:var(--hero-ink);text-decoration:none;font-weight:600;line-height:1.25}
+.menu a small{display:block;font-weight:400;font-size:.84rem;color:var(--hero-ink-3)}
+.menu a:hover,.menu a[aria-current="page"]{background:var(--hero-card)}
+.menu a .ic-wrap{background:var(--hero-card);color:var(--hero-blue)}
+.topbar :focus-visible,.hero :focus-visible,.five :focus-visible,.foot :focus-visible,.dark-panel :focus-visible{outline-color:var(--hero-blue)}
+@media (min-width:40rem){ .mini{display:grid} }
+@media (min-width:72rem){ .nav{display:flex} .menu-btn,.menu{display:none!important} }
 
-/* ---------- shared pieces ---------- */
-.view{display:grid;gap:2.25rem}
-.view > header{display:grid;gap:.6rem}
-.tag{font-size:.86rem;font-weight:700;color:var(--green)}
-.lede{font-size:1.08rem;color:var(--ink-2);max-width:40rem}
-.sec{display:grid;gap:1rem}
-.sec > p{color:var(--ink-2);max-width:42rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:1.25rem}
-.grid2,.grid3,.grid4{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr)}
+/* ---------- views + shared pieces ---------- */
+.main{padding-block:clamp(1rem,2.5vw,1.75rem) 7rem}
+.view{display:grid;gap:clamp(2.75rem,6vw,5rem)}
+.hero,.dark-panel{position:relative;isolation:isolate;overflow:hidden;color:var(--hero-ink);border:1px solid var(--hero-line);
+  background:radial-gradient(42rem 26rem at 92% -6%,rgba(47,102,238,.42),transparent 62%),radial-gradient(34rem 22rem at -4% 108%,rgba(34,199,127,.22),transparent 62%),linear-gradient(180deg,var(--hero-bg-2),var(--hero-bg))}
+.hero{display:grid;gap:1.1rem;border-radius:var(--r-hero);padding:clamp(1.9rem,5.5vw,4.25rem) clamp(1.35rem,5.5vw,4.25rem)}
+.hero a:not(.btn){color:var(--hero-blue)}
+.hero h1 em,.dark-panel h2 em,.five em,.foot .close em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--orange)}
+.hero .eyebrow,.dark-panel .eyebrow{color:var(--hero-orange)}
+.lede{font-size:clamp(1.02rem,1.35vw,1.18rem);line-height:1.55;color:var(--ink-2);max-width:44rem}
+.hero .lede,.hero .count{color:var(--hero-ink-2)}
+.assure{display:inline-flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--hero-ink-3)}
+.assure .ic{color:var(--hero-green)}
+.sec{display:grid;gap:1.1rem}
+.sec > p{color:var(--ink-2);max-width:44rem}
+.sec-head{display:grid;justify-items:center;gap:.65rem;text-align:center;margin-bottom:.6rem}
+.sec-head h2{font-size:clamp(1.85rem,3.8vw,2.9rem);line-height:1.06;letter-spacing:-.03em;max-width:44rem}
+.sec-head p:not(.eyebrow){color:var(--ink-2);max-width:40rem;font-size:1.05rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:1.35rem}
+.dark-panel{border-radius:var(--r-card);padding:clamp(1.35rem,4vw,2.5rem);display:grid;gap:1.1rem}
+.dark-panel p{color:var(--hero-ink-2)}
+.dark-panel a:not(.btn){color:var(--hero-blue)}
+.grid2,.grid3,.grid4{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
 @media (min-width:40rem){ .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid4{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (min-width:48rem){ .grid3{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:52rem){ .grid3{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (min-width:72rem){ .grid4{grid-template-columns:repeat(4,minmax(0,1fr))} }
-.stack{display:grid;gap:.5rem;align-content:start}
+.stack{display:grid;gap:.55rem;align-content:start}
 .stack p{color:var(--ink-2)}
-.stack .btn{justify-self:start;margin-top:.25rem}
-.ic-wrap{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:10px;background:var(--blue-soft);color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.55rem 1rem;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;line-height:1.2;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--sunk)}
-.btn-primary{background:var(--orange-fill);border-color:var(--orange-fill);color:var(--on-orange)}
-.btn-primary:hover{background:var(--orange-fill);filter:brightness(1.06)}
-.btn-blue{background:var(--blue-fill);border-color:var(--blue-fill);color:var(--on-blue)}
-.btn-blue:hover{background:var(--blue-fill);filter:brightness(1.08)}
-.btn-sm{min-height:2.25rem;padding:.35rem .7rem;font-size:.88rem}
-.btn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.stack .btn{justify-self:start;margin-top:.3rem}
+.ic-wrap{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border-radius:12px;background:var(--blue-soft);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.6rem 1.05rem;border-radius:var(--r-ctl);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.95rem;line-height:1.2;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:filter .15s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink-3)}
+.btn-primary,.btn-blue{background:var(--blue-fill);border-color:var(--blue-fill);color:var(--on-blue);box-shadow:var(--glow)}
+.btn-primary:hover,.btn-blue:hover{border-color:var(--blue-fill);filter:brightness(1.1)}
+.btn-warn{background:var(--orange-fill);border-color:var(--orange-fill);color:var(--on-orange)}
+.btn-warn:hover{border-color:var(--orange-fill);filter:brightness(1.06)}
+.btn-ghost{background:transparent}
+.hero .btn:not(.btn-primary):not(.btn-blue):not(.btn-warn),.dark-panel .btn:not(.btn-primary):not(.btn-blue){background:transparent;border-color:var(--hero-line-2);color:var(--hero-ink)}
+.hero .btn:not(.btn-primary):not(.btn-blue):not(.btn-warn):hover,.dark-panel .btn:not(.btn-primary):not(.btn-blue):hover{background:var(--hero-card);border-color:var(--hero-ink-2)}
+.btn-lg{min-height:3.15rem;padding:.8rem 1.35rem;font-size:1.02rem}
+.btn-sm{min-height:2.3rem;padding:.35rem .75rem;font-size:.88rem}
+.btn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green-fill);color:var(--green)}
 .linkbtn{font:inherit;color:var(--blue);background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.18em;cursor:pointer;justify-self:start}
-.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .65rem;border-radius:99px;background:var(--sunk);color:var(--ink-2);font-size:.83rem;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .65rem;border:1px solid var(--line);border-radius:99px;background:var(--raised);color:var(--ink-2);font-size:.82rem;font-weight:600;white-space:nowrap}
 .chip .ic{width:1em;height:1em}
-.chip-free{background:var(--green-soft);color:var(--green)}
-.chip-urgent{background:var(--orange-soft);color:var(--orange)}
-.next-up{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-radius:var(--r-card);background:var(--blue-soft);color:var(--blue);font-weight:700;text-decoration:none}
+.chip-free{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.chip-urgent{background:var(--orange-soft);border-color:transparent;color:var(--orange)}
+.next-up{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.35rem;border-radius:16px;background:var(--blue-soft);color:var(--blue);font-weight:700;text-decoration:none}
 .next-up:hover{filter:brightness(.97)}
-.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
-.list > li{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem 1rem;align-items:center;padding:.95rem 1.15rem}
+.list,.doors,.recipes,.ranked,.plain,.five-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.list > li{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem 1rem;align-items:center;padding:1rem 1.25rem}
 @media (min-width:36rem){ .list > li{grid-template-columns:minmax(0,1fr) auto} }
-.list > li + li{border-top:1px solid var(--line)}
+.list > li + li,.doors li + li,.recipes li + li,.ranked li + li,.plain li + li{border-top:1px solid var(--line)}
 .list strong{display:block;line-height:1.35}
 .list .d{display:block;color:var(--ink-2);font-size:.95rem}
 .list .btn{justify-self:start}
-.note{display:grid;gap:.5rem;padding:1.15rem 1.25rem;border-radius:var(--r-card);background:var(--sunk)}
-.note p{color:var(--ink-2);max-width:46rem}
+.note{display:grid;gap:.5rem;padding:1.25rem 1.35rem;border-radius:var(--r-card);background:var(--sunk)}
+.note p{color:var(--ink-2);max-width:48rem}
 
 /* ---------- home ---------- */
-.dash{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width:48rem){ .dash{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start} }
-.progress-card{display:grid;gap:1rem;align-content:start}
-.ring-row{display:flex;align-items:center;gap:1.1rem}
-.ring{width:6.5rem;height:6.5rem;flex:none}
+.hero-home{gap:0}
+.hero-grid{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr);align-items:center}
+@media (min-width:64rem){ .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:3.5rem} }
+.hero-copy{display:grid;gap:1.2rem;align-content:start}
+.hero-home h1{font-size:clamp(2.35rem,5.6vw,4.3rem);line-height:1.0;letter-spacing:-.038em}
+.hero-copy .actions{margin-top:.4rem}
+.window{border:1px solid var(--hero-line);border-radius:16px;background:rgba(255,255,255,.035);box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;min-width:0}
+.win-bar{display:flex;align-items:center;gap:.7rem;padding:.6rem .85rem;border-bottom:1px solid var(--hero-line);font-family:var(--mono);font-size:.76rem;color:var(--hero-ink-3)}
+.win-dots{display:inline-flex;gap:.35rem}
+.win-dots i{width:.6rem;height:.6rem;border-radius:50%;background:var(--hero-line-2)}
+.win-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-live{display:inline-flex;align-items:center;gap:.35rem;padding:.1rem .5rem;border:1px solid var(--hero-line);border-radius:99px;color:var(--hero-green);text-transform:uppercase;letter-spacing:.08em;font-size:.68rem}
+.win-live::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--hero-green)}
+.win-body{display:grid;gap:1.05rem;padding:1.15rem 1.2rem 1.3rem}
+.ring-row{display:flex;align-items:center;gap:1rem}
+.ring{width:5.25rem;height:5.25rem;flex:none}
 .ring circle{fill:none;stroke-width:10}
-.ring .track{stroke:var(--sunk)}
-.ring .val{stroke:var(--green-fill);stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .4s ease}
-.ring text{font-family:var(--font-head);font-weight:700;font-size:26px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.ring-row p{color:var(--ink-2)}
-.ring-row strong{display:block;font-family:var(--font-head);font-weight:600;font-size:1.15rem;color:var(--ink)}
-.prows{display:grid;gap:.1rem}
-.prow{display:grid;grid-template-columns:5.25rem minmax(0,1fr) 4.6rem;align-items:center;gap:.75rem;padding:.42rem .5rem;margin-inline:-.5rem;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.93rem;font-weight:600}
-.prow:hover{background:var(--sunk)}
-.prow-bar{display:block;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
-.prow:hover .prow-bar{background:var(--line)}
-.prow-bar i{display:block;height:100%;background:var(--green-fill);border-radius:3px}
-.prow-count{font-size:.82rem;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right}
-.next-card{display:grid;gap:.75rem;align-content:start;background:var(--orange-soft);border-color:transparent;box-shadow:none}
-.next-card .label{font-size:.84rem;font-weight:700;color:var(--orange)}
-.next-card > p:not(.label){color:var(--ink-2)}
-.next-card .chip{background:var(--surface)}
-.tile{display:flex;align-items:center;gap:.8rem;padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.3}
-.tile:hover{border-color:var(--blue)}
-.tile small{display:block;font-weight:400;font-size:.88rem;color:var(--ink-3);margin-top:.1rem}
+.ring .track{stroke:var(--hero-line)}
+.ring .val{stroke:var(--hero-green);stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .4s ease}
+.ring text{font-family:var(--font);font-weight:700;font-size:27px;fill:var(--hero-ink);text-anchor:middle;dominant-baseline:central}
+.ring-row p{color:var(--hero-ink-2);font-size:.92rem}
+.ring-row strong{display:block;font-size:1.1rem;color:var(--hero-ink);letter-spacing:-.015em}
+.prows{display:grid;gap:.05rem}
+.prow{display:grid;grid-template-columns:4.9rem minmax(0,1fr) 4.4rem;align-items:center;gap:.75rem;padding:.36rem .5rem;margin-inline:-.5rem;border-radius:8px;color:var(--hero-ink);text-decoration:none;font-size:.9rem;font-weight:600}
+.prow:hover{background:var(--hero-card)}
+.prow-bar{display:block;height:5px;border-radius:3px;background:var(--hero-line);overflow:hidden}
+.prow-bar i{display:block;height:100%;background:var(--hero-green);border-radius:3px}
+.prow-count{font-family:var(--mono);font-size:.76rem;font-weight:400;color:var(--hero-ink-3);text-align:right;font-variant-numeric:tabular-nums}
+.win-next{display:grid;gap:.6rem;padding-top:1.05rem;border-top:1px solid var(--hero-line)}
+.win-next .label{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-orange)}
+.win-next h2{font-size:1.2rem;color:var(--hero-ink)}
+.win-next > p:not(.label){color:var(--hero-ink-2);font-size:.92rem}
+.win-next .chip{background:var(--hero-card);border-color:var(--hero-line);color:var(--hero-ink-2)}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem;text-align:center}
+@media (min-width:52rem){ .stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.stats li{display:grid;gap:.3rem;justify-items:center}
+.stats strong{font-size:clamp(2.2rem,4.2vw,3.3rem);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats strong span{color:var(--blue)}
+.stats li:nth-child(even) strong span{color:var(--green)}
+.stats small{max-width:15rem;font-size:.92rem;color:var(--ink-2);line-height:1.4}
+.tile{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.3;letter-spacing:-.01em;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--blue-fill);transform:translateY(-2px)}
+.tile small{display:block;margin-top:.15rem;font-weight:400;font-size:.9rem;color:var(--ink-3);letter-spacing:0}
 .tile.urgent{background:var(--orange-soft);border-color:transparent;box-shadow:none}
-.tile.urgent:hover{border-color:var(--orange)}
+.tile.urgent:hover{border-color:var(--orange-fill)}
 .tile.urgent .ic-wrap{background:var(--orange-fill);color:var(--on-orange)}
 .tile.urgent small{color:var(--ink-2)}
 .tile > .ic:last-child{margin-left:auto;color:var(--ink-3)}
-.five{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
-.five li + li{border-top:1px solid var(--line)}
-.five a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.85rem 1.15rem;color:var(--ink);text-decoration:none}
-.five a:hover{background:var(--sunk)}
-.five .n{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--sunk);color:var(--ink-2);font-family:var(--font-head);font-weight:600;font-size:.95rem}
-.five a.done .n{background:var(--green-fill);color:var(--on-green)}
-.five .t{display:block;font-weight:700;line-height:1.3}
-.five .s{display:block;font-size:.92rem;color:var(--ink-2)}
-.five .state{font-size:.84rem;font-weight:700;color:var(--blue);white-space:nowrap}
-.five a.done .state{color:var(--green)}
+.tile .state{margin-left:auto;font-size:.84rem;font-weight:700;color:var(--green);white-space:nowrap}
+.tile .state:empty{display:none}
+.tile.done .ic-wrap{background:var(--green-fill);color:var(--on-green)}
+.five{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--r-card);overflow:hidden;color:var(--hero-ink);border:1px solid var(--hero-line);
+  background:radial-gradient(40rem 22rem at 105% 115%,rgba(255,122,26,.26),transparent 62%),radial-gradient(42rem 24rem at -5% -15%,rgba(47,102,238,.36),transparent 62%),var(--hero-bg-2)}
+.five li + li{border-top:1px solid var(--hero-line)}
+@media (min-width:60rem){ .five{grid-template-columns:repeat(5,minmax(0,1fr))} .five li + li{border-top:0;border-left:1px solid var(--hero-line)} }
+.five a{display:flex;flex-direction:column;gap:.9rem;height:100%;padding:1.4rem 1.3rem 1.5rem;color:var(--hero-ink);text-decoration:none}
+.five a:hover{background:var(--hero-card)}
+.five .n{align-self:flex-start;padding:.1rem .4rem;border:1px solid var(--hero-line-2);border-radius:5px;font-family:var(--mono);font-size:.74rem;color:var(--hero-ink-2)}
+.five a.done .n{background:var(--hero-green);border-color:var(--hero-green);color:var(--on-hero-green)}
+.five a > span:nth-child(2){display:grid;gap:.5rem}
+.five .t{font-size:1.32rem;font-weight:700;line-height:1.12;letter-spacing:-.025em}
+.five .s{font-size:.92rem;color:var(--hero-ink-2)}
+.five .state{margin-top:auto;font-size:.84rem;font-weight:700;color:var(--hero-blue)}
+.five a.done .state{color:var(--hero-green)}
+.defs{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:40rem){ .defs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:64rem){ .defs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.defs .tile{flex-direction:column;align-items:flex-start;gap:.8rem;padding:1.4rem 1.35rem;font-size:1.12rem;--acc:var(--blue);--acc-soft:var(--blue-soft);--acc-fill:var(--blue-fill)}
+.defs .tile:nth-child(3n+2){--acc:var(--green);--acc-soft:var(--green-soft);--acc-fill:var(--green-fill)}
+.defs .tile:nth-child(3n){--acc:var(--orange);--acc-soft:var(--orange-soft);--acc-fill:var(--orange-fill)}
+.defs .tile:hover{border-color:var(--acc-fill)}
+.defs .tile .ic-wrap{background:var(--acc-soft);color:var(--acc)}
+.defs .tile > span:nth-child(2){color:var(--acc)}
+.defs .tile small{font-size:.95rem;color:var(--ink-2)}
+.defs .tile .state{margin-left:0}
 
 /* ---------- plan ---------- */
-.stepper{display:flex;gap:.5rem;overflow-x:auto;padding-block:.25rem;scrollbar-width:none}
+.stepper{display:flex;gap:.6rem;overflow-x:auto;padding-block:.25rem;scrollbar-width:none}
 .stepper::-webkit-scrollbar{display:none}
-.stage{flex:1 0 auto;display:grid;gap:.1rem;min-width:6.4rem;padding:.6rem .85rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
-.stage:hover{border-color:var(--blue)}
-.stage-label{font-family:var(--font-head);font-weight:600}
-.stage-count{font-size:.84rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.stage[aria-current="step"]{border-color:var(--blue);background:var(--blue-soft)}
-.stage[aria-current="step"] .stage-count{color:var(--ink-2)}
-.stage.done .stage-count{color:var(--green);font-weight:700}
+.stage{flex:1 0 auto;display:grid;gap:.1rem;min-width:6.6rem;padding:.7rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.stage:hover{border-color:var(--blue-fill)}
+.stage-label{font-weight:700;letter-spacing:-.015em}
+.stage-count{font-family:var(--mono);font-size:.78rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.stage[aria-current="step"]{border-color:var(--blue-fill);box-shadow:0 0 0 3px var(--blue-soft)}
+.stage.done .stage-count{color:var(--green);font-weight:500}
 .stage.emergency{border-style:dashed}
 .phase-panel{display:grid;gap:1.25rem}
-.panel-head{display:grid;gap:.55rem}
-.panel-head .outcome{color:var(--ink-2);max-width:42rem}
+.panel-head{display:grid;gap:.6rem}
+.panel-head h2{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.028em}
+.panel-head .outcome{color:var(--ink-2);max-width:44rem;font-size:1.04rem}
 .bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--green-fill);border-radius:4px;transition:width .3s ease}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-fill),#3FD3C0);border-radius:4px;transition:width .3s ease}
 .count{font-size:.9rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.gate{display:grid;gap:.9rem;justify-items:start;padding:1.25rem;border-radius:var(--r-card);background:var(--orange-soft)}
-.gate p{max-width:40rem}
+.gate{display:grid;gap:.9rem;justify-items:start;padding:1.35rem;border:1px solid var(--orange-fill);border-radius:var(--r-card);background:var(--orange-soft)}
+.gate p{max-width:42rem;color:var(--ink-2)}
 .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
-.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;padding:1.1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;padding:1.2rem 1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:border-color .15s}
+.step:hover{border-color:var(--line-2)}
 .step.done{background:var(--green-soft);border-color:transparent;box-shadow:none}
 .tick{appearance:none;-webkit-appearance:none;width:1.75rem;height:1.75rem;margin:0;border:2px solid var(--ink-3);border-radius:50%;background:var(--surface);display:grid;place-content:center;cursor:pointer}
-.tick:hover{border-color:var(--green)}
+.tick:hover{border-color:var(--green-fill)}
 .tick:checked{background:var(--green-fill);border-color:var(--green-fill)}
 .tick:checked::after{content:"";width:.8rem;height:.45rem;border-left:2.5px solid var(--on-green);border-bottom:2.5px solid var(--on-green);transform:translateY(-1px) rotate(-45deg)}
-.step-title{display:block;font-family:var(--font-head);font-weight:600;font-size:1.05rem;line-height:1.3;cursor:pointer}
-.step-why{margin:.3rem 0 .7rem;color:var(--ink-2);max-width:42rem}
-details.how{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.step-title{display:block;font-weight:700;font-size:1.1rem;line-height:1.3;letter-spacing:-.018em;cursor:pointer}
+.step-why{margin:.3rem 0 .75rem;color:var(--ink-2);max-width:44rem}
+details.how{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
 .step.done details.how{border-top-color:transparent;padding-top:0}
 details.how summary{width:fit-content;cursor:pointer;color:var(--blue);font-weight:700}
-details.how ol{margin:.7rem 0 0;padding-left:1.3rem;display:grid;gap:.45rem;max-width:42rem}
-.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+details.how ol{margin:.75rem 0 0;padding-left:1.3rem;display:grid;gap:.5rem;max-width:44rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.95rem}
 .step.flash{animation:flash 1.8s ease-out}
 @keyframes flash{from{box-shadow:0 0 0 6px var(--flash)}to{box-shadow:0 0 0 6px transparent}}
-@media (prefers-reduced-motion: reduce){ .step.flash{animation:none;outline:3px solid var(--orange-fill)} .mini-fill,.bar i,.ring .val{transition:none} }
+@media (prefers-reduced-motion: reduce){ .step.flash{animation:none;outline:3px solid var(--orange-fill)} .mini-fill,.bar i,.ring .val,.tile,.btn{transition:none} .tile:hover{transform:none} }
 
 /* ---------- check ---------- */
-.feature{display:grid;gap:1rem;background:var(--blue-soft);border-color:transparent;box-shadow:none}
-.feature-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width:48rem){ .feature-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem} }
-.feature-grid > div{display:grid;gap:.8rem;align-content:start;color:var(--ink-2)}
-.dots{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;align-content:start}
-.dots li{position:relative;padding-left:1.2rem;color:var(--ink-2)}
-.dots li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--blue-fill)}
-.dots strong{color:var(--ink)}
-.recipes{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
-.recipes li{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem 1.25rem;align-items:center;padding:.85rem 1.15rem}
+.feature-grid{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:52rem){ .feature-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem} }
+.feature-grid > div{display:grid;gap:.85rem;align-content:start}
+.bullets{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;align-content:start}
+.bullets li{position:relative;padding-left:1.25rem;color:var(--hero-ink-2)}
+.bullets li::before{content:"";position:absolute;left:0;top:.55em;width:.5rem;height:.5rem;border-radius:50%;background:var(--hero-green)}
+.bullets strong{color:var(--hero-ink)}
+.dark-panel h2{font-size:clamp(1.45rem,2.8vw,2.1rem);letter-spacing:-.028em}
+.recipes li{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem 1.25rem;align-items:center;padding:.9rem 1.25rem}
 @media (min-width:44rem){ .recipes li{grid-template-columns:minmax(0,17rem) minmax(0,1fr)} }
-.recipes li + li{border-top:1px solid var(--line)}
-.recipes code{justify-self:start;max-width:100%;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88rem;background:var(--sunk);color:var(--ink);padding:.3rem .55rem;border-radius:7px;overflow-wrap:anywhere;user-select:all}
+.recipes code{justify-self:start;max-width:100%;font-family:var(--mono);font-size:.86rem;background:var(--sunk);color:var(--ink);padding:.3rem .55rem;border-radius:7px;overflow-wrap:anywhere;user-select:all}
 .recipes span{color:var(--ink-2)}
-.doors{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
-.doors li{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem 1.25rem;padding:.95rem 1.15rem}
+.doors li{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem 1.25rem;padding:1rem 1.25rem}
 @media (min-width:48rem){ .doors li{grid-template-columns:11rem minmax(0,1fr) 15rem;align-items:center} }
-.doors li + li{border-top:1px solid var(--line)}
 .doors span{color:var(--ink-2)}
 .doors a{font-weight:700}
 
 /* ---------- phone + spyware ---------- */
 .moves{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
-.move{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem;padding:1.1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.move{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem;padding:1.2rem 1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 @media (min-width:48rem){ .move{grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);align-items:start} }
-.move .n{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-family:var(--font-head);font-weight:700}
+.move .n{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700}
 .move.done .n{background:var(--green-fill);color:var(--on-green)}
 .move p{color:var(--ink-2)}
 .move ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;grid-column:2}
@@ -249,18 +319,15 @@ details.how ol{margin:.7rem 0 0;padding-left:1.3rem;display:grid;gap:.45rem;max-
 .move ul a{display:inline-flex;align-items:baseline;gap:.45rem;font-weight:600}
 .move ul a::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--ink-3);transform:translateY(.05rem)}
 .move ul a.done::before{background:var(--green-fill);border-color:var(--green-fill)}
-.carrier dl{margin:0;display:grid;gap:.5rem}
-.carrier dt{font-size:.82rem;font-weight:700;color:var(--ink-3)}
+.carrier dl{margin:0;display:grid;gap:.55rem}
+.carrier dt{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .carrier dd{margin:0}
-.carrier .num{font-variant-numeric:tabular-nums;font-weight:700;user-select:all}
-.ranked{margin:0;padding:0;list-style:none;counter-reset:r;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
-.ranked li{counter-increment:r;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem;padding:.9rem 1.15rem;color:var(--ink-2)}
-.ranked li + li{border-top:1px solid var(--line)}
-.ranked li::before{content:counter(r);display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--green-soft);color:var(--green);font-family:var(--font-head);font-weight:700;font-size:.9rem}
+.carrier .num{font-family:var(--mono);font-variant-numeric:tabular-nums;user-select:all}
+.ranked{counter-reset:r}
+.ranked li{counter-increment:r;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem;padding:1rem 1.25rem;color:var(--ink-2)}
+.ranked li::before{content:counter(r,decimal-leading-zero);display:grid;place-items:center;width:2rem;height:1.6rem;border:1px solid var(--line-2);border-radius:6px;font-family:var(--mono);font-size:.78rem;color:var(--ink-2)}
 .ranked strong,.plain strong{color:var(--ink)}
-.plain{margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
-.plain li{padding:.9rem 1.15rem;color:var(--ink-2)}
-.plain li + li{border-top:1px solid var(--line)}
+.plain li{padding:1rem 1.25rem;color:var(--ink-2)}
 
 /* ---------- tools ---------- */
 .coverage{display:grid;gap:.9rem}
@@ -269,34 +336,36 @@ details.how ol{margin:.7rem 0 0;padding-left:1.3rem;display:grid;gap:.45rem;max-
 .cov .ic{width:1em;height:1em}
 .cov.on{background:var(--green-soft);color:var(--green)}
 .cov.gap{background:var(--orange-soft);color:var(--orange)}
-.controls{display:grid;gap:.75rem}
-.pills{display:flex;gap:.4rem;overflow-x:auto;padding-block:.2rem;scrollbar-width:none}
+.controls{display:grid;gap:.8rem}
+.pills{display:flex;gap:.45rem;overflow-x:auto;padding-block:.2rem;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 @media (min-width:48rem){ .pills{flex-wrap:wrap;overflow:visible} }
-.pill{display:inline-flex;align-items:center;gap:.4rem;flex:none;min-height:2.4rem;padding:.35rem .85rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-weight:600;font-size:.92rem;white-space:nowrap;cursor:pointer}
-.pill:hover{border-color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:.4rem;flex:none;min-height:2.45rem;padding:.35rem .9rem;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font:inherit;font-weight:600;font-size:.92rem;white-space:nowrap;cursor:pointer}
+.pill:hover{border-color:var(--blue-fill)}
 .pill[aria-pressed="true"]{background:var(--blue-fill);border-color:var(--blue-fill);color:var(--on-blue)}
 .pill .ic{width:1.05em;height:1.05em}
 .control-row{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
-.search{flex:1 1 14rem;display:flex;align-items:center;gap:.5rem;min-width:0;padding:0 .8rem;border:1px solid var(--ink-3);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink-3)}
-.search input{flex:1;min-width:0;min-height:2.75rem;border:0;background:none;color:var(--ink);font:inherit;outline:none}
-.search:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.search{flex:1 1 14rem;display:flex;align-items:center;gap:.5rem;min-width:0;padding:0 .85rem;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink-3)}
+.search input{flex:1;min-width:0;min-height:2.85rem;border:0;background:none;color:var(--ink);font:inherit;outline:none}
+.search:focus-within{outline:3px solid var(--blue-fill);outline-offset:2px}
 .check{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;cursor:pointer}
 .check input{width:1.15rem;height:1.15rem;accent-color:var(--green-fill)}
-.groups{display:grid;gap:2rem}
-.group{display:grid;gap:.9rem}
+.groups{display:grid;gap:2.25rem}
+.group{display:grid;gap:1rem}
 .group-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem}
 .group-head > div{flex:1 1 14rem;min-width:0}
+.group-head h2{font-size:1.4rem}
 .group-head p{color:var(--ink-2);font-size:.95rem}
 .group-count{font-size:.86rem;font-weight:700;color:var(--ink-3);white-space:nowrap}
 .group-count.on{color:var(--green)}
-.tool-grid{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr))}
-.tool{display:grid;gap:.55rem;align-content:start;grid-template-rows:auto auto 1fr auto;min-width:0;padding:1.05rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
-.tool.mine{border-color:var(--green)}
+.tool-grid{list-style:none;margin:0;padding:0;display:grid;gap:.85rem;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr))}
+.tool{display:grid;gap:.6rem;align-content:start;grid-template-rows:auto auto 1fr auto;min-width:0;padding:1.15rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:border-color .15s}
+.tool:hover{border-color:var(--line-2)}
+.tool.mine{border-color:var(--green-fill)}
 .tool-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
 .tool-top h3{overflow-wrap:anywhere}
-.badge{flex:none;padding:.12rem .55rem;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap}
-.badge-free{background:var(--green-soft);color:var(--green)}
+.badge{flex:none;padding:.15rem .5rem;border-radius:6px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.badge-free{background:var(--green-fill);color:var(--on-green)}
 .badge-tier{background:var(--blue-soft);color:var(--blue)}
 .badge-paid{background:var(--sunk);color:var(--ink-2)}
 .tool-does{color:var(--ink)}
@@ -305,53 +374,53 @@ details.how ol{margin:.7rem 0 0;padding-left:1.3rem;display:grid;gap:.45rem;max-
 
 /* ---------- log ---------- */
 .log-form{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));align-items:end}
-.log-form label{display:grid;gap:.3rem;min-width:0;font-size:.86rem;font-weight:700;color:var(--ink-2)}
-.log-form input,.log-form select,.entry select{min-width:0;min-height:2.75rem;padding:.5rem .65rem;border:1px solid var(--ink-3);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font:inherit;font-weight:400}
+.log-form label{display:grid;gap:.35rem;min-width:0;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.log-form input,.log-form select,.entry select{min-width:0;min-height:2.85rem;padding:.5rem .7rem;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none}
 .log-form input,.log-form select{width:100%}
 .entries{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.entry{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem 1rem;align-items:center;padding:1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.entry{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem 1rem;align-items:center;padding:1.05rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 @media (min-width:40rem){ .entry{grid-template-columns:minmax(0,1fr) auto} }
 .entry.example{background:none;border-style:dashed;box-shadow:none}
 .entry p{color:var(--ink-2);font-size:.95rem}
 .entry .due{color:var(--orange);font-weight:700}
-.entry .entry-site{font-weight:700;color:var(--ink);font-size:1rem}
+.entry .entry-site{font-weight:700;color:var(--ink);font-size:1.02rem}
 .log-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center;justify-content:space-between;color:var(--ink-2);font-size:.95rem}
 .log-meta p{flex:1 1 16rem;min-width:0}
-#log-out{width:100%;min-height:7rem;padding:.6rem;border:1px solid var(--ink-3);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.84rem}
+#log-out{width:100%;min-height:7rem;padding:.6rem;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:.84rem}
 
 /* ---------- footer ---------- */
-.foot{display:grid;gap:1rem;margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.92rem}
-.foot .close{font-family:var(--font-head);font-weight:600;font-size:1.2rem;color:var(--ink)}
-.foot p{max-width:46rem}
-.foot .btn{justify-self:start}
+.foot{position:relative;overflow:hidden;color:var(--hero-ink-3);border-top:1px solid var(--hero-line);
+  background:radial-gradient(40rem 22rem at 100% 0%,rgba(47,102,238,.30),transparent 62%),radial-gradient(34rem 20rem at 0% 100%,rgba(34,199,127,.14),transparent 62%),var(--hero-bg)}
+.foot .wrap{display:grid;gap:1.75rem;padding-block:clamp(3rem,7vw,5rem) calc(clamp(3rem,7vw,5rem) + 4rem)}
+.foot .close{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;line-height:1.06;letter-spacing:-.035em;color:var(--hero-ink);max-width:40rem;text-wrap:balance}
+.foot-cols{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);font-size:.9rem}
+@media (min-width:52rem){ .foot-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem} }
+.foot a{color:var(--hero-ink)}
+.foot .btn{justify-self:start;background:transparent;border-color:var(--hero-line-2);color:var(--hero-ink)}
+.foot .btn:hover{background:var(--hero-card)}
 noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-radius:var(--r-card)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-/* ---------- defenses tiles ---------- */
-.tile .state{margin-left:auto;font-size:.84rem;font-weight:700;color:var(--green);white-space:nowrap}
-.tile .state:empty{display:none}
-.tile.done .ic-wrap{background:var(--green-fill);color:var(--on-green)}
 
 /* ---------- assistant ---------- */
-.chat-launch{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:.55rem;min-height:3.25rem;padding:.7rem 1.2rem .7rem 1rem;border:0;border-radius:99px;background:var(--blue-fill);color:var(--on-blue);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:var(--float)}
-.chat-launch:hover{filter:brightness(1.08)}
+.chat-launch{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:.55rem;min-height:3.3rem;padding:.7rem 1.25rem .7rem 1.05rem;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:linear-gradient(135deg,#2F66EE,#1B8F86);color:#FFFFFF;font:inherit;font-weight:700;font-size:1rem;letter-spacing:-.01em;cursor:pointer;box-shadow:var(--float),var(--glow)}
+.chat-launch:hover{filter:brightness(1.1)}
 .chat-launch .ic{width:1.4em;height:1.4em}
-.chat{position:fixed;z-index:30;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(25rem,calc(100vw - 32px));height:min(40rem,calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--float);overflow:hidden}
+.chat{position:fixed;z-index:30;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(25rem,calc(100vw - 32px));height:min(40rem,calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--float);overflow:hidden}
 @media (max-width:36rem){
   .chat{inset:0;width:auto;height:auto;border:0;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
   body.chat-lock{overflow:hidden}
 }
-.chat-head{display:flex;align-items:center;gap:.75rem;padding:.85rem .9rem .85rem 1rem;border-bottom:1px solid var(--line)}
+.chat-head{display:flex;align-items:center;gap:.75rem;padding:.85rem .9rem .85rem 1rem;background:var(--hero-bg);color:var(--hero-ink);border-bottom:1px solid var(--hero-line)}
 .chat-head > div{flex:1;min-width:0}
 .chat-head h2{font-size:1rem}
-.chat-head p{font-size:.8rem;color:var(--ink-3);line-height:1.35}
-.chat-avatar{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--green-fill);color:var(--on-green)}
-.icon-btn{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border:0;border-radius:10px;background:none;color:var(--ink-2);cursor:pointer}
-.icon-btn:hover{background:var(--sunk);color:var(--ink)}
+.chat-head p{font-size:.8rem;color:var(--hero-ink-3);line-height:1.35}
+.chat-avatar{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:11px;background:var(--grad);color:var(--hero-bg)}
+.icon-btn{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border:0;border-radius:10px;background:none;color:var(--hero-ink-2);cursor:pointer}
+.icon-btn:hover{background:var(--hero-card);color:var(--hero-ink)}
+.chat-head :focus-visible{outline-color:var(--hero-blue)}
 .chat-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
 .msg{display:flex}
 .msg.user{justify-content:flex-end}
-.bubble{max-width:88%;min-width:0;display:grid;gap:.55rem;padding:.7rem .9rem;border-radius:14px;background:var(--sunk);color:var(--ink);font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.bubble{max-width:88%;min-width:0;display:grid;gap:.55rem;padding:.75rem .95rem;border-radius:14px;background:var(--sunk);color:var(--ink);font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
 .msg.bot .bubble{border-bottom-left-radius:4px}
 .msg.user .bubble{background:var(--blue-fill);color:var(--on-blue);border-bottom-right-radius:4px;white-space:pre-wrap}
 .bubble ul{margin:0;padding-left:1.15rem;display:grid;gap:.3rem}
@@ -362,18 +431,18 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
 .hits a{display:grid;gap:.05rem;padding:.55rem .7rem;border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;line-height:1.3}
 .hits a:hover{outline:2px solid var(--blue-fill)}
 .hits small{font-weight:400;font-size:.82rem;color:var(--ink-3)}
-.dots{display:inline-flex;gap:.3rem;padding:.4rem 0}
-.dots i{width:.45rem;height:.45rem;border-radius:50%;background:var(--ink-3);animation:dot 1.2s infinite ease-in-out}
-.dots i:nth-child(2){animation-delay:.15s}
-.dots i:nth-child(3){animation-delay:.3s}
+.typing{display:inline-flex;gap:.3rem;padding:.4rem 0}
+.typing i{width:.45rem;height:.45rem;border-radius:50%;background:var(--ink-3);animation:dot 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-@media (prefers-reduced-motion: reduce){ .dots i{animation:none;opacity:.7} }
+@media (prefers-reduced-motion: reduce){ .typing i{animation:none;opacity:.7} }
 .ask-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding-left:.1rem}
-.ask-chip{padding:.45rem .8rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--blue);font:inherit;font-size:.88rem;font-weight:600;text-align:left;cursor:pointer}
+.ask-chip{padding:.45rem .8rem;border:1px solid var(--line-2);border-radius:99px;background:var(--surface);color:var(--blue);font:inherit;font-size:.88rem;font-weight:600;text-align:left;cursor:pointer}
 .ask-chip:hover{border-color:var(--blue-fill)}
 .chat-form{display:flex;align-items:flex-end;gap:.5rem;padding:.75rem;border-top:1px solid var(--line)}
-.chat-form textarea{flex:1;min-width:0;min-height:2.75rem;max-height:8rem;resize:none;padding:.6rem .75rem;border:1px solid var(--ink-3);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.4}
-.send{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border:0;border-radius:12px;background:var(--orange-fill);color:var(--on-orange);cursor:pointer}
+.chat-form textarea{flex:1;min-width:0;min-height:2.75rem;max-height:8rem;resize:none;padding:.6rem .75rem;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.4}
+.send{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border:0;border-radius:12px;background:var(--blue-fill);color:var(--on-blue);cursor:pointer}
 .send:disabled{opacity:.5;cursor:default}
 .send.stop{background:var(--sunk);color:var(--ink)}
 .chat-foot{padding:0 .9rem .7rem;font-size:.78rem;color:var(--ink-3)}
@@ -414,279 +483,302 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
-<div class="shell">
-  <div class="side">
-    <div class="top">
-      <a class="brand" href="#home"><span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-shieldcheck"/></svg></span>SecurityCheck</a>
-      <a class="mini" href="#plan" aria-label="Your progress. Open the plan."><span id="mini-text">0 of 37 steps done</span><span class="mini-track"><span class="mini-fill" id="mini-fill"></span></span></a>
-    </div>
-    <nav class="tabs" aria-label="Sections">
-      <span class="group">Start</span>
-      <a href="#home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
-      <a href="#check"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Check</a>
-      <a href="#plan"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Plan</a>
-      <span class="group">Deep dives</span>
-      <a href="#phone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Phone number</a>
-      <a href="#spyware"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Spyware</a>
-      <a href="#clear"><svg class="ic" aria-hidden="true"><use href="#i-buoy"/></svg>Clear your name</a>
-      <span class="group">Toolkit</span>
-      <a href="#tools"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Tools</a>
-      <a href="#log"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>Removal log</a>
-      <a href="#answers"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>Answers</a>
+<div class="utility"><div class="wrap"><span>Reviewed November 2026</span><span>No sign-up</span><span>Nothing you tick or type leaves this browser</span></div></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home"><span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-shieldcheck"/></svg></span>SecurityCheck</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#check">Check</a><a href="#plan">Plan</a><a href="#phone">Phone number</a><a href="#spyware">Spyware</a><a href="#clear">Clear your name</a><a href="#tools">Tools</a><a href="#log">Log</a><a href="#answers">Answers</a>
     </nav>
+    <div class="bar-right">
+      <a class="mini" href="#plan" aria-label="Your progress. Open the plan."><span id="mini-text">0 of 37 steps done</span><span class="mini-track"><span class="mini-fill" id="mini-fill"></span></span></a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+    </div>
   </div>
+  <nav class="menu" id="menu" aria-label="All sections" hidden>
+    <div class="wrap">
+      <a href="#home"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span>Home<small>Your progress and next step</small></span></a>
+      <a href="#check"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span>Check<small>See what's already out there</small></span></a>
+      <a href="#plan"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span>Plan<small>Six stages across 90 days</small></span></a>
+      <a href="#phone"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span>Phone number<small>Lock it, hide it, replace it</small></span></a>
+      <a href="#spyware"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><span>Spyware<small>Pegasus and stalkerware</small></span></a>
+      <a href="#clear"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-buoy"/></svg></span><span>Clear your name<small>Recover from identity theft</small></span></a>
+      <a href="#tools"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Tools<small>Sorted by the job they do</small></span></a>
+      <a href="#log"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span>Removal log<small>Track every opt-out</small></span></a>
+      <a href="#answers"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></span><span>Answers<small>VPNs, antivirus, and more</small></span></a>
+    </div>
+  </nav>
+</header>
 
-  <main class="main"><div class="main-inner">
-    <noscript><p>This playbook needs JavaScript to show the plan, the tools, and your progress.</p></noscript>
+<main class="main"><div class="wrap">
+  <noscript><p>This playbook needs JavaScript to show the plan, the tools, and your progress.</p></noscript>
 
-    <!-- ================= HOME ================= -->
-    <section class="view" id="home">
-      <header>
-        <p class="tag">Personal security check-up · reviewed November 2026</p>
-        <h1 tabindex="-1">Find what's exposed. Lock it down, one step at a time.</h1>
-        <p class="lede">Most people learn they've been breached from a charge they didn't make or a text they didn't expect. Americans reported nearly $16 billion in fraud losses in 2025. This playbook gives you the order to act in, with the right tool at each step.</p>
-        <div class="chips"><span class="chip chip-free"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>No sign-up. Nothing you tick or type leaves this browser.</span></div>
-      </header>
-
-      <div class="dash">
-        <div class="card progress-card">
-          <div class="ring-row">
-            <svg class="ring" viewBox="0 0 120 120" role="img" aria-labelledby="ring-label">
-              <circle class="track" cx="60" cy="60" r="52"/>
-              <circle class="val" id="ring-val" cx="60" cy="60" r="52"/>
-              <text x="60" y="60" id="ring-pct">0%</text>
-            </svg>
-            <p><strong>Your progress</strong><span id="ring-label">0 of 37 steps done</span></p>
+  <!-- ================= HOME ================= -->
+  <section class="view" id="home">
+    <header class="hero hero-home">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal security check-up</p>
+          <h1 tabindex="-1">Find what's exposed. <em>Lock it down,</em> one step at a time.</h1>
+          <p class="lede">Most people learn they've been breached from a charge they didn't make or a text they didn't expect. This playbook gives you the order to act in, with the right tool at each step.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-lg" href="#plan">Start the plan<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <a class="btn btn-lg" href="#plan-h1" data-emergency="on">Something's wrong right now<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></a>
           </div>
-          <div class="prows" id="prows"></div>
+          <p class="assure"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>No sign-up. Nothing you tick or type leaves this browser.</p>
         </div>
-        <div class="card next-card" id="next" aria-live="polite"></div>
-      </div>
-
-      <div class="sec">
-        <h2>Where do you want to start?</h2>
-        <a class="tile urgent" href="#plan-h1" data-emergency="on"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span>Something is wrong right now<small>Strange sign-ins, a phone with no service, or charges you didn't make. Open the emergency steps.</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <div class="grid2">
-          <a class="tile" href="#plan-d1"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span>I got a breach notice<small>Start at Day 1.</small></span></a>
-          <a class="tile" href="#clear"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span>Someone used my identity<small>Clear your name.</small></span></a>
-          <a class="tile" href="#phone"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span>My number is everywhere<small>Run the phone-number moves.</small></span></a>
-          <a class="tile" href="#five"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span>Nothing's wrong. I want to get ahead of it.<small>Start with five moves.</small></span></a>
-        </div>
-      </div>
-
-      <div class="sec" id="five">
-        <h2>Short on time? Five moves cover most of the risk</h2>
-        <p>If you do nothing else this week, do these. Each one closes a door attackers use every day, and every one is free.</p>
-        <ol class="five" id="five-list"></ol>
-      </div>
-
-      <div class="sec" id="defenses">
-        <h2>Six everyday defenses</h2>
-        <p>The protections people ask about most. Each one opens the step that sets it up.</p>
-        <div class="grid3" id="defs"></div>
-      </div>
-
-      <div class="sec">
-        <h2>Everything in the playbook</h2>
-        <div class="grid4">
-          <a class="tile" href="#check"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span>Check<small>See what's already out there.</small></span></a>
-          <a class="tile" href="#plan"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span>Plan<small>Six stages across 90 days.</small></span></a>
-          <a class="tile" href="#phone"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span>Phone number<small>Lock it, hide it, replace it.</small></span></a>
-          <a class="tile" href="#spyware"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><span>Spyware<small>Pegasus and stalkerware.</small></span></a>
-          <a class="tile" href="#clear"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-buoy"/></svg></span><span>Clear your name<small>Recover from identity theft.</small></span></a>
-          <a class="tile" href="#tools"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Tools<small id="tools-count">62 tools, sorted by job.</small></span></a>
-          <a class="tile" href="#log"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span>Removal log<small>Track every opt-out.</small></span></a>
-          <a class="tile" href="#answers"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></span><span>Answers<small>DuckDuckGo, VPNs, and more.</small></span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CHECK ================= -->
-    <section class="view" id="check" hidden>
-      <header>
-        <p class="tag">Step zero</p>
-        <h1 tabindex="-1">Check what's already out there</h1>
-        <p class="lede">Two questions decide where you start. Is something wrong right now? And what do the breach databases already hold on you? Both take about ten minutes to answer.</p>
-      </header>
-
-      <div class="sec">
-        <h2>Signs that something is wrong</h2>
-        <ul class="list">
-          <li><div><strong>Password resets or sign-in codes you didn't request</strong><span class="d">Someone has your password and is working on the second factor.</span></div><a class="btn btn-sm" href="#task-h1-email">Emergency steps</a></li>
-          <li><div><strong>Your phone drops to No Service or SOS for no reason</strong><span class="d">Possible SIM swap. Your text codes may be going to someone else.</span></div><a class="btn btn-sm" href="#task-h1-carrier">Emergency steps</a></li>
-          <li><div><strong>Friends get messages you didn't send</strong><span class="d">An account, or a signed-in session, is in someone else's hands.</span></div><a class="btn btn-sm" href="#task-h1-email">Emergency steps</a></li>
-          <li><div><strong>Charges, accounts, or credit checks you don't recognize</strong><span class="d">Your identity is being used.</span></div><a class="btn btn-sm" href="#clear">Clear your name</a></li>
-          <li><div><strong>The IRS says a return was already filed</strong><span class="d">Tax identity theft.</span></div><a class="btn btn-sm" href="#task-cn-tax">Clear your name</a></li>
-          <li><div><strong>A breach notice from a company</strong><span class="d">Your data left their systems. That isn't yet proof of misuse.</span></div><a class="btn btn-sm" href="#plan-d1">Start Day 1</a></li>
-          <li><div><strong>Apple or Google warns you of a state-backed or mercenary spyware attack</strong><span class="d">Rare and serious. Don't ignore it, and don't wipe the phone.</span></div><a class="btn btn-sm" href="#spyware">Spyware</a></li>
-        </ul>
-      </div>
-
-      <div class="sec">
-        <h2>Four safe breach checks</h2>
-        <p>These services search the leaked data criminals trade, so you don't have to. Check only your own details.</p>
-        <div class="grid2">
-          <div class="card stack"><h3>Have I Been Pwned</h3><p>The reference breach database. Enter an email address and see every known breach it appears in.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
-          <div class="card stack"><h3>Pentester</h3><p>Founded by ethical hacker Ryan Montgomery. The free check covers breach exposure, leaked passwords, and exposed personal data.</p><div class="chips"><span class="chip chip-free">Free check</span><span class="chip">Paid monitoring</span></div><a class="btn btn-sm" href="https://pentester.com/checker/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
-          <div class="card stack"><h3>Mozilla Monitor</h3><p>Breach alerts for up to 20 email addresses, from the makers of Firefox.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://monitor.mozilla.org/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
-          <div class="card stack"><h3>Your own account activity</h3><p>Google, Microsoft, and Apple each list the devices signed in to your account right now.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Google checkup<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
-        </div>
-        <p>Google retired its Dark Web Report in February 2026. A guide that still sends you there is out of date.</p>
-      </div>
-
-      <article class="card feature" id="npd">
-        <p class="tag">The breach to check by name</p>
-        <h2>National Public Data: was your Social Security number in it?</h2>
-        <div class="feature-grid">
-          <div>
-            <p>In August 2024, about 2.9 billion records from the background-check firm National Public Data leaked online: names, Social Security numbers, address histories, and phone numbers. The records aren't tied to email addresses, so an email-based breach check can miss you.</p>
-            <p>Pentester runs a free lookup that searches the leaked dataset by first name, last name, state, and birth year. Sensitive values stay masked until you verify it's you. The form also has an email field, so use an alias if you've set one up. New Jersey records aren't shown on the public page because of state privacy law.</p>
-            <div class="actions"><a class="btn btn-blue" href="https://pentester.com/npd" target="_blank" rel="noopener noreferrer">Open the NPD breach check<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="https://haveibeenpwned.com/Breach/NationalPublicData" target="_blank" rel="noopener noreferrer">How HIBP lists it<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        <div class="window" role="group" aria-label="Your plan">
+          <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">securitycheck / your-plan</span><span class="win-live">Saved</span></div>
+          <div class="win-body">
+            <div class="ring-row">
+              <svg class="ring" viewBox="0 0 120 120" role="img" aria-labelledby="ring-label">
+                <circle class="track" cx="60" cy="60" r="52"/>
+                <circle class="val" id="ring-val" cx="60" cy="60" r="52"/>
+                <text x="60" y="60" id="ring-pct">0%</text>
+              </svg>
+              <p><strong>Your progress</strong><span id="ring-label">0 of 37 steps done</span></p>
+            </div>
+            <div class="prows" id="prows"></div>
+            <div class="win-next" id="next" aria-live="polite"></div>
           </div>
-          <ul class="dots">
-            <li><strong>It never needs your full SSN.</strong> A breach checker that asks you to type one is a scam. Close the tab.</li>
-            <li><strong>A match is common, and messy.</strong> Most people appear several times, next to namesakes and old addresses. Much of the data is out of date.</li>
-            <li><strong>No match covers one dataset.</strong> Your details can still sit in other breaches and broker files.</li>
-            <li><strong>Search your own name.</strong> For family, sit down and run it with them.</li>
-          </ul>
         </div>
-        <p>Found yourself? Treat your SSN as public. <a href="#task-w1-freeze">Freeze your credit</a>, <a href="#task-w1-irs">get an IRS IP PIN</a>, and expect scam calls that quote your real address.</p>
-      </article>
+      </div>
+    </header>
 
-      <div class="sec" id="osint">
-        <h2>Run OSINT on yourself</h2>
-        <p>Open-source intelligence, or OSINT, means finding what public sources reveal about a person. Investigators and attackers both start here. Run these searches on your own details in Google, Bing, and DuckDuckGo, because the results differ.</p>
-        <ul class="recipes">
-          <li><code>"First Last" "Your City"</code><span>Sites that tie your name to where you live.</span></li>
-          <li><code>"555-123-4567"</code><span>Where your phone number is published. Try it with and without dashes.</span></li>
-          <li><code>"you@example.com"</code><span>Where your email address appears in public.</span></li>
-          <li><code>"yourusername"</code><span>The handle you reuse. This surfaces accounts you forgot you had.</span></li>
-          <li><code>"First Last" filetype:pdf</code><span>Documents that name you: old resumes, newsletters, court and property records.</span></li>
-          <li><code>Reverse image search</code><span>Upload your profile photos to Google Lens or TinEye to find copies and impersonators.</span></li>
+    <ul class="stats" aria-label="Why this matters">
+      <li><strong>$15.9<span>B</span></strong><small>reported lost to fraud by Americans in 2025</small></li>
+      <li><strong>2.9<span>B</span></strong><small>records exposed in the National Public Data leak</small></li>
+      <li><strong>90<span> days</span></strong><small>from your first check to fully locked down</small></li>
+      <li><strong>0</strong><small>sign-ups or accounts needed to use this page</small></li>
+    </ul>
+
+    <div class="sec">
+      <div class="sec-head"><p class="eyebrow">Start where you are</p><h2>Where do you want <em>to start?</em></h2></div>
+      <a class="tile urgent" href="#plan-h1" data-emergency="on"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span>Something is wrong right now<small>Strange sign-ins, a phone with no service, or charges you didn't make. Open the emergency steps.</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <div class="grid2">
+        <a class="tile" href="#plan-d1"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span>I got a breach notice<small>Start at Day 1.</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a class="tile" href="#clear"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span>Someone used my identity<small>Clear your name.</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a class="tile" href="#phone"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span>My number is everywhere<small>Run the phone-number moves.</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a class="tile" href="#five"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span>Nothing's wrong. I want to get ahead of it.<small>Start with five moves.</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sec" id="five">
+      <div class="sec-head"><p class="eyebrow">Short on time</p><h2>Five moves cover <em>most of the risk</em></h2><p>If you do nothing else this week, do these. Each one closes a door attackers use every day, and every one is free.</p></div>
+      <ol class="five" id="five-list"></ol>
+    </div>
+
+    <div class="sec" id="defenses">
+      <div class="sec-head"><p class="eyebrow">Everyday defenses</p><h2>Six protections <em>people ask about most</em></h2><p>Each one opens the step that sets it up.</p></div>
+      <div class="defs" id="defs"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><p class="eyebrow">The playbook</p><h2>Everything <em>in one place</em></h2></div>
+      <div class="grid4">
+        <a class="tile" href="#check"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span>Check<small>See what's already out there.</small></span></a>
+        <a class="tile" href="#plan"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span>Plan<small>Six stages across 90 days.</small></span></a>
+        <a class="tile" href="#phone"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span>Phone number<small>Lock it, hide it, replace it.</small></span></a>
+        <a class="tile" href="#spyware"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><span>Spyware<small>Pegasus and stalkerware.</small></span></a>
+        <a class="tile" href="#clear"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-buoy"/></svg></span><span>Clear your name<small>Recover from identity theft.</small></span></a>
+        <a class="tile" href="#tools"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Tools<small id="tools-count">62 tools, sorted by job.</small></span></a>
+        <a class="tile" href="#log"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span>Removal log<small>Track every opt-out.</small></span></a>
+        <a class="tile" href="#answers"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></span><span>Answers<small>DuckDuckGo, VPNs, and more.</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHECK ================= -->
+  <section class="view" id="check" hidden>
+    <header class="hero">
+      <p class="eyebrow">Step zero</p>
+      <h1 tabindex="-1">Check what's <em>already out there</em></h1>
+      <p class="lede">Two questions decide where you start. Is something wrong right now? And what do the breach databases already hold on you? Both take about ten minutes to answer.</p>
+    </header>
+
+    <div class="sec">
+      <h2>Signs that something is wrong</h2>
+      <ul class="list">
+        <li><div><strong>Password resets or sign-in codes you didn't request</strong><span class="d">Someone has your password and is working on the second factor.</span></div><a class="btn btn-sm" href="#task-h1-email">Emergency steps</a></li>
+        <li><div><strong>Your phone drops to No Service or SOS for no reason</strong><span class="d">Possible SIM swap. Your text codes may be going to someone else.</span></div><a class="btn btn-sm" href="#task-h1-carrier">Emergency steps</a></li>
+        <li><div><strong>Friends get messages you didn't send</strong><span class="d">An account, or a signed-in session, is in someone else's hands.</span></div><a class="btn btn-sm" href="#task-h1-email">Emergency steps</a></li>
+        <li><div><strong>Charges, accounts, or credit checks you don't recognize</strong><span class="d">Your identity is being used.</span></div><a class="btn btn-sm" href="#clear">Clear your name</a></li>
+        <li><div><strong>The IRS says a return was already filed</strong><span class="d">Tax identity theft.</span></div><a class="btn btn-sm" href="#task-cn-tax">Clear your name</a></li>
+        <li><div><strong>A breach notice from a company</strong><span class="d">Your data left their systems. That isn't yet proof of misuse.</span></div><a class="btn btn-sm" href="#plan-d1">Start Day 1</a></li>
+        <li><div><strong>Apple or Google warns you of a state-backed or mercenary spyware attack</strong><span class="d">Rare and serious. Don't ignore it, and don't wipe the phone.</span></div><a class="btn btn-sm" href="#spyware">Spyware</a></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2>Four safe breach checks</h2>
+      <p>These services search the leaked data criminals trade, so you don't have to. Check only your own details.</p>
+      <div class="grid2">
+        <div class="card stack"><h3>Have I Been Pwned</h3><p>The reference breach database. Enter an email address and see every known breach it appears in.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        <div class="card stack"><h3>Pentester</h3><p>Founded by ethical hacker Ryan Montgomery. The free check covers breach exposure, leaked passwords, and exposed personal data.</p><div class="chips"><span class="chip chip-free">Free check</span><span class="chip">Paid monitoring</span></div><a class="btn btn-sm" href="https://pentester.com/checker/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        <div class="card stack"><h3>Mozilla Monitor</h3><p>Breach alerts for up to 20 email addresses, from the makers of Firefox.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://monitor.mozilla.org/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        <div class="card stack"><h3>Your own account activity</h3><p>Google, Microsoft, and Apple each list the devices signed in to your account right now.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Google checkup<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+      </div>
+      <p>Google retired its Dark Web Report in February 2026. A guide that still sends you there is out of date.</p>
+    </div>
+
+    <article class="dark-panel" id="npd">
+      <p class="eyebrow">The breach to check by name</p>
+      <h2>National Public Data: <em>was your Social Security number in it?</em></h2>
+      <div class="feature-grid">
+        <div>
+          <p>In August 2024, about 2.9 billion records from the background-check firm National Public Data leaked online: names, Social Security numbers, address histories, and phone numbers. The records aren't tied to email addresses, so an email-based breach check can miss you.</p>
+          <p>Pentester runs a free lookup that searches the leaked dataset by first name, last name, state, and birth year. Sensitive values stay masked until you verify it's you. The form also has an email field, so use an alias if you've set one up. New Jersey records aren't shown on the public page because of state privacy law.</p>
+          <div class="actions"><a class="btn btn-primary" href="https://pentester.com/npd" target="_blank" rel="noopener noreferrer">Open the NPD breach check<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="https://haveibeenpwned.com/Breach/NationalPublicData" target="_blank" rel="noopener noreferrer">How HIBP lists it<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <ul class="bullets">
+          <li><strong>It never needs your full SSN.</strong> A breach checker that asks you to type one is a scam. Close the tab.</li>
+          <li><strong>A match is common, and messy.</strong> Most people appear several times, next to namesakes and old addresses. Much of the data is out of date.</li>
+          <li><strong>No match covers one dataset.</strong> Your details can still sit in other breaches and broker files.</li>
+          <li><strong>Search your own name.</strong> For family, sit down and run it with them.</li>
         </ul>
-        <p>Record what you find in the <a href="#log">Removal log</a>, then work <a href="#task-d30-search">Day 30</a>. Run these on yourself. Looking up someone else needs their permission.</p>
       </div>
+      <p>Found yourself? Treat your SSN as public. <a href="#task-w1-freeze">Freeze your credit</a>, <a href="#task-w1-irs">get an IRS IP PIN</a>, and expect scam calls that quote your real address.</p>
+    </article>
 
-      <div class="note">
-        <h3>You don't need to go to the dark web</h3>
-        <p>Stolen data moves through criminal forums, marketplaces, and Telegram channels that sell access, plant malware, and vanish every few months. Visiting them tells you nothing a breach service can't, and buying your own data pays the people who stole it. The checks above index the same dumps and report back safely. That's how professionals check, too.</p>
-      </div>
+    <div class="sec" id="osint">
+      <h2>Run OSINT on yourself</h2>
+      <p>Open-source intelligence, or OSINT, means finding what public sources reveal about a person. Investigators and attackers both start here. Run these searches on your own details in Google, Bing, and DuckDuckGo, because the results differ.</p>
+      <ul class="recipes">
+        <li><code>"First Last" "Your City"</code><span>Sites that tie your name to where you live.</span></li>
+        <li><code>"555-123-4567"</code><span>Where your phone number is published. Try it with and without dashes.</span></li>
+        <li><code>"you@example.com"</code><span>Where your email address appears in public.</span></li>
+        <li><code>"yourusername"</code><span>The handle you reuse. This surfaces accounts you forgot you had.</span></li>
+        <li><code>"First Last" filetype:pdf</code><span>Documents that name you: old resumes, newsletters, court and property records.</span></li>
+        <li><code>Reverse image search</code><span>Upload your profile photos to Google Lens or TinEye to find copies and impersonators.</span></li>
+      </ul>
+      <p>Record what you find in the <a href="#log">Removal log</a>, then work <a href="#task-d30-search">Day 30</a>. Run these on yourself. Looking up someone else needs their permission.</p>
+    </div>
 
-      <div class="sec">
-        <h2>How attackers get in, and the step that stops each one</h2>
-        <p>A penetration tester asks one question: what's the cheapest way in? For most people it's one of these seven.</p>
-        <ul class="doors">
-          <li><strong>Credential stuffing</strong><span>They try your leaked password on every other site you use.</span><a href="#task-d1-manager">A password manager and unique passwords</a></li>
-          <li><strong>Infostealer malware</strong><span>A fake download copies the saved passwords and login cookies out of your browser.</span><a href="#task-d1-clean">Virus protection, then a scan</a></li>
-          <li><strong>Session hijacking</strong><span>A stolen login cookie lets them skip your password and your second factor.</span><a href="#task-d1-sessions">Sign out of sessions you don't use</a></li>
-          <li><strong>Phishing</strong><span>A look-alike login page collects your password and your text code.</span><a href="#task-d1-mfa">Passkeys, which only work on the real site</a></li>
-          <li><strong>SIM swap</strong><span>They talk your carrier into moving your number, then reset your accounts by text.</span><a href="#task-d1-sim">A carrier lock, and no SMS codes</a></li>
-          <li><strong>New-account fraud</strong><span>Your SSN and birth date from a breach open credit in your name.</span><a href="#task-w1-freeze">Credit freezes and an IRS IP PIN</a></li>
-          <li><strong>Pretexting</strong><span>Your address, relatives, and phone from people-search sites make an impersonator convincing.</span><a href="#task-d30-brokers">Broker opt-outs and a second number</a></li>
-        </ul>
-      </div>
+    <div class="note">
+      <h3>You don't need to go to the dark web</h3>
+      <p>Stolen data moves through criminal forums, marketplaces, and Telegram channels that sell access, plant malware, and vanish every few months. Visiting them tells you nothing a breach service can't, and buying your own data pays the people who stole it. The checks above index the same dumps and report back safely. That's how professionals check, too.</p>
+    </div>
 
-      <a class="next-up" href="#plan"><span>Next: work the 90-day plan</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </section>
+    <div class="sec">
+      <h2>How attackers get in, and the step that stops each one</h2>
+      <p>A penetration tester asks one question: what's the cheapest way in? For most people it's one of these seven.</p>
+      <ul class="doors">
+        <li><strong>Credential stuffing</strong><span>They try your leaked password on every other site you use.</span><a href="#task-d1-manager">A password manager and unique passwords</a></li>
+        <li><strong>Infostealer malware</strong><span>A fake download copies the saved passwords and login cookies out of your browser.</span><a href="#task-d1-clean">Virus protection, then a scan</a></li>
+        <li><strong>Session hijacking</strong><span>A stolen login cookie lets them skip your password and your second factor.</span><a href="#task-d1-sessions">Sign out of sessions you don't use</a></li>
+        <li><strong>Phishing</strong><span>A look-alike login page collects your password and your text code.</span><a href="#task-d1-mfa">Passkeys, which only work on the real site</a></li>
+        <li><strong>SIM swap</strong><span>They talk your carrier into moving your number, then reset your accounts by text.</span><a href="#task-d1-sim">A carrier lock, and no SMS codes</a></li>
+        <li><strong>New-account fraud</strong><span>Your SSN and birth date from a breach open credit in your name.</span><a href="#task-w1-freeze">Credit freezes and an IRS IP PIN</a></li>
+        <li><strong>Pretexting</strong><span>Your address, relatives, and phone from people-search sites make an impersonator convincing.</span><a href="#task-d30-brokers">Broker opt-outs and a second number</a></li>
+      </ul>
+    </div>
 
-    <!-- ================= PLAN ================= -->
-    <section class="view" id="plan" hidden>
-      <header>
-        <p class="tag">The 90-day plan</p>
-        <h1 tabindex="-1">Six stages, in order</h1>
-        <p class="lede">Lock the accounts that reset everything else. Freeze what can be opened in your name. Erase what strangers can find. Then stop handing out the real thing. Tick each step as you finish it.</p>
-      </header>
+    <a class="next-up" href="#plan"><span>Next: work the 90-day plan</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section class="view" id="plan" hidden>
+    <header class="hero">
+      <p class="eyebrow">The 90-day plan</p>
+      <h1 tabindex="-1">Six stages, <em>in order</em></h1>
+      <p class="lede">Lock the accounts that reset everything else. Freeze what can be opened in your name. Erase what strangers can find. Then stop handing out the real thing. Tick each step as you finish it.</p>
+    </header>
+    <div class="sec">
       <nav class="stepper" id="stepper" aria-label="Stages"></nav>
       <div id="phases"></div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ================= PHONE ================= -->
-    <section class="view" id="phone" hidden>
-      <header>
-        <p class="tag">The phone-number moves</p>
-        <h1 tabindex="-1">Your phone number is a master key</h1>
-        <p class="lede">You can change a password in a minute. Your number stays with you for years, and it's wired into everything. Five moves take that power back.</p>
-      </header>
-      <div class="grid3">
-        <div class="card stack"><h3>It resets your accounts</h3><p>Text codes and account recovery both route through it. Whoever controls the number can walk into your email and bank.</p></div>
-        <div class="card stack"><h3>It links your records</h3><p>Breach dumps and broker files use it as the key that joins your name, addresses, and accounts into one profile.</p></div>
-        <div class="card stack"><h3>It's how they reach you</h3><p>Scam calls, phishing texts, and phone spyware all need the number first.</p></div>
+  <!-- ================= PHONE ================= -->
+  <section class="view" id="phone" hidden>
+    <header class="hero">
+      <p class="eyebrow">The phone-number moves</p>
+      <h1 tabindex="-1">Your phone number is <em>a master key</em></h1>
+      <p class="lede">You can change a password in a minute. Your number stays with you for years, and it's wired into everything. Five moves take that power back.</p>
+    </header>
+    <div class="grid3">
+      <div class="card stack"><h3>It resets your accounts</h3><p>Text codes and account recovery both route through it. Whoever controls the number can walk into your email and bank.</p></div>
+      <div class="card stack"><h3>It links your records</h3><p>Breach dumps and broker files use it as the key that joins your name, addresses, and accounts into one profile.</p></div>
+      <div class="card stack"><h3>It's how they reach you</h3><p>Scam calls, phishing texts, and phone spyware all need the number first.</p></div>
+    </div>
+    <div class="sec">
+      <h2>The five moves</h2>
+      <ol class="moves" id="moves"></ol>
+    </div>
+    <div class="sec">
+      <h2>The carrier locks, by name</h2>
+      <p>These are free and take minutes. Menu names move around, so search the app for the feature name if the path has changed. Your carrier will never call or text asking you to turn a lock off.</p>
+      <div class="grid2">
+        <div class="card carrier stack"><h3>AT&amp;T</h3><dl><div><dt>Lock to turn on</dt><dd>Wireless Account Lock. It blocks SIM changes and number transfers.</dd></div><div><dt>Where</dt><dd>myAT&amp;T app: Services, Mobile Security</dd></div><div><dt>Support line</dt><dd class="num">800-331-0500</dd></div></dl></div>
+        <div class="card carrier stack"><h3>Verizon</h3><dl><div><dt>Locks to turn on</dt><dd>SIM Protection for SIM changes, and Number Lock for transfers.</dd></div><div><dt>Where</dt><dd>My Verizon app: account security settings</dd></div><div><dt>Support line</dt><dd class="num">800-922-0204</dd></div></dl></div>
+        <div class="card carrier stack"><h3>T-Mobile</h3><dl><div><dt>Locks to turn on</dt><dd>SIM Protection for SIM changes, and Port-Out Protection for transfers.</dd></div><div><dt>Where</dt><dd>Account: Profile, Privacy and Notifications</dd></div><div><dt>Support line</dt><dd class="num">800-937-8997</dd></div></dl></div>
+        <div class="card carrier stack"><h3>Other carriers</h3><dl><div><dt>What to ask for</dt><dd>A SIM lock, and a port-out PIN or number lock.</dd></div><div><dt>Where</dt><dd>Account security settings, or call support</dd></div><div><dt>Support line</dt><dd>Printed on your bill</dd></div></dl></div>
       </div>
-      <div class="sec">
-        <h2>The five moves</h2>
-        <ol class="moves" id="moves"></ol>
-      </div>
-      <div class="sec">
-        <h2>The carrier locks, by name</h2>
-        <p>These are free and take minutes. Menu names move around, so search the app for the feature name if the path has changed. Your carrier will never call or text asking you to turn a lock off.</p>
-        <div class="grid2">
-          <div class="card carrier stack"><h3>AT&amp;T</h3><dl><div><dt>Lock to turn on</dt><dd>Wireless Account Lock. It blocks SIM changes and number transfers.</dd></div><div><dt>Where</dt><dd>myAT&amp;T app: Services, Mobile Security</dd></div><div><dt>Support line</dt><dd class="num">800-331-0500</dd></div></dl></div>
-          <div class="card carrier stack"><h3>Verizon</h3><dl><div><dt>Locks to turn on</dt><dd>SIM Protection for SIM changes, and Number Lock for transfers.</dd></div><div><dt>Where</dt><dd>My Verizon app: account security settings</dd></div><div><dt>Support line</dt><dd class="num">800-922-0204</dd></div></dl></div>
-          <div class="card carrier stack"><h3>T-Mobile</h3><dl><div><dt>Locks to turn on</dt><dd>SIM Protection for SIM changes, and Port-Out Protection for transfers.</dd></div><div><dt>Where</dt><dd>Account: Profile, Privacy and Notifications</dd></div><div><dt>Support line</dt><dd class="num">800-937-8997</dd></div></dl></div>
-          <div class="card carrier stack"><h3>Other carriers</h3><dl><div><dt>What to ask for</dt><dd>A SIM lock, and a port-out PIN or number lock.</dd></div><div><dt>Where</dt><dd>Account security settings, or call support</dd></div><div><dt>Support line</dt><dd>Printed on your bill</dd></div></dl></div>
-        </div>
-      </div>
-      <a class="next-up" href="#spyware"><span>Next: Pegasus and phone spyware</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </section>
+    </div>
+    <a class="next-up" href="#spyware"><span>Next: Pegasus and phone spyware</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+  </section>
 
-    <!-- ================= SPYWARE ================= -->
-    <section class="view" id="spyware" hidden>
-      <header>
-        <p class="tag">Pegasus and phone spyware</p>
-        <h1 tabindex="-1">When the phone itself is the target</h1>
-        <p class="lede">Pegasus is spyware built by NSO Group and sold to governments. Once it's on a phone it can read messages, including encrypted ones, and switch on the microphone, camera, and location. Some attacks are zero-click: the exploit arrives through a message or call to your number or Apple account, and you never tap anything.</p>
-      </header>
-      <div class="grid3">
-        <div class="card stack"><h3>Who it's aimed at</h3><p>Journalists, activists, lawyers, officials, executives, and the people close to them. Each deployment costs a government real money, so it isn't used for mass fraud. If that list doesn't describe you, SIM swaps, phishing, and stalkerware are far more likely, and the plan covers them.</p></div>
-        <div class="card stack"><h3>What you'd notice</h3><p>Usually nothing. Apple sends a threat notification by email and iMessage, and shows it at the top of account.apple.com, when it believes someone was individually targeted. Google sends its own government-backed attack warnings. Battery drain and heat are not reliable signs.</p></div>
-        <div class="card stack"><h3>Why your number matters</h3><p>Your phone number and Apple account are the delivery address. The fewer people and databases that hold your real number, the fewer ways there are to aim an exploit at you. The phone-number moves are your first layer here too.</p></div>
-      </div>
-      <div class="sec">
-        <h2>Defenses, strongest first</h2>
-        <ol class="ranked">
-          <li><span><strong>Update the day a patch lands.</strong> Turn on automatic updates. Spyware lives on flaws that haven't been patched yet.</span></li>
-          <li><span><strong>Restart your phone at least once a week.</strong> Many implants don't survive a reboot. The NSA recommends the habit.</span></li>
-          <li><span><strong>iPhone: turn on Lockdown Mode.</strong> Settings, Privacy &amp; Security, Lockdown Mode. It blocks the attachments, link previews, and web features these exploits ride on. Apple has said it knows of no successful mercenary spyware attack on a device with Lockdown Mode on. <a href="#task-w1-lockdown">See the step</a></span></li>
-          <li><span><strong>Android: turn on Advanced Protection.</strong> Settings, Security &amp; privacy, Advanced Protection, on Android 16 or later.</span></li>
-          <li><span><strong>Keep your real number private.</strong> Hand out a <a href="#task-d60-number">second number</a> in public and share a Signal username with new contacts.</span></li>
-        </ol>
-        <div class="actions"><a class="btn btn-sm" href="https://support.apple.com/en-us/105120" target="_blank" rel="noopener noreferrer">Apple: Lockdown Mode<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple: threat notifications<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
-      </div>
-      <div class="sec">
-        <h2>If you think you're targeted</h2>
-        <ul class="plain">
-          <li><strong>Don't wipe the phone yet.</strong> Stop using it for anything sensitive and reach out from a different device. Investigators need the evidence.</li>
-          <li><strong>Access Now Digital Security Helpline.</strong> Free, around the clock, for journalists, activists, and civil society. Apple points notified users here.</li>
-          <li><strong>Amnesty International Security Lab.</strong> Forensic help for civil society. It also publishes MVT, a free command-line toolkit that checks a phone backup for known traces.</li>
-          <li><strong>iVerify.</strong> A paid app that scans for known indicators. A clean scan can't prove a phone is clean.</li>
-          <li><strong>More likely: stalkerware.</strong> For most people, phone spyware means a tracking app installed by someone who had the phone in hand. The Coalition Against Stalkerware lists detection steps and support groups. Contact them from a device that person can't reach.</li>
-        </ul>
-        <div class="actions"><a class="btn btn-sm" href="https://www.accessnow.org/help/" target="_blank" rel="noopener noreferrer">Access Now helpline<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://securitylab.amnesty.org/get-help/" target="_blank" rel="noopener noreferrer">Amnesty Security Lab<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://docs.mvt.re/" target="_blank" rel="noopener noreferrer">MVT<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://iverify.io/" target="_blank" rel="noopener noreferrer">iVerify<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://stopstalkerware.org/" target="_blank" rel="noopener noreferrer">Coalition Against Stalkerware<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
-      </div>
-      <a class="next-up" href="#clear"><span>Next: clear your name after identity theft</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </section>
+  <!-- ================= SPYWARE ================= -->
+  <section class="view" id="spyware" hidden>
+    <header class="hero">
+      <p class="eyebrow">Pegasus and phone spyware</p>
+      <h1 tabindex="-1">When the phone itself <em>is the target</em></h1>
+      <p class="lede">Pegasus is spyware built by NSO Group and sold to governments. Once it's on a phone it can read messages, including encrypted ones, and switch on the microphone, camera, and location. Some attacks are zero-click: the exploit arrives through a message or call to your number or Apple account, and you never tap anything.</p>
+    </header>
+    <div class="grid3">
+      <div class="card stack"><h3>Who it's aimed at</h3><p>Journalists, activists, lawyers, officials, executives, and the people close to them. Each deployment costs a government real money, so it isn't used for mass fraud. If that list doesn't describe you, SIM swaps, phishing, and stalkerware are far more likely, and the plan covers them.</p></div>
+      <div class="card stack"><h3>What you'd notice</h3><p>Usually nothing. Apple sends a threat notification by email and iMessage, and shows it at the top of account.apple.com, when it believes someone was individually targeted. Google sends its own government-backed attack warnings. Battery drain and heat are not reliable signs.</p></div>
+      <div class="card stack"><h3>Why your number matters</h3><p>Your phone number and Apple account are the delivery address. The fewer people and databases that hold your real number, the fewer ways there are to aim an exploit at you. The phone-number moves are your first layer here too.</p></div>
+    </div>
+    <div class="sec">
+      <h2>Defenses, strongest first</h2>
+      <ol class="ranked">
+        <li><span><strong>Update the day a patch lands.</strong> Turn on automatic updates. Spyware lives on flaws that haven't been patched yet.</span></li>
+        <li><span><strong>Restart your phone at least once a week.</strong> Many implants don't survive a reboot. The NSA recommends the habit.</span></li>
+        <li><span><strong>iPhone: turn on Lockdown Mode.</strong> Settings, Privacy &amp; Security, Lockdown Mode. It blocks the attachments, link previews, and web features these exploits ride on. Apple has said it knows of no successful mercenary spyware attack on a device with Lockdown Mode on. <a href="#task-w1-lockdown">See the step</a></span></li>
+        <li><span><strong>Android: turn on Advanced Protection.</strong> Settings, Security &amp; privacy, Advanced Protection, on Android 16 or later.</span></li>
+        <li><span><strong>Keep your real number private.</strong> Hand out a <a href="#task-d60-number">second number</a> in public and share a Signal username with new contacts.</span></li>
+      </ol>
+      <div class="actions"><a class="btn btn-sm" href="https://support.apple.com/en-us/105120" target="_blank" rel="noopener noreferrer">Apple: Lockdown Mode<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple: threat notifications<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+    <div class="sec">
+      <h2>If you think you're targeted</h2>
+      <ul class="plain">
+        <li><strong>Don't wipe the phone yet.</strong> Stop using it for anything sensitive and reach out from a different device. Investigators need the evidence.</li>
+        <li><strong>Access Now Digital Security Helpline.</strong> Free, around the clock, for journalists, activists, and civil society. Apple points notified users here.</li>
+        <li><strong>Amnesty International Security Lab.</strong> Forensic help for civil society. It also publishes MVT, a free command-line toolkit that checks a phone backup for known traces.</li>
+        <li><strong>iVerify.</strong> A paid app that scans for known indicators. A clean scan can't prove a phone is clean.</li>
+        <li><strong>More likely: stalkerware.</strong> For most people, phone spyware means a tracking app installed by someone who had the phone in hand. The Coalition Against Stalkerware lists detection steps and support groups. Contact them from a device that person can't reach.</li>
+      </ul>
+      <div class="actions"><a class="btn btn-sm" href="https://www.accessnow.org/help/" target="_blank" rel="noopener noreferrer">Access Now helpline<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://securitylab.amnesty.org/get-help/" target="_blank" rel="noopener noreferrer">Amnesty Security Lab<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://docs.mvt.re/" target="_blank" rel="noopener noreferrer">MVT<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://iverify.io/" target="_blank" rel="noopener noreferrer">iVerify<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://stopstalkerware.org/" target="_blank" rel="noopener noreferrer">Coalition Against Stalkerware<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+    <a class="next-up" href="#clear"><span>Next: clear your name after identity theft</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+  </section>
 
-    <!-- ================= CLEAR ================= -->
-    <section class="view" id="clear" hidden>
-      <header>
-        <p class="tag">If your identity was used</p>
-        <h1 tabindex="-1">Clear your name</h1>
-        <p class="lede">Someone opened an account, filed a return, or posted as you. The law is on your side here, and the process is paperwork you can finish. Work these in order.</p>
-        <p class="count" id="branch-count"></p>
-      </header>
-      <ul class="steps" id="branch"></ul>
-      <a class="next-up" href="#tools"><span>Next: see the full toolkit</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </section>
+  <!-- ================= CLEAR ================= -->
+  <section class="view" id="clear" hidden>
+    <header class="hero">
+      <p class="eyebrow">If your identity was used</p>
+      <h1 tabindex="-1">Clear <em>your name</em></h1>
+      <p class="lede">Someone opened an account, filed a return, or posted as you. The law is on your side here, and the process is paperwork you can finish. Work these in order.</p>
+      <p class="count" id="branch-count"></p>
+    </header>
+    <ul class="steps" id="branch"></ul>
+    <a class="next-up" href="#tools"><span>Next: see the full toolkit</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+  </section>
 
-    <!-- ================= TOOLS ================= -->
-    <section class="view" id="tools" hidden>
-      <header>
-        <p class="tag">The toolkit</p>
-        <h1 tabindex="-1" id="tools-title">62 tools, sorted by the job they do</h1>
-        <p class="lede">This is your second brain for the toolkit. Every tool shows what it does, what it won't do, and what it costs. Mark the ones you use, and you'll see which jobs have no coverage yet.</p>
-      </header>
+  <!-- ================= TOOLS ================= -->
+  <section class="view" id="tools" hidden>
+    <header class="hero">
+      <p class="eyebrow">The toolkit</p>
+      <h1 tabindex="-1" id="tools-title">62 tools, <em>sorted by the job</em> they do</h1>
+      <p class="lede">This is your second brain for the toolkit. Every tool shows what it does, what it won't do, and what it costs. Mark the ones you use, and you'll see which jobs have no coverage yet.</p>
+    </header>
+    <div class="sec">
       <div class="card coverage">
         <p id="stack-summary" aria-live="polite"></p>
         <div class="cov-chips" id="coverage"></div>
@@ -698,17 +790,19 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
           <label class="check" for="free-only"><input type="checkbox" id="free-only">Hide paid-only tools</label>
         </div>
       </div>
-      <div class="groups" id="groups"></div>
-      <p class="empty" id="tool-empty" hidden>No tools match. Clear the search or choose All.</p>
-    </section>
+    </div>
+    <div class="groups" id="groups"></div>
+    <p class="empty" id="tool-empty" hidden>No tools match. Clear the search or choose All.</p>
+  </section>
 
-    <!-- ================= LOG ================= -->
-    <section class="view" id="log" hidden>
-      <header>
-        <p class="tag">Removal log</p>
-        <h1 tabindex="-1">Track every listing until it stays gone</h1>
-        <p class="lede">Record each site that exposes you, when you asked for removal, and when to look again. Listings return, so the re-check date lands 45 days after your request. Keep passwords and ID numbers out of this log.</p>
-      </header>
+  <!-- ================= LOG ================= -->
+  <section class="view" id="log" hidden>
+    <header class="hero">
+      <p class="eyebrow">Removal log</p>
+      <h1 tabindex="-1">Track every listing <em>until it stays gone</em></h1>
+      <p class="lede">Record each site that exposes you, when you asked for removal, and when to look again. Listings return, so the re-check date lands 45 days after your request. Keep passwords and ID numbers out of this log.</p>
+    </header>
+    <div class="sec">
       <form class="card log-form" id="log-form">
         <label for="log-site">Site<input id="log-site" name="site" required maxlength="80" autocomplete="off" placeholder="Site name"></label>
         <label for="log-exposed">What's exposed<input id="log-exposed" name="exposed" maxlength="120" autocomplete="off" placeholder="Address, phone, relatives"></label>
@@ -722,39 +816,43 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
         <button class="btn" type="button" id="log-copy">Copy log as text</button>
       </div>
       <textarea id="log-out" hidden readonly aria-label="Your removal log as text"></textarea>
-    </section>
+    </div>
+  </section>
 
-    <!-- ================= ANSWERS ================= -->
-    <section class="view" id="answers" hidden>
-      <header>
-        <p class="tag">Straight answers</p>
-        <h1 tabindex="-1">What people ask before they start</h1>
-        <p class="lede">Don't see your question? The assistant answers from this playbook and links you to the right step.</p>
-        <div class="actions"><button type="button" class="btn btn-blue" data-open-chat="1"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Ask the assistant</button></div>
-      </header>
-      <div class="grid2">
-        <div class="card stack"><h3>Is DuckDuckGo the answer?</h3><p>It's one layer. DuckDuckGo keeps your searches and browsing from being profiled, and its free Email Protection gives you aliases. It doesn't remove data that's already out, and it doesn't tell you about breaches. Its paid subscription adds a VPN and, for US subscribers on desktop, data-broker removal. Use it at Day 60 to stop new exposure. The earlier stages deal with what already leaked.</p></div>
-        <div class="card stack"><h3>Is Cloaked worth paying for?</h3><p>Cloaked bundles phone and email aliases, data-broker removal, and monitoring in one app. The bundle is the product. You can assemble the same coverage from Google Voice, a free alias service, and a budget removal service for less money and more setup. If you pick it, test the phone aliases on the accounts you care about before you rely on them.</p></div>
-        <div class="card stack"><h3>Should I worry about Pegasus?</h3><p>If you're a journalist, activist, official, or executive, yes, and Lockdown Mode is where you start. For everyone else it's the wrong fear. The attacks that empty accounts are SIM swaps, reused passwords, and phishing. Take those steps first.</p></div>
-        <div class="card stack"><h3>Do I need a paid identity-theft plan?</h3><p>The free steps do the preventing: freezes, the IRS IP PIN, and a second factor on your email. Paid plans add alerts, insurance, and a caseworker after something goes wrong. Check what your bank, employer, or insurer already gives you before you buy.</p></div>
-        <div class="card stack"><h3>Should I get a VPN?</h3><p>Yes, as one layer. A VPN hides your IP address, and the approximate location it gives away, from the sites and apps you use. It also hides your browsing from your internet provider and public Wi-Fi. It does nothing about breaches, phishing, SIM swaps, or data brokers, which is where most identity theft starts. <a href="#task-d60-vpn">Set one up</a>, then keep working the plan.</p></div>
-        <div class="card stack"><h3>Do I need antivirus?</h3><p>Yes, and you may already have it. Windows and Android include solid protection that only needs to stay switched on. A Mac scans on its own, and a free Malwarebytes scan is a useful second opinion. iPhones can't run traditional antivirus apps, so updates do that job. Paid suites add web blocking and support. <a href="#task-d1-clean">Set it up</a>.</p></div>
-        <div class="card stack"><h3>What is geofencing?</h3><p>A geofence is a virtual boundary around a place. Apps and advertisers use them to log when your phone enters a store, a clinic, or your street, and that trail can be sold. You can't opt out of every geofence, but you can cut the location data that feeds them. <a href="#task-d60-location">Take control of your location</a>.</p></div>
-        <div class="card stack"><h3>How much of this costs money?</h3><p>Almost none. Every step from Hour 1 through Week 1 has a free route. The paid options are conveniences: a removal service, a second-number app, a VPN, hardware keys. Start free, and pay only where your time is worth more than the fee.</p></div>
-        <div class="card stack"><h3>Can I erase myself completely?</h3><p>No. Public records refill broker databases, and a breach can't be recalled. The goal is to be expensive to target: no reused passwords, nothing unfrozen, little to find. Ninety days gets you there. The quarterly cadence keeps you there.</p></div>
-        <div class="card stack"><h3>Does this page scan me?</h3><p>No. It never looks anyone up and it stores nothing outside your browser. It sends you to established breach services that do the scanning, and it walks you through searching public sources for your own details. Check only accounts, numbers, and addresses that are yours, or that the owner asked you to check.</p></div>
-      </div>
-    </section>
+  <!-- ================= ANSWERS ================= -->
+  <section class="view" id="answers" hidden>
+    <header class="hero">
+      <p class="eyebrow">Straight answers</p>
+      <h1 tabindex="-1">What people ask <em>before they start</em></h1>
+      <p class="lede">Don't see your question? The assistant answers from this playbook and links you to the right step.</p>
+      <div class="actions"><button type="button" class="btn btn-primary" data-open-chat="1"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Ask the assistant</button></div>
+    </header>
+    <div class="grid2">
+      <div class="card stack"><h3>Is DuckDuckGo the answer?</h3><p>It's one layer. DuckDuckGo keeps your searches and browsing from being profiled, and its free Email Protection gives you aliases. It doesn't remove data that's already out, and it doesn't tell you about breaches. Its paid subscription adds a VPN and, for US subscribers on desktop, data-broker removal. Use it at Day 60 to stop new exposure. The earlier stages deal with what already leaked.</p></div>
+      <div class="card stack"><h3>Is Cloaked worth paying for?</h3><p>Cloaked bundles phone and email aliases, data-broker removal, and monitoring in one app. The bundle is the product. You can assemble the same coverage from Google Voice, a free alias service, and a budget removal service for less money and more setup. If you pick it, test the phone aliases on the accounts you care about before you rely on them.</p></div>
+      <div class="card stack"><h3>Should I worry about Pegasus?</h3><p>If you're a journalist, activist, official, or executive, yes, and Lockdown Mode is where you start. For everyone else it's the wrong fear. The attacks that empty accounts are SIM swaps, reused passwords, and phishing. Take those steps first.</p></div>
+      <div class="card stack"><h3>Do I need a paid identity-theft plan?</h3><p>The free steps do the preventing: freezes, the IRS IP PIN, and a second factor on your email. Paid plans add alerts, insurance, and a caseworker after something goes wrong. Check what your bank, employer, or insurer already gives you before you buy.</p></div>
+      <div class="card stack"><h3>Should I get a VPN?</h3><p>Yes, as one layer. A VPN hides your IP address, and the approximate location it gives away, from the sites and apps you use. It also hides your browsing from your internet provider and public Wi-Fi. It does nothing about breaches, phishing, SIM swaps, or data brokers, which is where most identity theft starts. <a href="#task-d60-vpn">Set one up</a>, then keep working the plan.</p></div>
+      <div class="card stack"><h3>Do I need antivirus?</h3><p>Yes, and you may already have it. Windows and Android include solid protection that only needs to stay switched on. A Mac scans on its own, and a free Malwarebytes scan is a useful second opinion. iPhones can't run traditional antivirus apps, so updates do that job. Paid suites add web blocking and support. <a href="#task-d1-clean">Set it up</a>.</p></div>
+      <div class="card stack"><h3>What is geofencing?</h3><p>A geofence is a virtual boundary around a place. Apps and advertisers use them to log when your phone enters a store, a clinic, or your street, and that trail can be sold. You can't opt out of every geofence, but you can cut the location data that feeds them. <a href="#task-d60-location">Take control of your location</a>.</p></div>
+      <div class="card stack"><h3>How much of this costs money?</h3><p>Almost none. Every step from Hour 1 through Week 1 has a free route. The paid options are conveniences: a removal service, a second-number app, a VPN, hardware keys. Start free, and pay only where your time is worth more than the fee.</p></div>
+      <div class="card stack"><h3>Can I erase myself completely?</h3><p>No. Public records refill broker databases, and a breach can't be recalled. The goal is to be expensive to target: no reused passwords, nothing unfrozen, little to find. Ninety days gets you there. The quarterly cadence keeps you there.</p></div>
+      <div class="card stack"><h3>Does this page scan me?</h3><p>No. It never looks anyone up and it stores nothing outside your browser. It sends you to established breach services that do the scanning, and it walks you through searching public sources for your own details. Check only accounts, numbers, and addresses that are yours, or that the owner asked you to check.</p></div>
+    </div>
+  </section>
+</div></main>
 
-    <footer class="foot">
-      <p class="close">Your exposure is a to-do list. Start with the next unchecked step.</p>
+<footer class="foot">
+  <div class="wrap">
+    <p class="close">Your exposure is a to-do list. <em>Start with the next unchecked step.</em></p>
+    <div class="foot-cols">
       <p>Built for US residents. Credit bureaus, the IRS, and the FTC have different counterparts elsewhere. Tools are listed as examples, with no sponsorship or affiliate links. Confirm current pricing and features before you buy. This is general guidance, and it doesn't replace a lawyer or a forensic examiner when the stakes call for one.</p>
       <p>Sources for the facts that changed recently: <a href="https://support.google.com/websearch/answer/16767242" target="_blank" rel="noopener noreferrer">Google on retiring Dark Web Report</a>, <a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down" target="_blank" rel="noopener noreferrer">Mozilla on Monitor Plus</a>, <a href="https://privacy.ca.gov/drop/" target="_blank" rel="noopener noreferrer">California DROP</a>, <a href="https://innovation.consumerreports.org/new-report-data-defense-evaluating-people-search-site-removal-services/" target="_blank" rel="noopener noreferrer">Consumer Reports on removal services</a>, <a href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple on mercenary spyware</a>. Fraud-loss figure: news coverage of FTC Consumer Sentinel data for 2025.</p>
-      <p>Your ticks, your tools, and your log are saved in this browser only. Clearing site data erases them.</p>
-      <button class="btn btn-sm" type="button" id="reset">Reset my progress</button>
-    </footer>
-  </div></main>
-</div>
+      <p>Your ticks, your tools, and your log are saved in this browser only. Clearing site data erases them. The assistant sends your questions to Claude only on claude.ai, and only after you allow it.</p>
+    </div>
+    <button class="btn btn-sm" type="button" id="reset">Reset my progress</button>
+  </div>
+</footer>
 
 <button type="button" class="chat-launch" id="chat-launch" aria-expanded="false" aria-controls="chat-panel"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Ask a question</span></button>
 
@@ -783,7 +881,6 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
   <p class="chat-foot">Answers can be wrong. Check the linked step before you act.</p>
   <p class="sr-only" id="chat-live" aria-live="polite"></p>
 </section>
-
 <script>
 (function () {
   'use strict';
@@ -1348,7 +1445,7 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
       const gate = ph.id !== 'h1' ? '' :
         '<div class="gate" id="gate-h1"><h3>These are emergency steps</h3>' +
         '<p>Use them only if something is wrong right now: sign-in alerts you didn\'t cause, a phone with no service, or charges you didn\'t make. Otherwise go straight to Day 1.</p>' +
-        '<button type="button" class="btn btn-primary" data-emergency="on">Something is wrong. Show the steps.</button></div>';
+        '<button type="button" class="btn btn-warn" data-emergency="on">Something is wrong. Show the steps.</button></div>';
       const ungate = ph.id !== 'h1' ? '' :
         '<button type="button" class="linkbtn" id="ungate-h1" data-emergency="off">Nothing is wrong right now. Hide these steps.</button>';
       return '<section class="phase-panel" id="plan-' + ph.id + '" data-phase="' + ph.id + '" hidden>' +
@@ -1372,7 +1469,7 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
       '<a class="prow" href="#plan-' + ph.id + '"><span>' + esc(ph.label) + '</span>' +
       '<span class="prow-bar"><i id="prowbar-' + ph.id + '"></i></span><span class="prow-count" id="prowcount-' + ph.id + '"></span></a>').join('');
     $('#five-list').innerHTML = FIVE.map((f, i) =>
-      '<li><a href="#task-' + f.id + '" data-mirror="' + f.id + '"><span class="n">' + (i + 1) + '</span>' +
+      '<li><a href="#task-' + f.id + '" data-mirror="' + f.id + '"><span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
       '<span><span class="t">' + esc(f.t) + '</span><span class="s">' + esc(f.s) + '</span></span><span class="state"></span></a></li>').join('');
     $('#moves').innerHTML = MOVES.map((m, i) =>
       '<li class="move" id="move-' + i + '"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(m.n) + '</h3><p>' + esc(m.s) + '</p></div><ul>' +
@@ -1460,7 +1557,8 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
   }
 
   function renderTools() {
-    $('#tools-title').textContent = TOOLS.length + ' tools, sorted by the job they do';
+    const tt = $('#tools-title'); tt.textContent = TOOLS.length + ' tools, ';
+    tt.appendChild(el('em', '', 'sorted by the job')); tt.appendChild(document.createTextNode(' they do'));
     $('#tools-count').textContent = TOOLS.length + ' tools, sorted by job.';
     $('#cats').innerHTML = '<button type="button" class="pill" data-cat="all" aria-pressed="true">All</button>' +
       LAYERS.map((L) => '<button type="button" class="pill" data-cat="' + L.id + '" aria-pressed="false">' + icon(LAYER_ICON[L.id]) + esc(L.name) + '</button>').join('');
@@ -1569,10 +1667,11 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
 
   function showView(id) {
     $$('.view').forEach((v) => { v.hidden = v.id !== id; });
-    $$('.tabs a').forEach((a) => {
-      if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    $$('.nav a, .menu a').forEach((a) => {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    setMenu(false);
     currentView = id;
   }
 
@@ -1675,6 +1774,16 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
 
   let quietNav = false;
   window.addEventListener('hashchange', () => { go(location.hash.slice(1), !quietNav); quietNav = false; });
+
+  /* ---------------- menu ---------------- */
+  function setMenu(open) {
+    const m = $('#menu'), b = $('#menu-btn');
+    if (!m || !b) return;
+    m.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  $('#menu-btn').addEventListener('click', (e) => { e.stopPropagation(); setMenu($('#menu').hidden); });
+  document.addEventListener('click', (e) => { if (!$('#menu').hidden && !e.target.closest('#menu, #menu-btn')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#menu').hidden) { setMenu(false); $('#menu-btn').focus(); } });
 
   /* ---------------- assistant ---------------- */
   const RULES = [
@@ -1810,7 +1919,7 @@ noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-r
     wrap.appendChild(b); C.log.appendChild(wrap); scrollDown();
     return b;
   }
-  function thinking(b) { b.innerHTML = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Thinking</span>'; }
+  function thinking(b) { b.innerHTML = '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Thinking</span>'; }
   let painting = 0;
   function paint(b, text) {
     cancelAnimationFrame(painting);

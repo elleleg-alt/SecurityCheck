@@ -11,8 +11,9 @@ their own details.
 
 ## Views
 
-The page is an app shell with a left rail (a tab row on phones). Each view is
-short, and the address bar follows the view (`#plan`, `#tools`, and so on).
+The page has a black top bar (a Menu button on smaller screens). Each view is
+short, opens on a rounded dark hero panel, and the address bar follows the
+view (`#plan`, `#tools`, and so on).
 
 - **Home** – progress ring, the next step to take, five starting points, the
   five moves that cover most of the risk, and six everyday defenses (VPN,
@@ -52,9 +53,14 @@ playbook's own content and links to the right step.
 
 ## Design
 
-Four colors, each with one job: green marks progress, blue navigates, orange
-asks for action, and grey carries the structure. Light and dark themes follow
-the visitor's system setting.
+A dark, high-contrast security-product look: a black top bar, rounded dark hero
+panels with a soft glow, tightly set DM Sans headlines with one gradient
+phrase, a stat strip, and outlined cards.
+
+Four colors, each with one job: blue leads and navigates, green marks
+progress, orange flags what needs attention, and grey carries the structure.
+Light and dark themes follow the visitor's system setting; the top bar, hero
+panels, and footer stay dark in both.
 
 ## Decisions worth keeping
 
