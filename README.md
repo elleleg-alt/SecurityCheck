@@ -93,6 +93,7 @@ That regenerates `index.html`. Commit both files.
 
 ## Keep it current
 
-The tool landscape moves. Facts were last verified in November 2026, and the
-date is shown at the top of the Home view. Re-check tool availability, carrier
-feature names, and links at least quarterly, then update that date.
+The tool landscape moves. Facts were last verified in November 2026. Re-check
+tool availability, carrier feature names, and links at least quarterly. The
+assistant's instructions in `src/playbook.html` carry the review date, so
+update it there when you re-check.
