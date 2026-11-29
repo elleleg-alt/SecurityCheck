@@ -8,481 +8,573 @@
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>SecurityCheck Playbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
 <style>
 :root{
-  /* Layout: a runbook. One sticky bar; a six-stop route line across the hero for the 90 days;
-     each stop is a two-column spread (the stop on the left, its plays on the right);
-     the toolkit is drawn as seven coloured lines with every tool a station. */
-  --bg:#F2F4F9; --surface:#FFFFFF; --sunk:#E4E9F2; --rule:#CFD6E4;
-  --ink:#0E1930; --ink-2:#3C4862; --ink-3:#5A6682;
-  --accent:#F5B700; --on-accent:#0E1930;
-  --link:#1746C4; --focus:#1746C4;
-  --urgent:#B3261A; --urgent-bg:#FBE9E6; --ok:#0F6E45;
-  --flash:rgba(245,183,0,.30);
-  --band:#0E1930; --band-ink:#F2F4F9; --band-soft:#C5CEE2; --band-dim:#8E9BB8; --band-rule:#2A3656; --band-hover:#17244A;
-  --l-detect:#1B5FD9; --l-accounts:#6A3FD0; --l-phone:#B85C00; --l-money:#0F7A55; --l-erase:#C0362B; --l-private:#0A7684; --l-recover:#A62872; --on-line:#FFFFFF;
-  --font-display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  /* Layout: an app shell. A grey canvas with white cards; a left rail (a tab row on phones) switches
+     between short views, so nobody faces the whole playbook at once.
+     Green marks progress, blue navigates, orange asks for action, grey carries the structure. */
+  --bg:#F2F4F6; --surface:#FFFFFF; --sunk:#E8ECF0; --line:#D5DBE2;
+  --ink:#17212B; --ink-2:#44515E; --ink-3:#5E6B78;
+  --green:#0A7A53; --green-fill:#0A7A53; --on-green:#FFFFFF; --green-soft:#E0F3EA;
+  --blue:#1A5AC8; --blue-fill:#1A5AC8; --on-blue:#FFFFFF; --blue-soft:#E4EDFB;
+  --orange:#A94C06; --orange-fill:#F28B22; --on-orange:#2B1702; --orange-soft:#FDEFDD;
+  --shadow:0 1px 2px rgba(23,33,43,.06),0 4px 14px rgba(23,33,43,.05);
+  --flash:rgba(242,139,34,.28);
+  --font-head:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --r:10px;
+  --r-card:14px; --r-ctl:10px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A1120; --surface:#121C31; --sunk:#18243D; --rule:#27344F;
-    --ink:#E9EEF8; --ink-2:#B4BFD6; --ink-3:#8A97B2;
-    --accent:#FFC42E; --on-accent:#0A1120;
-    --link:#93B5FF; --focus:#FFC42E;
-    --urgent:#FF9482; --urgent-bg:#3A1A17; --ok:#62D6A0;
-    --flash:rgba(255,196,46,.22);
-    --band:#111B33; --band-ink:#EEF2FA; --band-soft:#C0CAE0; --band-dim:#8A97B5; --band-rule:#2B3859; --band-hover:#1A2850;
-    --l-detect:#74A7FF; --l-accounts:#B49AFF; --l-phone:#FFAE57; --l-money:#55D3A2; --l-erase:#FF8E82; --l-private:#52CFDD; --l-recover:#F590C8; --on-line:#0A1120;
+    --bg:#11161B; --surface:#192027; --sunk:#232C35; --line:#323D48;
+    --ink:#E7EBEF; --ink-2:#B6C0CA; --ink-3:#909CA8;
+    --green:#55D8A4; --green-fill:#3CC892; --on-green:#052A1B; --green-soft:#13352A;
+    --blue:#8DB6FF; --blue-fill:#6EA1FF; --on-blue:#07182F; --blue-soft:#182B48;
+    --orange:#FFB066; --orange-fill:#F59A3A; --on-orange:#2B1702; --orange-soft:#3B2913;
+    --shadow:none; --flash:rgba(245,154,58,.25);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A1120; --surface:#121C31; --sunk:#18243D; --rule:#27344F;
-  --ink:#E9EEF8; --ink-2:#B4BFD6; --ink-3:#8A97B2;
-  --accent:#FFC42E; --on-accent:#0A1120;
-  --link:#93B5FF; --focus:#FFC42E;
-  --urgent:#FF9482; --urgent-bg:#3A1A17; --ok:#62D6A0;
-  --flash:rgba(255,196,46,.22);
-  --band:#111B33; --band-ink:#EEF2FA; --band-soft:#C0CAE0; --band-dim:#8A97B5; --band-rule:#2B3859; --band-hover:#1A2850;
-  --l-detect:#74A7FF; --l-accounts:#B49AFF; --l-phone:#FFAE57; --l-money:#55D3A2; --l-erase:#FF8E82; --l-private:#52CFDD; --l-recover:#F590C8; --on-line:#0A1120;
+  --bg:#11161B; --surface:#192027; --sunk:#232C35; --line:#323D48;
+  --ink:#E7EBEF; --ink-2:#B6C0CA; --ink-3:#909CA8;
+  --green:#55D8A4; --green-fill:#3CC892; --on-green:#052A1B; --green-soft:#13352A;
+  --blue:#8DB6FF; --blue-fill:#6EA1FF; --on-blue:#07182F; --blue-soft:#182B48;
+  --orange:#FFB066; --orange-fill:#F59A3A; --on-orange:#2B1702; --orange-soft:#3B2913;
+  --shadow:none; --flash:rgba(245,154,58,.25);
   color-scheme:dark;
 }
 
 *,*::before,*::after{box-sizing:border-box}
-@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
-[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 4.25rem)}
-a{color:var(--link);text-underline-offset:.18em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+h1,h2,h3,h4{font-family:var(--font-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15}
+h1:focus{outline:none}
+h2{font-weight:600;font-size:1.3rem;line-height:1.25}
+h3{font-weight:600;font-size:1.05rem;line-height:1.3}
+h4{font-weight:600;font-size:1rem;line-height:1.3}
 p{margin:0}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
-.bar :focus-visible,.hero :focus-visible{outline-color:var(--accent)}
-.wrap{max-width:70rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--font-mono)}
+a{color:var(--blue);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 
-/* ---------- bar ---------- */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--band);color:var(--band-ink);border-bottom:1px solid var(--band-rule)}
-.bar .wrap{display:flex;align-items:center;gap:1rem;min-height:3.25rem}
-.brand{font-family:var(--font-display);font-weight:800;font-stretch:112%;font-size:1.05rem;letter-spacing:-.01em;color:var(--band-ink);text-decoration:none;white-space:nowrap}
-.brand span{font-family:var(--font-mono);font-weight:400;font-stretch:100%;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--band-dim);margin-left:.55rem}
-.bar nav{display:none;gap:1.15rem;margin-left:auto}
-.bar nav a,.subnav a{color:var(--band-soft);text-decoration:none;font-size:.9rem;white-space:nowrap}
-.bar nav a:hover,.subnav a:hover{color:var(--accent)}
-.meter{margin-left:auto;display:grid;gap:.25rem;min-width:7.5rem;text-decoration:none;color:var(--band-ink);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-align:right}
-.meter-track{display:block;height:4px;border-radius:2px;background:var(--band-rule);overflow:hidden}
-.meter-fill{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .3s ease}
-@media (min-width:68rem){ .bar nav{display:flex} .meter{margin-left:.5rem} .subnav{display:none!important} }
+/* ---------- shell ---------- */
+.side{display:contents}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--surface);padding-block:.75rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:2rem;height:2rem;border-radius:9px;background:var(--green-fill);color:var(--on-green)}
+.mini{display:grid;gap:.3rem;min-width:8.5rem;font-size:.84rem;font-weight:600;color:var(--ink-2);text-decoration:none;font-variant-numeric:tabular-nums}
+.mini-track{display:block;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.mini-fill{display:block;height:100%;width:0;background:var(--green-fill);border-radius:3px;transition:width .3s ease}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:.3rem;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--line);padding-block:.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border-radius:99px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.93rem;white-space:nowrap}
+.tabs a:hover{background:var(--sunk)}
+.tabs a[aria-current="page"]{background:var(--blue-soft);color:var(--blue)}
+.tabs .group{display:none}
+.main{padding-block:1.5rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.main-inner{max-width:58rem;margin-inline:auto}
+@media (min-width:62rem){
+  .shell{display:grid;grid-template-columns:16rem minmax(0,1fr);align-items:start}
+  .side{display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:env(safe-area-inset-top,0px);min-height:100dvh;max-height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding-block:1.25rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
+  .top{flex-direction:column;align-items:stretch;gap:1.1rem;padding:0;background:none}
+  .tabs{position:static;flex-direction:column;gap:.15rem;overflow:visible;border:0;padding:0;background:none}
+  .tabs a{border-radius:var(--r-ctl);padding:.55rem .7rem}
+  .tabs .group{display:block;font-size:.76rem;font-weight:700;color:var(--ink-3);padding:.9rem .7rem .3rem}
+  .tabs .group:first-child{padding-top:0}
+  .main{padding-block:2.5rem 4rem}
+  .main-inner{padding-inline:1.5rem}
+  [id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 1.5rem)}
+}
 
-/* ---------- hero ---------- */
-.hero{background:var(--band);color:var(--band-ink)}
-.subnav{display:flex;gap:1.1rem;overflow-x:auto;padding-block:.7rem;border-bottom:1px solid var(--band-rule);scrollbar-width:none}
-.subnav::-webkit-scrollbar{display:none}
-.hero-grid{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr);padding-block:clamp(2rem,5vw,3.75rem) 0}
-@media (min-width:58rem){ .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3.5rem;align-items:end} }
-.eyebrow{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--band-dim);margin-bottom:1rem}
-h1{font-family:var(--font-display);font-weight:800;font-stretch:118%;font-size:clamp(2.15rem,5.6vw,4.1rem);line-height:.98;letter-spacing:-.022em;margin:0;text-wrap:balance}
-h1 em{font-style:normal;color:var(--accent)}
-.lede{font-size:1.125rem;line-height:1.5;color:var(--band-soft);max-width:37rem;margin-top:1.25rem}
-.trust{font-family:var(--font-mono);font-size:.8rem;color:var(--band-ink);margin-top:1.1rem;display:flex;gap:.55rem;align-items:baseline}
-.trust::before{content:"";flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);transform:translateY(-.05rem)}
-.start{border:1px solid var(--band-rule);border-radius:var(--r);overflow:hidden}
-.start h2{font-family:var(--font-mono);font-weight:600;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--band-dim);margin:0;padding:.75rem 1rem;border-bottom:1px solid var(--band-rule)}
-.start a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 1rem;color:var(--band-ink);text-decoration:none;border-bottom:1px solid var(--band-rule)}
-.start a:last-child{border-bottom:0}
-.start a:hover{background:var(--band-hover)}
-.start .to{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
-.start .to::after{content:" \2192"}
+/* ---------- shared pieces ---------- */
+.view{display:grid;gap:2.25rem}
+.view > header{display:grid;gap:.6rem}
+.tag{font-size:.86rem;font-weight:700;color:var(--green)}
+.lede{font-size:1.08rem;color:var(--ink-2);max-width:40rem}
+.sec{display:grid;gap:1rem}
+.sec > p{color:var(--ink-2);max-width:42rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:1.25rem}
+.grid2,.grid3,.grid4{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:40rem){ .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:48rem){ .grid3{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:72rem){ .grid4{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.stack{display:grid;gap:.5rem;align-content:start}
+.stack p{color:var(--ink-2)}
+.stack .btn{justify-self:start;margin-top:.25rem}
+.ic-wrap{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:10px;background:var(--blue-soft);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.55rem 1rem;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--sunk)}
+.btn-primary{background:var(--orange-fill);border-color:var(--orange-fill);color:var(--on-orange)}
+.btn-primary:hover{background:var(--orange-fill);filter:brightness(1.06)}
+.btn-blue{background:var(--blue-fill);border-color:var(--blue-fill);color:var(--on-blue)}
+.btn-blue:hover{background:var(--blue-fill);filter:brightness(1.08)}
+.btn-sm{min-height:2.25rem;padding:.35rem .7rem;font-size:.88rem}
+.btn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.linkbtn{font:inherit;color:var(--blue);background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.18em;cursor:pointer;justify-self:start}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .65rem;border-radius:99px;background:var(--sunk);color:var(--ink-2);font-size:.83rem;font-weight:600;white-space:nowrap}
+.chip .ic{width:1em;height:1em}
+.chip-free{background:var(--green-soft);color:var(--green)}
+.chip-urgent{background:var(--orange-soft);color:var(--orange)}
+.next-up{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-radius:var(--r-card);background:var(--blue-soft);color:var(--blue);font-weight:700;text-decoration:none}
+.next-up:hover{filter:brightness(.97)}
+.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.list > li{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem 1rem;align-items:center;padding:.95rem 1.15rem}
+@media (min-width:36rem){ .list > li{grid-template-columns:minmax(0,1fr) auto} }
+.list > li + li{border-top:1px solid var(--line)}
+.list strong{display:block;line-height:1.35}
+.list .d{display:block;color:var(--ink-2);font-size:.95rem}
+.list .btn{justify-self:start}
+.note{display:grid;gap:.5rem;padding:1.15rem 1.25rem;border-radius:var(--r-card);background:var(--sunk)}
+.note p{color:var(--ink-2);max-width:46rem}
 
-.route{list-style:none;margin:clamp(2.25rem,5vw,3.5rem) 0 0;padding:0 0 1.75rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.5rem}
-@media (min-width:48rem){ .route{grid-template-columns:repeat(6,minmax(0,1fr))} }
-.stop{position:relative}
-.stop::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;background:var(--band-rule)}
-.stop a{position:relative;display:grid;justify-items:start;gap:.1rem;padding-right:.75rem;text-decoration:none;color:var(--band-ink)}
-.ring{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p,0) * 1%),var(--band-dim) 0);margin-bottom:.55rem}
-.ring::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--band)}
-.stop.done .ring::after{background:var(--accent)}
-.stop.skipped .ring{background:var(--band-rule)}
-.stop .code{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--band-dim)}
-.stop .label{font-family:var(--font-display);font-weight:800;font-stretch:88%;font-size:1.3rem;line-height:1.1}
-.stop .name{font-size:.9rem;color:var(--band-soft)}
-.stop .count{font-family:var(--font-mono);font-size:.74rem;color:var(--band-dim);font-variant-numeric:tabular-nums}
-.stop a:hover .label{color:var(--accent)}
-
-/* ---------- blocks ---------- */
-.block{padding-block:clamp(2.75rem,6vw,4.5rem)}
-.block + .block{border-top:1px solid var(--rule)}
-.block-head{display:grid;gap:.6rem;margin-bottom:2rem}
-.kicker{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-h2{font-family:var(--font-display);font-weight:800;font-stretch:112%;font-size:clamp(1.6rem,3.3vw,2.4rem);line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h3{font-family:var(--font-display);font-weight:800;font-size:1.2rem;line-height:1.2;margin:0;text-wrap:balance}
-.intro{max-width:41rem;color:var(--ink-2);font-size:1.0625rem}
-.sub{margin-top:2.5rem;display:grid;gap:1rem}
-.sub > p{max-width:41rem;color:var(--ink-2)}
-
-/* five moves */
-.five{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--surface)}
-.five li + li{border-top:1px solid var(--rule)}
-@media (min-width:58rem){ .five{grid-template-columns:repeat(5,minmax(0,1fr))} .five li + li{border-top:0;border-left:1px solid var(--rule)} }
-.five a{display:grid;gap:.3rem;align-content:start;height:100%;padding:1rem 1.1rem;text-decoration:none;color:var(--ink)}
+/* ---------- home ---------- */
+.dash{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:48rem){ .dash{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start} }
+.progress-card{display:grid;gap:1rem;align-content:start}
+.ring-row{display:flex;align-items:center;gap:1.1rem}
+.ring{width:6.5rem;height:6.5rem;flex:none}
+.ring circle{fill:none;stroke-width:10}
+.ring .track{stroke:var(--sunk)}
+.ring .val{stroke:var(--green-fill);stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .4s ease}
+.ring text{font-family:var(--font-head);font-weight:700;font-size:26px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.ring-row p{color:var(--ink-2)}
+.ring-row strong{display:block;font-family:var(--font-head);font-weight:600;font-size:1.15rem;color:var(--ink)}
+.prows{display:grid;gap:.1rem}
+.prow{display:grid;grid-template-columns:5.25rem minmax(0,1fr) 4.6rem;align-items:center;gap:.75rem;padding:.42rem .5rem;margin-inline:-.5rem;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.93rem;font-weight:600}
+.prow:hover{background:var(--sunk)}
+.prow-bar{display:block;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.prow:hover .prow-bar{background:var(--line)}
+.prow-bar i{display:block;height:100%;background:var(--green-fill);border-radius:3px}
+.prow-count{font-size:.82rem;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right}
+.next-card{display:grid;gap:.75rem;align-content:start;background:var(--orange-soft);border-color:transparent;box-shadow:none}
+.next-card .label{font-size:.84rem;font-weight:700;color:var(--orange)}
+.next-card > p:not(.label){color:var(--ink-2)}
+.next-card .chip{background:var(--surface)}
+.tile{display:flex;align-items:center;gap:.8rem;padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.3}
+.tile:hover{border-color:var(--blue)}
+.tile small{display:block;font-weight:400;font-size:.88rem;color:var(--ink-3);margin-top:.1rem}
+.tile.urgent{background:var(--orange-soft);border-color:transparent;box-shadow:none}
+.tile.urgent:hover{border-color:var(--orange)}
+.tile.urgent .ic-wrap{background:var(--orange-fill);color:var(--on-orange)}
+.tile.urgent small{color:var(--ink-2)}
+.tile > .ic:last-child{margin-left:auto;color:var(--ink-3)}
+.five{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.five li + li{border-top:1px solid var(--line)}
+.five a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.85rem 1.15rem;color:var(--ink);text-decoration:none}
 .five a:hover{background:var(--sunk)}
-.five .n{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-3)}
-.five .t{font-weight:700;line-height:1.3}
-.five .s{font-size:.9rem;color:var(--ink-2)}
-.five .state{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--link);margin-top:.35rem}
-.five a.done .state{color:var(--ok)}
-.five a.done .t{text-decoration:line-through;text-decoration-thickness:1px;color:var(--ink-3)}
-
-/* check */
-.two{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width:58rem){ .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem} }
-.rows{list-style:none;margin:.9rem 0 0;padding:0;border-top:1.5px solid var(--ink)}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--rule)}
-.rows strong{display:block;line-height:1.35}
-.rows span{display:block;color:var(--ink-2);font-size:.95rem}
-.rows a{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.04em;white-space:nowrap}
-.rows a.ext::after,.links a:not(.in)::after{content:" \2197"}
-.stale{margin-top:.9rem;font-size:.92rem;color:var(--ink-2)}
-.feature{margin-top:2.75rem;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:clamp(1.1rem,3vw,1.75rem);display:grid;gap:1rem}
-.feature-grid{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width:58rem){ .feature-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem} }
-.feature-grid > div{display:grid;gap:.8rem;align-content:start;color:var(--ink-2)}
-.notes{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;align-content:start}
-.notes li{padding-left:1.1rem;position:relative;color:var(--ink-2)}
-.notes li::before{content:"";position:absolute;left:0;top:.6em;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
-.notes strong{color:var(--ink)}
-.then{padding-top:1rem;border-top:1px solid var(--rule)}
-.fieldnote{margin-top:1.5rem;border:1.5px dashed var(--ink-3);border-radius:var(--r);padding:1.1rem 1.25rem;display:grid;gap:.5rem}
-.fieldnote p:not(.kicker){max-width:48rem;color:var(--ink-2)}
-.links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.95rem}
-.links a{font-weight:600}
-
-.table-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.95rem}
-th{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--ink-3);padding:.7rem .9rem;border-bottom:1.5px solid var(--ink);white-space:nowrap}
-td{padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
-tr:last-child td{border-bottom:0}
-td strong{white-space:nowrap}
-td.num{font-family:var(--font-mono);font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums;user-select:all}
+.five .n{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--sunk);color:var(--ink-2);font-family:var(--font-head);font-weight:600;font-size:.95rem}
+.five a.done .n{background:var(--green-fill);color:var(--on-green)}
+.five .t{display:block;font-weight:700;line-height:1.3}
+.five .s{display:block;font-size:.92rem;color:var(--ink-2)}
+.five .state{font-size:.84rem;font-weight:700;color:var(--blue);white-space:nowrap}
+.five a.done .state{color:var(--green)}
 
 /* ---------- plan ---------- */
-.phase{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);padding-block:2.25rem;border-top:1px solid var(--rule)}
-@media (min-width:58rem){ .phase{grid-template-columns:17rem minmax(0,1fr);gap:3.25rem} .phase-head{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4.5rem)} }
-.phase-head{display:grid;gap:.55rem;align-self:start;align-content:start}
-.phase-code{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.12em;color:var(--ink-3)}
-.phase-label{display:block;font-family:var(--font-display);font-weight:800;font-stretch:78%;font-size:clamp(2.75rem,7vw,4rem);line-height:.88;letter-spacing:-.01em}
-.phase-name{display:block;font-family:var(--font-display);font-weight:700;font-stretch:105%;font-size:1.2rem;margin-top:.5rem}
-.phase-outcome{color:var(--ink-2);font-size:.96rem}
-.phase-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.phase-bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
-.phase-bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s ease}
-.linkbtn{font:inherit;font-size:.92rem;color:var(--link);background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.18em;cursor:pointer;justify-self:start}
-.skipped-note{color:var(--ink-2);padding:1rem 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
-.plays{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.play{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;padding:1.05rem .5rem 1.05rem 0;border-bottom:1px solid var(--rule)}
-.play input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:1.6rem;height:1.6rem;margin:.05rem 0 0;border:2px solid var(--ink-3);border-radius:.45rem;background:var(--surface);display:grid;place-content:center;cursor:pointer;flex:none}
-.play input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
-.play input[type="checkbox"]:checked::after{content:"";width:.75rem;height:.42rem;border-left:2.5px solid var(--on-accent);border-bottom:2.5px solid var(--on-accent);transform:translateY(-1px) rotate(-45deg)}
-.play-title{display:block;font-weight:700;font-size:1.0625rem;line-height:1.35;cursor:pointer}
-.play.done .play-title{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
-.play-why{margin:.25rem 0 .6rem;color:var(--ink-2);max-width:43rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:.12rem .55rem;border:1px solid var(--rule);border-radius:99px;color:var(--ink-2);background:var(--surface)}
-.chip i{width:.55rem;height:.55rem;border-radius:50%;background:var(--lc,var(--ink-3))}
-.chip.urgent{border-color:var(--urgent);color:var(--urgent);background:var(--urgent-bg)}
-details.how{margin-top:.65rem}
-details.how summary{width:fit-content;cursor:pointer;color:var(--link);font-weight:600;font-size:.95rem}
-details.how ol{margin:.6rem 0 0;padding-left:1.3rem;display:grid;gap:.4rem;max-width:43rem}
-details.how .links{margin-top:.75rem}
-.play.flash{animation:flash 1.8s ease-out}
-@keyframes flash{from{background:var(--flash)}to{background:transparent}}
-@media (prefers-reduced-motion: reduce){ .play.flash{animation:none;outline:2px solid var(--accent)} .meter-fill,.phase-bar span{transition:none} }
+.stepper{display:flex;gap:.5rem;overflow-x:auto;padding-block:.25rem;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.stage{flex:1 0 auto;display:grid;gap:.1rem;min-width:6.4rem;padding:.6rem .85rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.stage:hover{border-color:var(--blue)}
+.stage-label{font-family:var(--font-head);font-weight:600}
+.stage-count{font-size:.84rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.stage[aria-current="step"]{border-color:var(--blue);background:var(--blue-soft)}
+.stage[aria-current="step"] .stage-count{color:var(--ink-2)}
+.stage.done .stage-count{color:var(--green);font-weight:700}
+.stage.emergency{border-style:dashed}
+.phase-panel{display:grid;gap:1.25rem}
+.panel-head{display:grid;gap:.55rem}
+.panel-head .outcome{color:var(--ink-2);max-width:42rem}
+.bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green-fill);border-radius:4px;transition:width .3s ease}
+.count{font-size:.9rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.gate{display:grid;gap:.9rem;justify-items:start;padding:1.25rem;border-radius:var(--r-card);background:var(--orange-soft)}
+.gate p{max-width:40rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;padding:1.1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.step.done{background:var(--green-soft);border-color:transparent;box-shadow:none}
+.tick{appearance:none;-webkit-appearance:none;width:1.75rem;height:1.75rem;margin:0;border:2px solid var(--ink-3);border-radius:50%;background:var(--surface);display:grid;place-content:center;cursor:pointer}
+.tick:hover{border-color:var(--green)}
+.tick:checked{background:var(--green-fill);border-color:var(--green-fill)}
+.tick:checked::after{content:"";width:.8rem;height:.45rem;border-left:2.5px solid var(--on-green);border-bottom:2.5px solid var(--on-green);transform:translateY(-1px) rotate(-45deg)}
+.step-title{display:block;font-family:var(--font-head);font-weight:600;font-size:1.05rem;line-height:1.3;cursor:pointer}
+.step-why{margin:.3rem 0 .7rem;color:var(--ink-2);max-width:42rem}
+details.how{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.step.done details.how{border-top-color:transparent;padding-top:0}
+details.how summary{width:fit-content;cursor:pointer;color:var(--blue);font-weight:700}
+details.how ol{margin:.7rem 0 0;padding-left:1.3rem;display:grid;gap:.45rem;max-width:42rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.step.flash{animation:flash 1.8s ease-out}
+@keyframes flash{from{box-shadow:0 0 0 6px var(--flash)}to{box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion: reduce){ .step.flash{animation:none;outline:3px solid var(--orange-fill)} .mini-fill,.bar i,.ring .val{transition:none} }
 
-[data-layer="detect"]{--lc:var(--l-detect)} [data-layer="accounts"]{--lc:var(--l-accounts)} [data-layer="phone"]{--lc:var(--l-phone)}
-[data-layer="money"]{--lc:var(--l-money)} [data-layer="erase"]{--lc:var(--l-erase)} [data-layer="private"]{--lc:var(--l-private)} [data-layer="recover"]{--lc:var(--l-recover)}
+/* ---------- check ---------- */
+.feature{display:grid;gap:1rem;background:var(--blue-soft);border-color:transparent;box-shadow:none}
+.feature-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:48rem){ .feature-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem} }
+.feature-grid > div{display:grid;gap:.8rem;align-content:start;color:var(--ink-2)}
+.dots{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;align-content:start}
+.dots li{position:relative;padding-left:1.2rem;color:var(--ink-2)}
+.dots li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--blue-fill)}
+.dots strong{color:var(--ink)}
+.recipes{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.recipes li{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem 1.25rem;align-items:center;padding:.85rem 1.15rem}
+@media (min-width:44rem){ .recipes li{grid-template-columns:minmax(0,17rem) minmax(0,1fr)} }
+.recipes li + li{border-top:1px solid var(--line)}
+.recipes code{justify-self:start;max-width:100%;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88rem;background:var(--sunk);color:var(--ink);padding:.3rem .55rem;border-radius:7px;overflow-wrap:anywhere;user-select:all}
+.recipes span{color:var(--ink-2)}
+.doors{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.doors li{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem 1.25rem;padding:.95rem 1.15rem}
+@media (min-width:48rem){ .doors li{grid-template-columns:11rem minmax(0,1fr) 15rem;align-items:center} }
+.doors li + li{border-top:1px solid var(--line)}
+.doors span{color:var(--ink-2)}
+.doors a{font-weight:700}
 
-/* ---------- phone ---------- */
-.facts{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width:48rem){ .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem} }
-.facts > div{display:grid;gap:.4rem;align-content:start;padding-top:.9rem;border-top:1.5px solid var(--ink)}
-.facts p{color:var(--ink-2)}
-.moves{list-style:none;margin:2.75rem 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);row-gap:1.75rem}
-@media (min-width:40rem){ .moves{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (min-width:64rem){ .moves{grid-template-columns:repeat(5,minmax(0,1fr))} }
-.move{position:relative;display:grid;gap:.35rem;align-content:start;padding-right:1.25rem}
-.move::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--lc)}
-.move > .dot{position:relative;width:22px;height:22px;border-radius:50%;border:4px solid var(--lc);background:var(--bg);margin-bottom:.5rem}
-.move.done > .dot{background:var(--lc)}
-.move-n{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.move > p:not(.move-n){color:var(--ink-2);font-size:.95rem}
-.move ul{list-style:none;margin:.35rem 0 0;padding:0;display:grid;gap:.35rem;font-size:.93rem}
-.move ul a.done{color:var(--ink-3);text-decoration:line-through}
+/* ---------- phone + spyware ---------- */
+.moves{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.move{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem;padding:1.1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
+@media (min-width:48rem){ .move{grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);align-items:start} }
+.move .n{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-family:var(--font-head);font-weight:700}
+.move.done .n{background:var(--green-fill);color:var(--on-green)}
+.move p{color:var(--ink-2)}
+.move ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;grid-column:2}
+@media (min-width:48rem){ .move ul{grid-column:3} }
+.move ul a{display:inline-flex;align-items:baseline;gap:.45rem;font-weight:600}
+.move ul a::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--ink-3);transform:translateY(.05rem)}
+.move ul a.done::before{background:var(--green-fill);border-color:var(--green-fill)}
+.carrier dl{margin:0;display:grid;gap:.5rem}
+.carrier dt{font-size:.82rem;font-weight:700;color:var(--ink-3)}
+.carrier dd{margin:0}
+.carrier .num{font-variant-numeric:tabular-nums;font-weight:700;user-select:all}
+.ranked{margin:0;padding:0;list-style:none;counter-reset:r;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.ranked li{counter-increment:r;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem;padding:.9rem 1.15rem;color:var(--ink-2)}
+.ranked li + li{border-top:1px solid var(--line)}
+.ranked li::before{content:counter(r);display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--green-soft);color:var(--green);font-family:var(--font-head);font-weight:700;font-size:.9rem}
+.ranked strong,.plain strong{color:var(--ink)}
+.plain{margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.plain li{padding:.9rem 1.15rem;color:var(--ink-2)}
+.plain li + li{border-top:1px solid var(--line)}
 
-/* ---------- spyware ---------- */
-.cols{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr);margin-top:2.75rem}
-@media (min-width:58rem){ .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem} }
-.cols > div{display:grid;gap:.9rem;align-content:start}
-.ranked{margin:0;padding:0;list-style:none;counter-reset:r;border-top:1.5px solid var(--ink)}
-.ranked li{counter-increment:r;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.25rem;padding:.8rem 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
-.ranked li::before{content:counter(r);font-family:var(--font-mono);font-size:.8rem;color:var(--ink-3);padding-top:.15rem}
-.ranked strong{color:var(--ink)}
-.plain{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
-.plain li{padding:.8rem 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
-.plain strong{color:var(--ink)}
-
-/* ---------- map ---------- */
-.toolbar{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;justify-content:space-between;padding:.9rem 1.1rem;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surface);margin-bottom:1rem}
-.toolbar p{flex:1 1 20rem;min-width:0}
-.toolbar label{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;cursor:pointer;white-space:nowrap}
-.toolbar input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
-.line{padding-block:1.6rem;border-bottom:1px solid var(--rule)}
-.line-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-bottom:1.1rem}
-.bullet{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:inline-grid;place-items:center;background:var(--lc);color:var(--on-line);font-family:var(--font-display);font-weight:800;font-size:1rem}
-.line-name{font-size:1.3rem}
-.line-blurb{color:var(--ink-2);flex:1 1 100%;min-width:0}
-@media (min-width:40rem){ .line-blurb{flex-basis:14rem} }
-.line-count{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;color:var(--ink-3);white-space:nowrap}
-.line.gap .line-count{color:var(--urgent)}
-.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));row-gap:1.1rem}
-.station{position:relative;min-width:0}
-.station::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--lc)}
-.station button{position:relative;display:grid;justify-items:center;align-content:start;gap:.3rem;width:100%;padding:0 .35rem .2rem;background:none;border:0;border-radius:6px;font:inherit;color:var(--ink);text-align:center;cursor:pointer}
-.station .dot{width:22px;height:22px;border-radius:50%;border:4px solid var(--lc);background:var(--bg);transition:transform .15s ease}
-.station.mine .dot{background:var(--lc)}
-.station button:hover .dot{transform:scale(1.15)}
-.station button[aria-expanded="true"] .dot{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
-.station .nm{font-size:.88rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
-.station .cost{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.free-only .station[data-cost="paid"]{display:none}
-.detail{margin-top:1.1rem;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:1.1rem 1.2rem;display:grid;gap:.8rem}
-.detail h4{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.2rem}
-.detail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1rem}
-.detail dt{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:.28rem;white-space:nowrap}
-.detail dd{margin:0;max-width:44rem}
-.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.btn{display:inline-block;font:inherit;font-weight:700;font-size:.95rem;line-height:1.2;padding:.55rem .95rem;border-radius:.5rem;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--sunk)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.primary:hover{filter:brightness(.95);background:var(--accent)}
-.btn.small{font-size:.82rem;padding:.3rem .6rem;font-weight:600}
+/* ---------- tools ---------- */
+.coverage{display:grid;gap:.9rem}
+.cov-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.cov{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:99px;background:var(--sunk);color:var(--ink-2);font-size:.86rem;font-weight:600;white-space:nowrap}
+.cov .ic{width:1em;height:1em}
+.cov.on{background:var(--green-soft);color:var(--green)}
+.cov.gap{background:var(--orange-soft);color:var(--orange)}
+.controls{display:grid;gap:.75rem}
+.pills{display:flex;gap:.4rem;overflow-x:auto;padding-block:.2rem;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+@media (min-width:48rem){ .pills{flex-wrap:wrap;overflow:visible} }
+.pill{display:inline-flex;align-items:center;gap:.4rem;flex:none;min-height:2.4rem;padding:.35rem .85rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-weight:600;font-size:.92rem;white-space:nowrap;cursor:pointer}
+.pill:hover{border-color:var(--blue)}
+.pill[aria-pressed="true"]{background:var(--blue-fill);border-color:var(--blue-fill);color:var(--on-blue)}
+.pill .ic{width:1.05em;height:1.05em}
+.control-row{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.search{flex:1 1 14rem;display:flex;align-items:center;gap:.5rem;min-width:0;padding:0 .8rem;border:1px solid var(--ink-3);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink-3)}
+.search input{flex:1;min-width:0;min-height:2.75rem;border:0;background:none;color:var(--ink);font:inherit;outline:none}
+.search:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.check{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;cursor:pointer}
+.check input{width:1.15rem;height:1.15rem;accent-color:var(--green-fill)}
+.groups{display:grid;gap:2rem}
+.group{display:grid;gap:.9rem}
+.group-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem}
+.group-head > div{flex:1 1 14rem;min-width:0}
+.group-head p{color:var(--ink-2);font-size:.95rem}
+.group-count{font-size:.86rem;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.group-count.on{color:var(--green)}
+.tool-grid{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr))}
+.tool{display:grid;gap:.55rem;align-content:start;grid-template-rows:auto auto 1fr auto;min-width:0;padding:1.05rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.tool.mine{border-color:var(--green)}
+.tool-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.tool-top h3{overflow-wrap:anywhere}
+.badge{flex:none;padding:.12rem .55rem;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.badge-free{background:var(--green-soft);color:var(--green)}
+.badge-tier{background:var(--blue-soft);color:var(--blue)}
+.badge-paid{background:var(--sunk);color:var(--ink-2)}
+.tool-does{color:var(--ink)}
+.tool-more{display:grid;gap:.35rem;align-content:start;font-size:.92rem;color:var(--ink-2)}
+.empty{padding:1.5rem;border-radius:var(--r-card);background:var(--sunk);color:var(--ink-2);text-align:center}
 
 /* ---------- log ---------- */
-.log-form{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));align-items:end;margin-bottom:1.25rem}
-.log-form label{display:grid;gap:.3rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);min-width:0}
-.log-form input,.log-form select,td select{font:inherit;font-family:var(--font-body);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink-3);border-radius:.5rem;padding:.5rem .65rem;width:100%;min-width:0}
-td select{font-size:.92rem;padding:.3rem .45rem;width:auto}
-.log-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center;justify-content:space-between;margin-top:.9rem;color:var(--ink-2);font-size:.92rem}
-.log-meta p{flex:1 1 18rem;min-width:0}
-tr.example td{color:var(--ink-3);font-style:italic}
-td .due{color:var(--urgent);font-weight:700}
-#log-out{width:100%;min-height:7rem;margin-top:.9rem;font-family:var(--font-mono);font-size:.82rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink-3);border-radius:.5rem;padding:.6rem}
+.log-form{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));align-items:end}
+.log-form label{display:grid;gap:.3rem;min-width:0;font-size:.86rem;font-weight:700;color:var(--ink-2)}
+.log-form input,.log-form select,.entry select{min-width:0;min-height:2.75rem;padding:.5rem .65rem;border:1px solid var(--ink-3);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font:inherit;font-weight:400}
+.log-form input,.log-form select{width:100%}
+.entries{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.entry{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem 1rem;align-items:center;padding:1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
+@media (min-width:40rem){ .entry{grid-template-columns:minmax(0,1fr) auto} }
+.entry.example{background:none;border-style:dashed;box-shadow:none}
+.entry p{color:var(--ink-2);font-size:.95rem}
+.entry .due{color:var(--orange);font-weight:700}
+.entry .entry-site{font-weight:700;color:var(--ink);font-size:1rem}
+.log-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center;justify-content:space-between;color:var(--ink-2);font-size:.95rem}
+.log-meta p{flex:1 1 16rem;min-width:0}
+#log-out{width:100%;min-height:7rem;padding:.6rem;border:1px solid var(--ink-3);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.84rem}
 
-/* ---------- answers + footer ---------- */
-.qa{display:grid;gap:2rem 3.5rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width:58rem){ .qa{grid-template-columns:repeat(2,minmax(0,1fr))} }
-.qa > div{display:grid;gap:.45rem;align-content:start;padding-top:.9rem;border-top:1.5px solid var(--ink)}
-.qa p{color:var(--ink-2)}
-footer{background:var(--band);color:var(--band-soft)}
-footer .wrap{padding-block:clamp(2.5rem,6vw,4rem);display:grid;gap:1.5rem}
-.close{font-family:var(--font-display);font-weight:800;font-stretch:112%;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.08;letter-spacing:-.015em;color:var(--band-ink);max-width:36rem;text-wrap:balance}
-.close em{font-style:normal;color:var(--accent)}
-.fine{display:grid;gap:.6rem;max-width:46rem;font-size:.92rem}
-footer a{color:var(--band-ink)}
-footer .btn{background:transparent;border-color:var(--band-dim);color:var(--band-ink);justify-self:start}
-footer .btn:hover{background:var(--band-hover)}
-footer :focus-visible{outline-color:var(--accent)}
-noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);color:var(--urgent)}
+/* ---------- footer ---------- */
+.foot{display:grid;gap:1rem;margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.92rem}
+.foot .close{font-family:var(--font-head);font-weight:600;font-size:1.2rem;color:var(--ink)}
+.foot p{max-width:46rem}
+.foot .btn{justify-self:start}
+noscript p{margin:1rem;padding:1rem;border:2px solid var(--orange-fill);border-radius:var(--r-card)}
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top">SecurityCheck<span>Playbook</span></a>
-    <nav aria-label="Sections">
-      <a href="#check">Check</a><a href="#plan">Plan</a><a href="#phone">Phone</a><a href="#spyware">Spyware</a><a href="#clear">Clear your name</a><a href="#map">Tool map</a><a href="#log">Log</a><a href="#answers">Answers</a>
-    </nav>
-    <a class="meter" href="#plan" aria-label="Your progress. Go to the plan."><span id="meter-text">0 of 39 plays</span><span class="meter-track"><span class="meter-fill" id="meter-fill"></span></span></a>
-  </div>
-</header>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9.5C7.4 20.3 4 17 4 12V6l8-3z"/></symbol>
+  <symbol id="i-shieldcheck" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9.5C7.4 20.3 4 17 4 12V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 5 0c0 1.7-2.5 2-2.5 4M12 17v.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8"/><path d="M11 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5"/></symbol>
+</svg>
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <nav class="subnav" aria-label="Sections">
-      <a href="#check">Check</a><a href="#plan">Plan</a><a href="#phone">Phone</a><a href="#spyware">Spyware</a><a href="#clear">Clear your name</a><a href="#map">Tool map</a><a href="#log">Log</a><a href="#answers">Answers</a>
-    </nav>
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Personal exposure playbook · reviewed November 2026</p>
-        <h1>Find what's exposed. Shut it down, <em>in order.</em></h1>
-        <p class="lede">Most people learn they've been breached from a charge they didn't make or a text they didn't expect. By then their data has often been circulating for months. Americans reported nearly $16 billion in fraud losses in 2025. This playbook gives you the order of operations: the first hour, the first day, and the next 90 days, with the right tool at each step.</p>
-        <p class="trust">No sign-up. Nothing you tick or type leaves this browser.</p>
-      </div>
-      <nav class="start" aria-label="Start where you are">
-        <h2>Start where you are</h2>
-        <a href="#t-h1"><span>Something is wrong right now</span><span class="to">Hour 1</span></a>
-        <a href="#t-d1"><span>I got a breach notice</span><span class="to">Day 1</span></a>
-        <a href="#clear"><span>Someone used my identity</span><span class="to">Clear your name</span></a>
-        <a href="#phone"><span>My number is everywhere</span><span class="to">Phone play</span></a>
-        <a href="#five"><span>Nothing's wrong. I want to get ahead of it.</span><span class="to">Five moves</span></a>
-      </nav>
+<div class="shell">
+  <div class="side">
+    <div class="top">
+      <a class="brand" href="#home"><span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-shieldcheck"/></svg></span>SecurityCheck</a>
+      <a class="mini" href="#plan" aria-label="Your progress. Open the plan."><span id="mini-text">0 of 34 steps done</span><span class="mini-track"><span class="mini-fill" id="mini-fill"></span></span></a>
     </div>
-    <ol class="route" id="route" aria-label="The 90-day route"></ol>
+    <nav class="tabs" aria-label="Sections">
+      <span class="group">Start</span>
+      <a href="#home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+      <a href="#check"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Check</a>
+      <a href="#plan"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Plan</a>
+      <span class="group">Deep dives</span>
+      <a href="#phone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Phone number</a>
+      <a href="#spyware"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Spyware</a>
+      <a href="#clear"><svg class="ic" aria-hidden="true"><use href="#i-buoy"/></svg>Clear your name</a>
+      <span class="group">Toolkit</span>
+      <a href="#tools"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Tools</a>
+      <a href="#log"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>Removal log</a>
+      <a href="#answers"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>Answers</a>
+    </nav>
   </div>
-</section>
 
-<main>
-<noscript><div class="wrap"><p>This playbook needs JavaScript to show the plan, the tool map, and your progress.</p></div></noscript>
+  <main class="main"><div class="main-inner">
+    <noscript><p>This playbook needs JavaScript to show the plan, the tools, and your progress.</p></noscript>
 
-<section class="block" id="five">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">Short on time</p>
-      <h2>Five moves cover most of the risk</h2>
-      <p class="intro">If you do nothing else this week, do these. Each one closes a door attackers use every day, and every one is free.</p>
-    </header>
-    <ol class="five" id="five-list"></ol>
-  </div>
-</section>
+    <!-- ================= HOME ================= -->
+    <section class="view" id="home">
+      <header>
+        <p class="tag">Personal security check-up · reviewed November 2026</p>
+        <h1 tabindex="-1">Find what's exposed. Lock it down, one step at a time.</h1>
+        <p class="lede">Most people learn they've been breached from a charge they didn't make or a text they didn't expect. Americans reported nearly $16 billion in fraud losses in 2025. This playbook gives you the order to act in, with the right tool at each step.</p>
+        <div class="chips"><span class="chip chip-free"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>No sign-up. Nothing you tick or type leaves this browser.</span></div>
+      </header>
 
-<section class="block" id="check">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">Step zero</p>
-      <h2>First, find out what's already out there</h2>
-      <p class="intro">Two questions decide where you start. Is something wrong right now? And what do the breach databases already hold on you? Both take about ten minutes to answer.</p>
-    </header>
-
-    <div class="two">
-      <div>
-        <h3>Signs you're compromised</h3>
-        <ul class="rows">
-          <li><div><strong>Password resets or sign-in codes you didn't request</strong><span>Someone has your password and is working on the second factor.</span></div><a href="#task-h1-email">Hour 1</a></li>
-          <li><div><strong>Your phone drops to No Service or SOS for no reason</strong><span>Possible SIM swap. Your text codes may be going to someone else.</span></div><a href="#task-h1-carrier">Hour 1</a></li>
-          <li><div><strong>Friends get messages you didn't send</strong><span>An account, or a signed-in session, is in someone else's hands.</span></div><a href="#task-h1-email">Hour 1</a></li>
-          <li><div><strong>Charges, accounts, or credit checks you don't recognize</strong><span>Your identity is being used.</span></div><a href="#clear">Clear your name</a></li>
-          <li><div><strong>The IRS says a return was already filed</strong><span>Tax identity theft.</span></div><a href="#task-cn-tax">Clear your name</a></li>
-          <li><div><strong>A breach notice from a company</strong><span>Your data left their systems. That isn't yet proof of misuse.</span></div><a href="#t-d1">Day 1</a></li>
-          <li><div><strong>Apple or Google warns you of a state-backed or mercenary spyware attack</strong><span>Rare and serious. Don't ignore it, and don't wipe the phone.</span></div><a href="#spyware">Spyware</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Four safe checks</h3>
-        <ul class="rows">
-          <li><div><strong>Have I Been Pwned</strong><span>The reference breach database. Enter an email address and see every known breach it appears in. Free.</span></div><a class="ext" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Open</a></li>
-          <li><div><strong>Pentester</strong><span>Founded by ethical hacker Ryan Montgomery. The free check covers breach exposure, leaked passwords, and exposed personal data. Paid plans add monitoring.</span></div><a class="ext" href="https://pentester.com/checker/" target="_blank" rel="noopener noreferrer">Open</a></li>
-          <li><div><strong>Mozilla Monitor</strong><span>Free breach alerts for up to 20 email addresses.</span></div><a class="ext" href="https://monitor.mozilla.org/" target="_blank" rel="noopener noreferrer">Open</a></li>
-          <li><div><strong>Your own account activity</strong><span>Google, Microsoft, and Apple each list the devices signed in to your account right now.</span></div><a class="ext" href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Google</a></li>
-        </ul>
-        <p class="stale">Google retired its Dark Web Report in February 2026. A guide that still sends you there is out of date.</p>
-      </div>
-    </div>
-
-    <article class="feature" id="npd">
-      <p class="kicker">The breach to check by name</p>
-      <h3>National Public Data: was your Social Security number in it?</h3>
-      <div class="feature-grid">
-        <div>
-          <p>In August 2024, about 2.9 billion records from the background-check firm National Public Data leaked online: names, Social Security numbers, address histories, and phone numbers. The records aren't tied to email addresses, so an email-based breach check can miss you.</p>
-          <p>Pentester runs a free lookup that searches the leaked dataset by first name, last name, state, and birth year. Sensitive values stay masked until you verify it's you. The form also has an email field, so use an alias if you've set one up. New Jersey records aren't shown on the public page because of state privacy law.</p>
-          <p class="links"><a href="https://pentester.com/npd" target="_blank" rel="noopener noreferrer">Open the NPD breach check</a><a href="https://haveibeenpwned.com/Breach/NationalPublicData" target="_blank" rel="noopener noreferrer">How Have I Been Pwned lists this breach</a></p>
+      <div class="dash">
+        <div class="card progress-card">
+          <div class="ring-row">
+            <svg class="ring" viewBox="0 0 120 120" role="img" aria-labelledby="ring-label">
+              <circle class="track" cx="60" cy="60" r="52"/>
+              <circle class="val" id="ring-val" cx="60" cy="60" r="52"/>
+              <text x="60" y="60" id="ring-pct">0%</text>
+            </svg>
+            <p><strong>Your progress</strong><span id="ring-label">0 of 34 steps done</span></p>
+          </div>
+          <div class="prows" id="prows"></div>
         </div>
-        <ul class="notes">
-          <li><strong>It never needs your full SSN.</strong> A breach checker that asks you to type one is a scam. Close the tab.</li>
-          <li><strong>A match is common, and messy.</strong> Most people appear several times, next to namesakes and old addresses. Much of the data is out of date.</li>
-          <li><strong>No match covers one dataset.</strong> Your details can still sit in other breaches and broker files.</li>
-          <li><strong>Search your own name.</strong> For family, sit down and run it with them.</li>
+        <div class="card next-card" id="next" aria-live="polite"></div>
+      </div>
+
+      <div class="sec">
+        <h2>Where do you want to start?</h2>
+        <a class="tile urgent" href="#plan-h1" data-emergency="on"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span>Something is wrong right now<small>Strange sign-ins, a phone with no service, or charges you didn't make. Open the emergency steps.</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <div class="grid2">
+          <a class="tile" href="#plan-d1"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span>I got a breach notice<small>Start at Day 1.</small></span></a>
+          <a class="tile" href="#clear"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span>Someone used my identity<small>Clear your name.</small></span></a>
+          <a class="tile" href="#phone"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span>My number is everywhere<small>Run the phone-number moves.</small></span></a>
+          <a class="tile" href="#five"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span>Nothing's wrong. I want to get ahead of it.<small>Start with five moves.</small></span></a>
+        </div>
+      </div>
+
+      <div class="sec" id="five">
+        <h2>Short on time? Five moves cover most of the risk</h2>
+        <p>If you do nothing else this week, do these. Each one closes a door attackers use every day, and every one is free.</p>
+        <ol class="five" id="five-list"></ol>
+      </div>
+
+      <div class="sec">
+        <h2>Everything in the playbook</h2>
+        <div class="grid4">
+          <a class="tile" href="#check"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span>Check<small>See what's already out there.</small></span></a>
+          <a class="tile" href="#plan"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span>Plan<small>Six stages across 90 days.</small></span></a>
+          <a class="tile" href="#phone"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span>Phone number<small>Lock it, hide it, replace it.</small></span></a>
+          <a class="tile" href="#spyware"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><span>Spyware<small>Pegasus and stalkerware.</small></span></a>
+          <a class="tile" href="#clear"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-buoy"/></svg></span><span>Clear your name<small>Recover from identity theft.</small></span></a>
+          <a class="tile" href="#tools"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Tools<small>56 tools, sorted by job.</small></span></a>
+          <a class="tile" href="#log"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span>Removal log<small>Track every opt-out.</small></span></a>
+          <a class="tile" href="#answers"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></span><span>Answers<small>DuckDuckGo, VPNs, and more.</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHECK ================= -->
+    <section class="view" id="check" hidden>
+      <header>
+        <p class="tag">Step zero</p>
+        <h1 tabindex="-1">Check what's already out there</h1>
+        <p class="lede">Two questions decide where you start. Is something wrong right now? And what do the breach databases already hold on you? Both take about ten minutes to answer.</p>
+      </header>
+
+      <div class="sec">
+        <h2>Signs that something is wrong</h2>
+        <ul class="list">
+          <li><div><strong>Password resets or sign-in codes you didn't request</strong><span class="d">Someone has your password and is working on the second factor.</span></div><a class="btn btn-sm" href="#task-h1-email">Emergency steps</a></li>
+          <li><div><strong>Your phone drops to No Service or SOS for no reason</strong><span class="d">Possible SIM swap. Your text codes may be going to someone else.</span></div><a class="btn btn-sm" href="#task-h1-carrier">Emergency steps</a></li>
+          <li><div><strong>Friends get messages you didn't send</strong><span class="d">An account, or a signed-in session, is in someone else's hands.</span></div><a class="btn btn-sm" href="#task-h1-email">Emergency steps</a></li>
+          <li><div><strong>Charges, accounts, or credit checks you don't recognize</strong><span class="d">Your identity is being used.</span></div><a class="btn btn-sm" href="#clear">Clear your name</a></li>
+          <li><div><strong>The IRS says a return was already filed</strong><span class="d">Tax identity theft.</span></div><a class="btn btn-sm" href="#task-cn-tax">Clear your name</a></li>
+          <li><div><strong>A breach notice from a company</strong><span class="d">Your data left their systems. That isn't yet proof of misuse.</span></div><a class="btn btn-sm" href="#plan-d1">Start Day 1</a></li>
+          <li><div><strong>Apple or Google warns you of a state-backed or mercenary spyware attack</strong><span class="d">Rare and serious. Don't ignore it, and don't wipe the phone.</span></div><a class="btn btn-sm" href="#spyware">Spyware</a></li>
         </ul>
       </div>
-      <p class="then">Found yourself? Treat your SSN as public. <a href="#task-w1-freeze">Freeze your credit</a>, <a href="#task-w1-irs">get an IRS IP PIN</a>, and expect scam calls that quote your real address.</p>
-    </article>
 
-    <div class="fieldnote">
-      <p class="kicker">Field note</p>
-      <h3>You don't need to go to the dark web</h3>
-      <p>Stolen data moves through criminal forums, marketplaces, and Telegram channels that sell access, plant malware, and vanish every few months. Visiting them tells you nothing a breach service can't, and buying your own data pays the people who stole it. The checks above index the same dumps and report back safely. That's how professionals check, too.</p>
-    </div>
-
-    <div class="sub">
-      <h3>Think like the attacker</h3>
-      <p>A penetration tester asks one question: what's the cheapest way in? For most people it's one of these six. Each has a play that closes it.</p>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Way in</th><th>How it works</th><th>The play that closes it</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Credential stuffing</strong></td><td>They try your leaked password on every other site you use.</td><td><a href="#task-d1-manager">A password manager and unique passwords</a></td></tr>
-            <tr><td><strong>Infostealer malware</strong></td><td>A fake download copies the saved passwords and login cookies out of your browser.</td><td><a href="#task-d1-clean">Scan first, then change passwords</a></td></tr>
-            <tr><td><strong>Phishing</strong></td><td>A look-alike login page collects your password and your text code.</td><td><a href="#task-d1-mfa">Passkeys, which only work on the real site</a></td></tr>
-            <tr><td><strong>SIM swap</strong></td><td>They talk your carrier into moving your number, then reset your accounts by text.</td><td><a href="#task-d1-sim">A carrier lock, and no SMS codes</a></td></tr>
-            <tr><td><strong>New-account fraud</strong></td><td>Your SSN and birth date from a breach open credit in your name.</td><td><a href="#task-w1-freeze">Credit freezes and an IRS IP PIN</a></td></tr>
-            <tr><td><strong>Pretexting</strong></td><td>Your address, relatives, and phone from people-search sites make an impersonator convincing.</td><td><a href="#task-d30-brokers">Broker opt-outs and a second number</a></td></tr>
-          </tbody>
-        </table>
+      <div class="sec">
+        <h2>Four safe breach checks</h2>
+        <p>These services search the leaked data criminals trade, so you don't have to. Check only your own details.</p>
+        <div class="grid2">
+          <div class="card stack"><h3>Have I Been Pwned</h3><p>The reference breach database. Enter an email address and see every known breach it appears in.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+          <div class="card stack"><h3>Pentester</h3><p>Founded by ethical hacker Ryan Montgomery. The free check covers breach exposure, leaked passwords, and exposed personal data.</p><div class="chips"><span class="chip chip-free">Free check</span><span class="chip">Paid monitoring</span></div><a class="btn btn-sm" href="https://pentester.com/checker/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+          <div class="card stack"><h3>Mozilla Monitor</h3><p>Breach alerts for up to 20 email addresses, from the makers of Firefox.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://monitor.mozilla.org/" target="_blank" rel="noopener noreferrer">Open<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+          <div class="card stack"><h3>Your own account activity</h3><p>Google, Microsoft, and Apple each list the devices signed in to your account right now.</p><div class="chips"><span class="chip chip-free">Free</span></div><a class="btn btn-sm" href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Google checkup<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <p>Google retired its Dark Web Report in February 2026. A guide that still sends you there is out of date.</p>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="block" id="plan">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">The 90-day plan</p>
-      <h2>Six stops. One direction.</h2>
-      <p class="intro">The order matters. Lock the accounts that reset everything else. Freeze what can be opened in your name. Erase what strangers can find. Then stop handing out the real thing. Tick each play as you finish it.</p>
-    </header>
-    <div id="phases"></div>
-  </div>
-</section>
+      <article class="card feature" id="npd">
+        <p class="tag">The breach to check by name</p>
+        <h2>National Public Data: was your Social Security number in it?</h2>
+        <div class="feature-grid">
+          <div>
+            <p>In August 2024, about 2.9 billion records from the background-check firm National Public Data leaked online: names, Social Security numbers, address histories, and phone numbers. The records aren't tied to email addresses, so an email-based breach check can miss you.</p>
+            <p>Pentester runs a free lookup that searches the leaked dataset by first name, last name, state, and birth year. Sensitive values stay masked until you verify it's you. The form also has an email field, so use an alias if you've set one up. New Jersey records aren't shown on the public page because of state privacy law.</p>
+            <div class="actions"><a class="btn btn-blue" href="https://pentester.com/npd" target="_blank" rel="noopener noreferrer">Open the NPD breach check<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="https://haveibeenpwned.com/Breach/NationalPublicData" target="_blank" rel="noopener noreferrer">How HIBP lists it<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+          </div>
+          <ul class="dots">
+            <li><strong>It never needs your full SSN.</strong> A breach checker that asks you to type one is a scam. Close the tab.</li>
+            <li><strong>A match is common, and messy.</strong> Most people appear several times, next to namesakes and old addresses. Much of the data is out of date.</li>
+            <li><strong>No match covers one dataset.</strong> Your details can still sit in other breaches and broker files.</li>
+            <li><strong>Search your own name.</strong> For family, sit down and run it with them.</li>
+          </ul>
+        </div>
+        <p>Found yourself? Treat your SSN as public. <a href="#task-w1-freeze">Freeze your credit</a>, <a href="#task-w1-irs">get an IRS IP PIN</a>, and expect scam calls that quote your real address.</p>
+      </article>
 
-<section class="block" id="phone" data-layer="phone">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">The phone-number play</p>
-      <h2>Your phone number is a master key</h2>
-      <p class="intro">You can rotate a password in a minute. Your number stays with you for years, and it's wired into everything. Five moves take that power back.</p>
-    </header>
-    <div class="facts">
-      <div><h3>It resets your accounts</h3><p>Text codes and account recovery both route through it. Whoever controls the number can walk into your email and bank.</p></div>
-      <div><h3>It links your records</h3><p>Breach dumps and broker files use it as the key that joins your name, addresses, and accounts into one profile.</p></div>
-      <div><h3>It's how they reach you</h3><p>Scam calls, phishing texts, and phone spyware all need the number first.</p></div>
-    </div>
-    <ol class="moves" id="moves"></ol>
-
-    <div class="sub">
-      <h3>The carrier locks, by name</h3>
-      <p>These are free and take minutes. Menu names move around, so search the app for the feature name if the path has changed. Your carrier will never call or text asking you to turn a lock off.</p>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Carrier</th><th>Blocks SIM changes</th><th>Blocks number transfers</th><th>Where</th><th>Support line</th></tr></thead>
-          <tbody>
-            <tr><td><strong>AT&amp;T</strong></td><td colspan="2">Wireless Account Lock covers both</td><td>myAT&amp;T app: Services, Mobile Security</td><td class="num">800-331-0500</td></tr>
-            <tr><td><strong>Verizon</strong></td><td>SIM Protection</td><td>Number Lock</td><td>My Verizon app: account security settings</td><td class="num">800-922-0204</td></tr>
-            <tr><td><strong>T-Mobile</strong></td><td>SIM Protection</td><td>Port-Out Protection</td><td>Account: Profile, Privacy and Notifications</td><td class="num">800-937-8997</td></tr>
-            <tr><td><strong>Other carriers</strong></td><td>Ask for a SIM lock</td><td>Ask for a port-out PIN or number lock</td><td>Account security settings, or call support</td><td>On your bill</td></tr>
-          </tbody>
-        </table>
+      <div class="sec" id="osint">
+        <h2>Run OSINT on yourself</h2>
+        <p>Open-source intelligence, or OSINT, means finding what public sources reveal about a person. Investigators and attackers both start here. Run these searches on your own details in Google, Bing, and DuckDuckGo, because the results differ.</p>
+        <ul class="recipes">
+          <li><code>"First Last" "Your City"</code><span>Sites that tie your name to where you live.</span></li>
+          <li><code>"555-123-4567"</code><span>Where your phone number is published. Try it with and without dashes.</span></li>
+          <li><code>"you@example.com"</code><span>Where your email address appears in public.</span></li>
+          <li><code>"yourusername"</code><span>The handle you reuse. This surfaces accounts you forgot you had.</span></li>
+          <li><code>"First Last" filetype:pdf</code><span>Documents that name you: old resumes, newsletters, court and property records.</span></li>
+          <li><code>Reverse image search</code><span>Upload your profile photos to Google Lens or TinEye to find copies and impersonators.</span></li>
+        </ul>
+        <p>Record what you find in the <a href="#log">Removal log</a>, then work <a href="#task-d30-search">Day 30</a>. Run these on yourself. Looking up someone else needs their permission.</p>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="block" id="spyware">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">Pegasus and phone spyware</p>
-      <h2>When the phone itself is the target</h2>
-      <p class="intro">Pegasus is spyware built by NSO Group and sold to governments. Once it's on a phone it can read messages, including encrypted ones, and switch on the microphone, camera, and location. Some attacks are zero-click: the exploit arrives through a message or call to your number or Apple account, and you never tap anything.</p>
-    </header>
-    <div class="facts">
-      <div><h3>Who it's aimed at</h3><p>Journalists, activists, lawyers, officials, executives, and the people close to them. Each deployment costs a government real money, so it isn't used for mass fraud. If that list doesn't describe you, SIM swaps, phishing, and stalkerware are far more likely, and the plan above covers them.</p></div>
-      <div><h3>What you'd notice</h3><p>Usually nothing. Apple sends a threat notification by email and iMessage, and shows it at the top of account.apple.com, when it believes someone was individually targeted. Google sends its own government-backed attack warnings. Battery drain and heat are not reliable signs.</p></div>
-      <div><h3>Why your number matters</h3><p>Your phone number and Apple account are the delivery address. The fewer people and databases that hold your real number, the fewer ways there are to aim an exploit at you. The phone-number play is your first layer here too.</p></div>
-    </div>
-    <div class="cols">
-      <div>
-        <h3>Defenses, strongest first</h3>
+      <div class="note">
+        <h3>You don't need to go to the dark web</h3>
+        <p>Stolen data moves through criminal forums, marketplaces, and Telegram channels that sell access, plant malware, and vanish every few months. Visiting them tells you nothing a breach service can't, and buying your own data pays the people who stole it. The checks above index the same dumps and report back safely. That's how professionals check, too.</p>
+      </div>
+
+      <div class="sec">
+        <h2>How attackers get in, and the step that stops each one</h2>
+        <p>A penetration tester asks one question: what's the cheapest way in? For most people it's one of these six.</p>
+        <ul class="doors">
+          <li><strong>Credential stuffing</strong><span>They try your leaked password on every other site you use.</span><a href="#task-d1-manager">A password manager and unique passwords</a></li>
+          <li><strong>Infostealer malware</strong><span>A fake download copies the saved passwords and login cookies out of your browser.</span><a href="#task-d1-clean">Scan first, then change passwords</a></li>
+          <li><strong>Phishing</strong><span>A look-alike login page collects your password and your text code.</span><a href="#task-d1-mfa">Passkeys, which only work on the real site</a></li>
+          <li><strong>SIM swap</strong><span>They talk your carrier into moving your number, then reset your accounts by text.</span><a href="#task-d1-sim">A carrier lock, and no SMS codes</a></li>
+          <li><strong>New-account fraud</strong><span>Your SSN and birth date from a breach open credit in your name.</span><a href="#task-w1-freeze">Credit freezes and an IRS IP PIN</a></li>
+          <li><strong>Pretexting</strong><span>Your address, relatives, and phone from people-search sites make an impersonator convincing.</span><a href="#task-d30-brokers">Broker opt-outs and a second number</a></li>
+        </ul>
+      </div>
+
+      <a class="next-up" href="#plan"><span>Next: work the 90-day plan</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </section>
+
+    <!-- ================= PLAN ================= -->
+    <section class="view" id="plan" hidden>
+      <header>
+        <p class="tag">The 90-day plan</p>
+        <h1 tabindex="-1">Six stages, in order</h1>
+        <p class="lede">Lock the accounts that reset everything else. Freeze what can be opened in your name. Erase what strangers can find. Then stop handing out the real thing. Tick each step as you finish it.</p>
+      </header>
+      <nav class="stepper" id="stepper" aria-label="Stages"></nav>
+      <div id="phases"></div>
+    </section>
+
+    <!-- ================= PHONE ================= -->
+    <section class="view" id="phone" hidden>
+      <header>
+        <p class="tag">The phone-number moves</p>
+        <h1 tabindex="-1">Your phone number is a master key</h1>
+        <p class="lede">You can change a password in a minute. Your number stays with you for years, and it's wired into everything. Five moves take that power back.</p>
+      </header>
+      <div class="grid3">
+        <div class="card stack"><h3>It resets your accounts</h3><p>Text codes and account recovery both route through it. Whoever controls the number can walk into your email and bank.</p></div>
+        <div class="card stack"><h3>It links your records</h3><p>Breach dumps and broker files use it as the key that joins your name, addresses, and accounts into one profile.</p></div>
+        <div class="card stack"><h3>It's how they reach you</h3><p>Scam calls, phishing texts, and phone spyware all need the number first.</p></div>
+      </div>
+      <div class="sec">
+        <h2>The five moves</h2>
+        <ol class="moves" id="moves"></ol>
+      </div>
+      <div class="sec">
+        <h2>The carrier locks, by name</h2>
+        <p>These are free and take minutes. Menu names move around, so search the app for the feature name if the path has changed. Your carrier will never call or text asking you to turn a lock off.</p>
+        <div class="grid2">
+          <div class="card carrier stack"><h3>AT&amp;T</h3><dl><div><dt>Lock to turn on</dt><dd>Wireless Account Lock. It blocks SIM changes and number transfers.</dd></div><div><dt>Where</dt><dd>myAT&amp;T app: Services, Mobile Security</dd></div><div><dt>Support line</dt><dd class="num">800-331-0500</dd></div></dl></div>
+          <div class="card carrier stack"><h3>Verizon</h3><dl><div><dt>Locks to turn on</dt><dd>SIM Protection for SIM changes, and Number Lock for transfers.</dd></div><div><dt>Where</dt><dd>My Verizon app: account security settings</dd></div><div><dt>Support line</dt><dd class="num">800-922-0204</dd></div></dl></div>
+          <div class="card carrier stack"><h3>T-Mobile</h3><dl><div><dt>Locks to turn on</dt><dd>SIM Protection for SIM changes, and Port-Out Protection for transfers.</dd></div><div><dt>Where</dt><dd>Account: Profile, Privacy and Notifications</dd></div><div><dt>Support line</dt><dd class="num">800-937-8997</dd></div></dl></div>
+          <div class="card carrier stack"><h3>Other carriers</h3><dl><div><dt>What to ask for</dt><dd>A SIM lock, and a port-out PIN or number lock.</dd></div><div><dt>Where</dt><dd>Account security settings, or call support</dd></div><div><dt>Support line</dt><dd>Printed on your bill</dd></div></dl></div>
+        </div>
+      </div>
+      <a class="next-up" href="#spyware"><span>Next: Pegasus and phone spyware</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </section>
+
+    <!-- ================= SPYWARE ================= -->
+    <section class="view" id="spyware" hidden>
+      <header>
+        <p class="tag">Pegasus and phone spyware</p>
+        <h1 tabindex="-1">When the phone itself is the target</h1>
+        <p class="lede">Pegasus is spyware built by NSO Group and sold to governments. Once it's on a phone it can read messages, including encrypted ones, and switch on the microphone, camera, and location. Some attacks are zero-click: the exploit arrives through a message or call to your number or Apple account, and you never tap anything.</p>
+      </header>
+      <div class="grid3">
+        <div class="card stack"><h3>Who it's aimed at</h3><p>Journalists, activists, lawyers, officials, executives, and the people close to them. Each deployment costs a government real money, so it isn't used for mass fraud. If that list doesn't describe you, SIM swaps, phishing, and stalkerware are far more likely, and the plan covers them.</p></div>
+        <div class="card stack"><h3>What you'd notice</h3><p>Usually nothing. Apple sends a threat notification by email and iMessage, and shows it at the top of account.apple.com, when it believes someone was individually targeted. Google sends its own government-backed attack warnings. Battery drain and heat are not reliable signs.</p></div>
+        <div class="card stack"><h3>Why your number matters</h3><p>Your phone number and Apple account are the delivery address. The fewer people and databases that hold your real number, the fewer ways there are to aim an exploit at you. The phone-number moves are your first layer here too.</p></div>
+      </div>
+      <div class="sec">
+        <h2>Defenses, strongest first</h2>
         <ol class="ranked">
           <li><span><strong>Update the day a patch lands.</strong> Turn on automatic updates. Spyware lives on flaws that haven't been patched yet.</span></li>
           <li><span><strong>Restart your phone at least once a week.</strong> Many implants don't survive a reboot. The NSA recommends the habit.</span></li>
@@ -490,10 +582,10 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
           <li><span><strong>Android: turn on Advanced Protection.</strong> Settings, Security &amp; privacy, Advanced Protection, on Android 16 or later.</span></li>
           <li><span><strong>Keep your real number private.</strong> Hand out a <a href="#task-d60-number">second number</a> in public and share a Signal username with new contacts.</span></li>
         </ol>
-        <p class="links"><a href="https://support.apple.com/en-us/105120" target="_blank" rel="noopener noreferrer">Apple: about Lockdown Mode</a><a href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple: threat notifications</a></p>
+        <div class="actions"><a class="btn btn-sm" href="https://support.apple.com/en-us/105120" target="_blank" rel="noopener noreferrer">Apple: Lockdown Mode<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple: threat notifications<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
       </div>
-      <div>
-        <h3>If you think you're targeted</h3>
+      <div class="sec">
+        <h2>If you think you're targeted</h2>
         <ul class="plain">
           <li><strong>Don't wipe the phone yet.</strong> Stop using it for anything sensitive and reach out from a different device. Investigators need the evidence.</li>
           <li><strong>Access Now Digital Security Helpline.</strong> Free, around the clock, for journalists, activists, and civil society. Apple points notified users here.</li>
@@ -501,97 +593,94 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
           <li><strong>iVerify.</strong> A paid app that scans for known indicators. A clean scan can't prove a phone is clean.</li>
           <li><strong>More likely: stalkerware.</strong> For most people, phone spyware means a tracking app installed by someone who had the phone in hand. The Coalition Against Stalkerware lists detection steps and support groups. Contact them from a device that person can't reach.</li>
         </ul>
-        <p class="links"><a href="https://www.accessnow.org/help/" target="_blank" rel="noopener noreferrer">Access Now helpline</a><a href="https://securitylab.amnesty.org/get-help/" target="_blank" rel="noopener noreferrer">Amnesty Security Lab</a><a href="https://docs.mvt.re/" target="_blank" rel="noopener noreferrer">MVT</a><a href="https://iverify.io/" target="_blank" rel="noopener noreferrer">iVerify</a><a href="https://stopstalkerware.org/" target="_blank" rel="noopener noreferrer">Coalition Against Stalkerware</a></p>
+        <div class="actions"><a class="btn btn-sm" href="https://www.accessnow.org/help/" target="_blank" rel="noopener noreferrer">Access Now helpline<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://securitylab.amnesty.org/get-help/" target="_blank" rel="noopener noreferrer">Amnesty Security Lab<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://docs.mvt.re/" target="_blank" rel="noopener noreferrer">MVT<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://iverify.io/" target="_blank" rel="noopener noreferrer">iVerify<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn btn-sm" href="https://stopstalkerware.org/" target="_blank" rel="noopener noreferrer">Coalition Against Stalkerware<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
       </div>
-    </div>
-  </div>
-</section>
+      <a class="next-up" href="#clear"><span>Next: clear your name after identity theft</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </section>
 
-<section class="block" id="clear">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">If your identity was used</p>
-      <h2>Clear your name</h2>
-      <p class="intro">Someone opened an account, filed a return, or posted as you. The law is on your side here, and the process is paperwork you can finish. Work these in order. <span class="mono" id="branch-count"></span></p>
-    </header>
-    <ul class="plays" id="branch"></ul>
-  </div>
-</section>
+    <!-- ================= CLEAR ================= -->
+    <section class="view" id="clear" hidden>
+      <header>
+        <p class="tag">If your identity was used</p>
+        <h1 tabindex="-1">Clear your name</h1>
+        <p class="lede">Someone opened an account, filed a return, or posted as you. The law is on your side here, and the process is paperwork you can finish. Work these in order.</p>
+        <p class="count" id="branch-count"></p>
+      </header>
+      <ul class="steps" id="branch"></ul>
+      <a class="next-up" href="#tools"><span>Next: see the full toolkit</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </section>
 
-<section class="block" id="map">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">The tool map</p>
-      <h2>Seven lines of defense, every tool a station</h2>
-      <p class="intro">This is your second brain for the toolkit. Each line is a job. Each station is a tool that does it, with what it costs and what it won't do. Select a station to read it. Mark the ones you use and the map shows where you have no coverage.</p>
-    </header>
-    <div class="toolbar">
-      <p id="stack-summary" aria-live="polite"></p>
-      <label for="free-only"><input type="checkbox" id="free-only"> Hide paid-only tools</label>
-    </div>
-    <div id="lines"></div>
-  </div>
-</section>
+    <!-- ================= TOOLS ================= -->
+    <section class="view" id="tools" hidden>
+      <header>
+        <p class="tag">The toolkit</p>
+        <h1 tabindex="-1">56 tools, sorted by the job they do</h1>
+        <p class="lede">This is your second brain for the toolkit. Every tool shows what it does, what it won't do, and what it costs. Mark the ones you use, and you'll see which jobs have no coverage yet.</p>
+      </header>
+      <div class="card coverage">
+        <p id="stack-summary" aria-live="polite"></p>
+        <div class="cov-chips" id="coverage"></div>
+      </div>
+      <div class="controls">
+        <div class="pills" id="cats" role="group" aria-label="Filter by job"></div>
+        <div class="control-row">
+          <label class="search" for="tool-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="tool-search" type="search" placeholder="Search tools" autocomplete="off" aria-label="Search tools"></label>
+          <label class="check" for="free-only"><input type="checkbox" id="free-only">Hide paid-only tools</label>
+        </div>
+      </div>
+      <div class="groups" id="groups"></div>
+      <p class="empty" id="tool-empty" hidden>No tools match. Clear the search or choose All.</p>
+    </section>
 
-<section class="block" id="log">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">Removal log</p>
-      <h2>Track every listing until it stays gone</h2>
-      <p class="intro">Record each site that exposes you, when you asked for removal, and when to look again. Listings return, so the re-check date lands 45 days after your request. Keep passwords and ID numbers out of this log.</p>
-    </header>
-    <form class="log-form" id="log-form">
-      <label for="log-site">Site<input id="log-site" name="site" required maxlength="80" autocomplete="off" placeholder="Site name"></label>
-      <label for="log-exposed">What's exposed<input id="log-exposed" name="exposed" maxlength="120" autocomplete="off" placeholder="Address, phone, relatives"></label>
-      <label for="log-date">Removal requested<input id="log-date" name="date" type="date"></label>
-      <label for="log-status">Status<select id="log-status" name="status"><option>Found</option><option selected>Requested</option><option>Removed</option><option>Came back</option></select></label>
-      <button class="btn primary" type="submit">Add to log</button>
-    </form>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>Site</th><th>What's exposed</th><th>Requested</th><th>Re-check</th><th>Status</th><th><span class="mono">Remove</span></th></tr></thead>
-        <tbody id="log-body"></tbody>
-      </table>
-    </div>
-    <div class="log-meta">
-      <p id="log-status-line" aria-live="polite"></p>
-      <button class="btn" type="button" id="log-copy">Copy log as text</button>
-    </div>
-    <textarea id="log-out" hidden readonly aria-label="Your removal log as text"></textarea>
-  </div>
-</section>
+    <!-- ================= LOG ================= -->
+    <section class="view" id="log" hidden>
+      <header>
+        <p class="tag">Removal log</p>
+        <h1 tabindex="-1">Track every listing until it stays gone</h1>
+        <p class="lede">Record each site that exposes you, when you asked for removal, and when to look again. Listings return, so the re-check date lands 45 days after your request. Keep passwords and ID numbers out of this log.</p>
+      </header>
+      <form class="card log-form" id="log-form">
+        <label for="log-site">Site<input id="log-site" name="site" required maxlength="80" autocomplete="off" placeholder="Site name"></label>
+        <label for="log-exposed">What's exposed<input id="log-exposed" name="exposed" maxlength="120" autocomplete="off" placeholder="Address, phone, relatives"></label>
+        <label for="log-date">Removal requested<input id="log-date" name="date" type="date"></label>
+        <label for="log-status">Status<select id="log-status" name="status"><option>Found</option><option selected>Requested</option><option>Removed</option><option>Came back</option></select></label>
+        <button class="btn btn-primary" type="submit">Add to log</button>
+      </form>
+      <ul class="entries" id="log-body"></ul>
+      <div class="log-meta">
+        <p id="log-status-line" aria-live="polite"></p>
+        <button class="btn" type="button" id="log-copy">Copy log as text</button>
+      </div>
+      <textarea id="log-out" hidden readonly aria-label="Your removal log as text"></textarea>
+    </section>
 
-<section class="block" id="answers">
-  <div class="wrap">
-    <header class="block-head">
-      <p class="kicker">Straight answers</p>
-      <h2>What people ask before they start</h2>
-    </header>
-    <div class="qa">
-      <div><h3>Is DuckDuckGo the answer?</h3><p>It's one layer. DuckDuckGo keeps your searches and browsing from being profiled, and its free Email Protection gives you aliases. It doesn't remove data that's already out, and it doesn't tell you about breaches. Its paid subscription adds a VPN and, for US subscribers on desktop, data-broker removal. Use it at Day 60 to stop new exposure. The earlier stops deal with what already leaked.</p></div>
-      <div><h3>Is Cloaked worth paying for?</h3><p>Cloaked bundles phone and email aliases, data-broker removal, and monitoring in one app. The bundle is the product. You can assemble the same coverage from Google Voice, a free alias service, and a budget removal service for less money and more setup. If you pick it, test the phone aliases on the accounts you care about before you rely on them.</p></div>
-      <div><h3>Should I worry about Pegasus?</h3><p>If you're a journalist, activist, official, or executive, yes, and Lockdown Mode is where you start. For everyone else it's the wrong fear. The attacks that empty accounts are SIM swaps, reused passwords, and phishing. Run those plays first.</p></div>
-      <div><h3>Do I need a paid identity-theft plan?</h3><p>The free steps do the preventing: freezes, the IRS IP PIN, and a second factor on your email. Paid plans add alerts, insurance, and a caseworker after something goes wrong. Check what your bank, employer, or insurer already gives you before you buy.</p></div>
-      <div><h3>Will a VPN protect me?</h3><p>From a nosy network, yes. A VPN hides your browsing from your internet provider and public Wi-Fi, and your IP address from the sites you visit. It does nothing about breaches, phishing, SIM swaps, or data brokers, which is where most identity theft starts.</p></div>
-      <div><h3>How much of this costs money?</h3><p>Almost none. Every play from Hour 1 through Week 1 has a free route. The paid options are conveniences: a removal service, a second-number app, a VPN, hardware keys. Start free, and pay only where your time is worth more than the fee.</p></div>
-      <div><h3>Can I erase myself completely?</h3><p>No. Public records refill broker databases, and a breach can't be recalled. The goal is to be expensive to target: no reused passwords, nothing unfrozen, little to find. Ninety days gets you there. The quarterly cadence keeps you there.</p></div>
-      <div><h3>Is this a penetration test?</h3><p>A penetration test is an authorized attack on systems you own, run under a written scope. This is the personal version: you assess your own exposure the way an attacker would, then close what you find. Check only accounts, numbers, and addresses that are yours, or that the owner asked you to check.</p></div>
-    </div>
-  </div>
-</section>
-</main>
+    <!-- ================= ANSWERS ================= -->
+    <section class="view" id="answers" hidden>
+      <header>
+        <p class="tag">Straight answers</p>
+        <h1 tabindex="-1">What people ask before they start</h1>
+      </header>
+      <div class="grid2">
+        <div class="card stack"><h3>Is DuckDuckGo the answer?</h3><p>It's one layer. DuckDuckGo keeps your searches and browsing from being profiled, and its free Email Protection gives you aliases. It doesn't remove data that's already out, and it doesn't tell you about breaches. Its paid subscription adds a VPN and, for US subscribers on desktop, data-broker removal. Use it at Day 60 to stop new exposure. The earlier stages deal with what already leaked.</p></div>
+        <div class="card stack"><h3>Is Cloaked worth paying for?</h3><p>Cloaked bundles phone and email aliases, data-broker removal, and monitoring in one app. The bundle is the product. You can assemble the same coverage from Google Voice, a free alias service, and a budget removal service for less money and more setup. If you pick it, test the phone aliases on the accounts you care about before you rely on them.</p></div>
+        <div class="card stack"><h3>Should I worry about Pegasus?</h3><p>If you're a journalist, activist, official, or executive, yes, and Lockdown Mode is where you start. For everyone else it's the wrong fear. The attacks that empty accounts are SIM swaps, reused passwords, and phishing. Take those steps first.</p></div>
+        <div class="card stack"><h3>Do I need a paid identity-theft plan?</h3><p>The free steps do the preventing: freezes, the IRS IP PIN, and a second factor on your email. Paid plans add alerts, insurance, and a caseworker after something goes wrong. Check what your bank, employer, or insurer already gives you before you buy.</p></div>
+        <div class="card stack"><h3>Will a VPN protect me?</h3><p>From a nosy network, yes. A VPN hides your browsing from your internet provider and public Wi-Fi, and your IP address from the sites you visit. It does nothing about breaches, phishing, SIM swaps, or data brokers, which is where most identity theft starts.</p></div>
+        <div class="card stack"><h3>How much of this costs money?</h3><p>Almost none. Every step from Hour 1 through Week 1 has a free route. The paid options are conveniences: a removal service, a second-number app, a VPN, hardware keys. Start free, and pay only where your time is worth more than the fee.</p></div>
+        <div class="card stack"><h3>Can I erase myself completely?</h3><p>No. Public records refill broker databases, and a breach can't be recalled. The goal is to be expensive to target: no reused passwords, nothing unfrozen, little to find. Ninety days gets you there. The quarterly cadence keeps you there.</p></div>
+        <div class="card stack"><h3>Does this page scan me?</h3><p>No. It never looks anyone up and it stores nothing outside your browser. It sends you to established breach services that do the scanning, and it walks you through searching public sources for your own details. Check only accounts, numbers, and addresses that are yours, or that the owner asked you to check.</p></div>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <p class="close">Your exposure is a to-do list. <em>Start with the next unchecked play.</em></p>
-    <div class="fine">
+    <footer class="foot">
+      <p class="close">Your exposure is a to-do list. Start with the next unchecked step.</p>
       <p>Built for US residents. Credit bureaus, the IRS, and the FTC have different counterparts elsewhere. Tools are listed as examples, with no sponsorship or affiliate links. Confirm current pricing and features before you buy. This is general guidance, and it doesn't replace a lawyer or a forensic examiner when the stakes call for one.</p>
-      <p>Sources for the facts that changed recently: <a href="https://support.google.com/websearch/answer/16767242" target="_blank" rel="noopener noreferrer">Google on retiring Dark Web Report</a>, <a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down" target="_blank" rel="noopener noreferrer">Mozilla on Monitor Plus</a>, <a href="https://privacy.ca.gov/drop/" target="_blank" rel="noopener noreferrer">California DROP</a>, <a href="https://innovation.consumerreports.org/new-report-data-defense-evaluating-people-search-site-removal-services/" target="_blank" rel="noopener noreferrer">Consumer Reports on removal services</a>, <a href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple on mercenary spyware</a>. Fraud-loss figure: FTC Consumer Sentinel data for 2025.</p>
-      <p>Your ticks, your stack, and your log are saved in this browser only. Clearing site data erases them.</p>
-    </div>
-    <button class="btn" type="button" id="reset">Reset my progress</button>
-  </div>
-</footer>
+      <p>Sources for the facts that changed recently: <a href="https://support.google.com/websearch/answer/16767242" target="_blank" rel="noopener noreferrer">Google on retiring Dark Web Report</a>, <a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down" target="_blank" rel="noopener noreferrer">Mozilla on Monitor Plus</a>, <a href="https://privacy.ca.gov/drop/" target="_blank" rel="noopener noreferrer">California DROP</a>, <a href="https://innovation.consumerreports.org/new-report-data-defense-evaluating-people-search-site-removal-services/" target="_blank" rel="noopener noreferrer">Consumer Reports on removal services</a>, <a href="https://support.apple.com/en-us/102174" target="_blank" rel="noopener noreferrer">Apple on mercenary spyware</a>. Fraud-loss figure: news coverage of FTC Consumer Sentinel data for 2025.</p>
+      <p>Your ticks, your tools, and your log are saved in this browser only. Clearing site data erases them.</p>
+      <button class="btn btn-sm" type="button" id="reset">Reset my progress</button>
+    </footer>
+  </div></main>
+</div>
 
 <script>
 (function () {
@@ -733,7 +822,7 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
     { id: 'd30-google', phase: 'd30', layer: 'erase', time: '15 min', cost: 'Free',
       title: 'Turn on Google\'s Results about you',
       why: 'Google watches for results that show your phone, address, or email and lets you request removal in a few taps.',
-      how: ['Open Results about you and enter the details to monitor.', 'Request removal for each result it finds.', 'This removes the result from Google only. The source page still exists, so do the next play too.'],
+      how: ['Open Results about you and enter the details to monitor.', 'Request removal for each result it finds.', 'This removes the result from Google only. The source page still exists, so do the next step too.'],
       links: [{ t: 'Results about you', u: 'https://goo.gle/resultsaboutyou' }] },
     { id: 'd30-brokers', phase: 'd30', layer: 'erase', time: '2 to 3 hours', cost: 'Free or paid',
       title: 'Opt out of people-search sites',
@@ -1052,181 +1141,222 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
   ];
 
   const COST = { free: 'Free', tier: 'Free tier', paid: 'Paid' };
-  const COST_LONG = { free: 'Free.', tier: 'Free to start, with paid upgrades.', paid: 'Paid.' };
 
   /* ---------------- helpers + state ---------------- */
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const byId = (list) => list.reduce((m, x) => { m[x.id] = x; return m; }, {});
-  const LAYER = byId(LAYERS), TOOL = byId(TOOLS), PHASE = byId(PHASES);
-  const PLAY = byId(PLAYS.concat(BRANCH));
+  const LAYER = byId(LAYERS), PHASE = byId(PHASES);
+  const STEP = byId(PLAYS.concat(BRANCH));
+  const LAYER_ICON = { detect: 'search', accounts: 'lock', phone: 'phone', money: 'card', erase: 'trash', private: 'eyeoff', recover: 'buoy' };
+  const icon = (n) => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+  const RING = 2 * Math.PI * 52;
 
-  const KEY = 'securitycheck.playbook.v1';
-  const state = { done: {}, skip: {}, stack: {}, log: [] };
+  const KEY = 'securitycheck.playbook.v2', OLD_KEY = 'securitycheck.playbook.v1';
+  const state = { done: {}, emergency: false, stack: {}, log: [] };
   function load() {
     try {
-      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      let s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s) {
+        const o = JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
+        if (o && typeof o === 'object') {
+          s = { done: o.done, stack: o.stack, log: o.log, emergency: PLAYS.some((p) => p.phase === 'h1' && o.done && o.done[p.id]) };
+        }
+      }
       if (s && typeof s === 'object') {
-        state.done = s.done || {}; state.skip = s.skip || {}; state.stack = s.stack || {};
+        state.done = s.done || {}; state.emergency = !!s.emergency; state.stack = s.stack || {};
         state.log = Array.isArray(s.log) ? s.log : [];
       }
     } catch (e) { /* storage unavailable: the page still works for this visit */ }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
 
-  /* ---------------- render: plan ---------------- */
-  function playHTML(p) {
+  /* ---------------- render: steps, plan, home ---------------- */
+  function stepHTML(p) {
     const L = p.layer ? LAYER[p.layer] : null;
     let chips = '';
-    if (p.urgent) chips += '<span class="chip urgent">Minutes matter</span>';
-    if (L) chips += '<span class="chip" data-layer="' + L.id + '"><i></i>' + esc(L.name) + '</span>';
-    chips += '<span class="chip">' + esc(p.time) + '</span><span class="chip">' + esc(p.cost) + '</span>';
+    if (p.urgent) chips += '<span class="chip chip-urgent">Do this first</span>';
+    chips += '<span class="chip">' + icon('clock') + esc(p.time) + '</span>';
+    chips += '<span class="chip' + (/^Free/.test(p.cost) ? ' chip-free' : '') + '">' + esc(p.cost) + '</span>';
+    if (L) chips += '<span class="chip">' + icon(LAYER_ICON[L.id]) + esc(L.name) + '</span>';
     const how = p.how.map((h) => '<li>' + esc(h) + '</li>').join('');
     const links = (p.links || []).map((l) => l.internal
-      ? '<a class="in" href="' + esc(l.u) + '">' + esc(l.t) + '</a>'
-      : '<a href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + esc(l.t) + '</a>').join('');
-    return '<li class="play" id="task-' + p.id + '">' +
-      '<input type="checkbox" id="cb-' + p.id + '" data-play="' + p.id + '">' +
-      '<div><label class="play-title" for="cb-' + p.id + '">' + esc(p.title) + '</label>' +
-      '<p class="play-why">' + esc(p.why) + '</p><div class="chips">' + chips + '</div>' +
+      ? '<a class="btn btn-sm" href="' + esc(l.u) + '">' + esc(l.t) + '</a>'
+      : '<a class="btn btn-sm" href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + esc(l.t) + icon('ext') + '</a>').join('');
+    return '<li class="step" id="task-' + p.id + '">' +
+      '<input type="checkbox" class="tick" id="cb-' + p.id + '" data-step="' + p.id + '">' +
+      '<div><label class="step-title" for="cb-' + p.id + '">' + esc(p.title) + '</label>' +
+      '<p class="step-why">' + esc(p.why) + '</p><div class="chips">' + chips + '</div>' +
       '<details class="how"><summary>How to do it</summary><ol>' + how + '</ol>' +
-      (links ? '<p class="links">' + links + '</p>' : '') + '</details></div></li>';
+      (links ? '<div class="links">' + links + '</div>' : '') + '</details></div></li>';
   }
 
-  function renderRoute() {
-    $('#route').innerHTML = PHASES.map((ph) =>
-      '<li class="stop" id="stop-' + ph.id + '"><a href="#t-' + ph.id + '"><span class="ring" aria-hidden="true"></span>' +
-      '<span class="code">' + esc(ph.code) + '</span><span class="label">' + esc(ph.label) + '</span>' +
-      '<span class="name">' + esc(ph.name) + '</span><span class="count" id="stopcount-' + ph.id + '"></span></a></li>').join('');
-  }
-
-  function renderPhases() {
-    $('#phases').innerHTML = PHASES.map((ph) => {
-      const plays = PLAYS.filter((p) => p.phase === ph.id).map(playHTML).join('');
-      const skip = ph.skippable ? '<button type="button" class="linkbtn" id="skip-' + ph.id + '" data-skip="' + ph.id + '"></button>' : '';
-      return '<section class="phase" id="t-' + ph.id + '" data-phase="' + ph.id + '">' +
-        '<div class="phase-head"><p class="phase-code">' + esc(ph.code) + '</p>' +
-        '<h3><span class="phase-label">' + esc(ph.label) + '</span><span class="phase-name">' + esc(ph.name) + '</span></h3>' +
-        '<p class="phase-outcome">' + esc(ph.outcome) + '</p>' +
-        '<p class="phase-count" id="count-' + ph.id + '"></p>' +
-        '<div class="phase-bar" aria-hidden="true"><span id="bar-' + ph.id + '"></span></div>' + skip + '</div>' +
-        '<div><p class="skipped-note" id="skipnote-' + ph.id + '" hidden>Skipped. If something changes, bring this stop back.</p>' +
-        '<ul class="plays" id="plays-' + ph.id + '">' + plays + '</ul></div></section>';
+  function renderPlan() {
+    $('#stepper').innerHTML = PHASES.map((ph) =>
+      '<a class="stage' + (ph.id === 'h1' ? ' emergency' : '') + '" id="stage-' + ph.id + '" href="#plan-' + ph.id + '">' +
+      '<span class="stage-label">' + esc(ph.label) + '</span><span class="stage-count" id="stagecount-' + ph.id + '"></span></a>').join('');
+    $('#phases').innerHTML = PHASES.map((ph, i) => {
+      const steps = PLAYS.filter((p) => p.phase === ph.id).map(stepHTML).join('');
+      const prev = PHASES[i - 1], next = PHASES[i + 1];
+      const gate = ph.id !== 'h1' ? '' :
+        '<div class="gate" id="gate-h1"><h3>These are emergency steps</h3>' +
+        '<p>Use them only if something is wrong right now: sign-in alerts you didn\'t cause, a phone with no service, or charges you didn\'t make. Otherwise go straight to Day 1.</p>' +
+        '<button type="button" class="btn btn-primary" data-emergency="on">Something is wrong. Show the steps.</button></div>';
+      const ungate = ph.id !== 'h1' ? '' :
+        '<button type="button" class="linkbtn" id="ungate-h1" data-emergency="off">Nothing is wrong right now. Hide these steps.</button>';
+      return '<section class="phase-panel" id="plan-' + ph.id + '" data-phase="' + ph.id + '" hidden>' +
+        '<div class="panel-head"><h2>' + esc(ph.label) + ': ' + esc(ph.name) + '</h2><p class="outcome">' + esc(ph.outcome) + '</p>' +
+        '<div class="bar" aria-hidden="true"><i id="bar-' + ph.id + '"></i></div><p class="count" id="count-' + ph.id + '"></p></div>' +
+        gate + '<ul class="steps" id="steps-' + ph.id + '">' + steps + '</ul>' + ungate +
+        '<div class="pager">' +
+        (prev ? '<a class="btn" href="#plan-' + prev.id + '">' + icon('left') + esc(prev.label) + '</a>' : '<span></span>') +
+        (next ? '<a class="btn btn-blue" href="#plan-' + next.id + '">Next: ' + esc(next.label) + icon('right') + '</a>'
+              : '<a class="btn btn-blue" href="#tools">See the toolkit' + icon('right') + '</a>') +
+        '</div></section>';
     }).join('');
-    $('#branch').innerHTML = BRANCH.map(playHTML).join('');
+    $('#branch').innerHTML = BRANCH.map(stepHTML).join('');
   }
 
-  function renderMirrors() {
+  function renderHome() {
+    $('#prows').innerHTML = PHASES.map((ph) =>
+      '<a class="prow" href="#plan-' + ph.id + '"><span>' + esc(ph.label) + '</span>' +
+      '<span class="prow-bar"><i id="prowbar-' + ph.id + '"></i></span><span class="prow-count" id="prowcount-' + ph.id + '"></span></a>').join('');
     $('#five-list').innerHTML = FIVE.map((f, i) =>
-      '<li><a href="#task-' + f.id + '" data-mirror="' + f.id + '"><span class="n">' + (i + 1) + ' of 5</span>' +
-      '<span class="t">' + esc(f.t) + '</span><span class="s">' + esc(f.s) + '</span><span class="state"></span></a></li>').join('');
+      '<li><a href="#task-' + f.id + '" data-mirror="' + f.id + '"><span class="n">' + (i + 1) + '</span>' +
+      '<span><span class="t">' + esc(f.t) + '</span><span class="s">' + esc(f.s) + '</span></span><span class="state"></span></a></li>').join('');
     $('#moves').innerHTML = MOVES.map((m, i) =>
-      '<li class="move" id="move-' + i + '"><span class="dot" aria-hidden="true"></span>' +
-      '<p class="move-n">Move ' + (i + 1) + ' · <span id="movecount-' + i + '"></span></p>' +
-      '<h3>' + esc(m.n) + '</h3><p>' + esc(m.s) + '</p><ul>' +
-      m.plays.map((id) => '<li><a href="#task-' + id + '" data-mirror="' + id + '">' + esc(PLAY[id].title) + '</a></li>').join('') +
+      '<li class="move" id="move-' + i + '"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(m.n) + '</h3><p>' + esc(m.s) + '</p></div><ul>' +
+      m.plays.map((id) => '<li><a href="#task-' + id + '" data-mirror="' + id + '">' + esc(STEP[id].title) + '</a></li>').join('') +
       '</ul></li>').join('');
+  }
+
+  function nextStep() {
+    const phases = PHASES.filter((ph) => ph.id !== 'h1' || state.emergency);
+    for (let i = 0; i < phases.length; i++) {
+      const s = PLAYS.find((p) => p.phase === phases[i].id && !state.done[p.id]);
+      if (s) return s;
+    }
+    return null;
+  }
+
+  function renderNext() {
+    const n = nextStep(), box = $('#next');
+    if (!n) {
+      box.innerHTML = '<p class="label">Your next step</p><h2>You\'ve worked through the plan.</h2>' +
+        '<p>Keep the cadence: alerts monthly, searches quarterly, credit reports every January.</p>' +
+        '<div class="actions"><a class="btn" href="#tools">Review your toolkit' + icon('right') + '</a></div>';
+      return;
+    }
+    box.innerHTML = '<p class="label">Your next step · ' + esc(PHASE[n.phase].label) + '</p><h2>' + esc(n.title) + '</h2><p>' + esc(n.why) + '</p>' +
+      '<div class="chips"><span class="chip">' + icon('clock') + esc(n.time) + '</span><span class="chip">' + esc(n.cost) + '</span></div>' +
+      '<div class="actions"><a class="btn btn-primary" href="#task-' + n.id + '">Show me how' + icon('right') + '</a>' +
+      '<button type="button" class="btn" data-done="' + n.id + '">' + icon('check') + 'Mark as done</button></div>';
   }
 
   function refresh() {
     let tDone = 0, tAll = 0;
     PHASES.forEach((ph) => {
       const list = PLAYS.filter((p) => p.phase === ph.id);
-      const d = list.filter((p) => state.done[p.id]).length, n = list.length, skipped = !!state.skip[ph.id];
-      const pct = skipped ? 0 : Math.round((d / n) * 100);
-      if (!skipped) { tDone += d; tAll += n; }
-      const stop = $('#stop-' + ph.id);
-      stop.style.setProperty('--p', pct);
-      stop.classList.toggle('done', !skipped && d === n);
-      stop.classList.toggle('skipped', skipped);
-      $('#stopcount-' + ph.id).textContent = skipped ? 'skipped' : d + '/' + n;
-      $('#count-' + ph.id).textContent = skipped ? 'Skipped' : d + ' of ' + n + ' plays done';
+      const d = list.filter((p) => state.done[p.id]).length, n = list.length;
+      const off = ph.id === 'h1' && !state.emergency, full = !off && d === n;
+      const pct = off ? 0 : Math.round((d / n) * 100);
+      if (!off) { tDone += d; tAll += n; }
+      const short = full ? 'Done' : off ? 'If needed' : d + ' of ' + n;
+      $('#stagecount-' + ph.id).textContent = short;
+      $('#stage-' + ph.id).classList.toggle('done', full);
+      $('#prowcount-' + ph.id).textContent = short;
+      $('#prowbar-' + ph.id).style.width = pct + '%';
       $('#bar-' + ph.id).style.width = pct + '%';
-      $('#plays-' + ph.id).hidden = skipped;
-      $('#skipnote-' + ph.id).hidden = !skipped;
-      const sb = $('#skip-' + ph.id);
-      if (sb) sb.textContent = skipped ? 'Bring this stop back' : 'Nothing is actively wrong. Skip this stop.';
+      $('#count-' + ph.id).textContent = off ? 'Hidden until you need them.' : d + ' of ' + n + ' steps done';
     });
-    $('#meter-text').textContent = tDone + ' of ' + tAll + ' plays';
-    $('#meter-fill').style.width = (tAll ? Math.round((tDone / tAll) * 100) : 0) + '%';
-    $$('[data-play]').forEach((cb) => {
-      const on = !!state.done[cb.dataset.play];
-      cb.checked = on;
-      cb.closest('.play').classList.toggle('done', on);
+    $('#gate-h1').hidden = state.emergency;
+    $('#steps-h1').hidden = !state.emergency;
+    $('#ungate-h1').hidden = !state.emergency;
+    const pct = tAll ? Math.round((tDone / tAll) * 100) : 0, text = tDone + ' of ' + tAll + ' steps done';
+    $('#mini-text').textContent = text; $('#mini-fill').style.width = pct + '%';
+    $('#ring-label').textContent = text; $('#ring-pct').textContent = pct + '%';
+    const rv = $('#ring-val');
+    rv.style.strokeDasharray = RING; rv.style.strokeDashoffset = RING * (1 - pct / 100);
+    rv.style.visibility = pct ? 'visible' : 'hidden';
+    $$('[data-step]').forEach((cb) => {
+      const on = !!state.done[cb.dataset.step];
+      cb.checked = on; cb.closest('.step').classList.toggle('done', on);
     });
     const bd = BRANCH.filter((p) => state.done[p.id]).length;
-    $('#branch-count').textContent = bd + ' of ' + BRANCH.length + ' done.';
+    $('#branch-count').textContent = bd + ' of ' + BRANCH.length + ' steps done';
     $$('[data-mirror]').forEach((el) => {
       const on = !!state.done[el.dataset.mirror];
       el.classList.toggle('done', on);
-      const st = $('.state', el);
-      if (st) st.textContent = on ? 'Done' : 'Open the play';
+      const st = $('.state', el); if (st) st.textContent = on ? 'Done' : 'Open';
     });
-    MOVES.forEach((m, i) => {
-      const d = m.plays.filter((id) => state.done[id]).length;
-      $('#movecount-' + i).textContent = d + '/' + m.plays.length + ' done';
-      $('#move-' + i).classList.toggle('done', d === m.plays.length);
-    });
+    MOVES.forEach((m, i) => $('#move-' + i).classList.toggle('done', m.plays.every((id) => state.done[id])));
+    renderNext();
   }
 
-  /* ---------------- render: map ---------------- */
-  let openId = null;
-  function renderMap() {
-    $('#lines').innerHTML = LAYERS.map((L) => {
-      const st = TOOLS.filter((t) => t.layer === L.id).map((t) =>
-        '<li class="station" id="st-' + t.id + '" data-cost="' + t.cost + '"><button type="button" data-tool="' + t.id + '" aria-expanded="false" aria-controls="detail-' + L.id + '">' +
-        '<span class="dot" aria-hidden="true"></span><span class="nm">' + esc(t.name) + '</span><span class="cost">' + COST[t.cost] + '</span></button></li>').join('');
-      return '<section class="line" id="line-' + L.id + '" data-layer="' + L.id + '"><div class="line-head">' +
-        '<span class="bullet" aria-hidden="true">' + L.code + '</span><h3 class="line-name">' + esc(L.name) + '</h3>' +
-        '<p class="line-blurb">' + esc(L.blurb) + '</p><p class="line-count" id="linecount-' + L.id + '"></p></div>' +
-        '<ul class="stations">' + st + '</ul><div class="detail" id="detail-' + L.id + '" hidden></div></section>';
-    }).join('');
-  }
-
+  /* ---------------- render: tools ---------------- */
+  let toolCat = 'all';
   function stepLabel(p) { return (p.phase ? PHASE[p.phase].label : 'Clear your name') + ': ' + p.title; }
 
-  function openTool(id) {
-    $$('.detail').forEach((d) => { d.hidden = true; d.innerHTML = ''; });
-    $$('.station button').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-    if (!id || openId === id) { openId = null; return; }
-    const t = TOOL[id]; openId = id;
-    const play = t.step ? PLAY[t.step] : null;
-    const d = $('#detail-' + t.layer);
-    d.innerHTML = '<h4>' + esc(t.name) + '</h4><dl>' +
-      '<dt>Does</dt><dd>' + esc(t.does) + '</dd>' +
-      '<dt>Won\'t</dt><dd>' + esc(t.limit) + '</dd>' +
-      '<dt>Cost</dt><dd>' + COST_LONG[t.cost] + '</dd>' +
-      (play ? '<dt>Used in</dt><dd><a href="#task-' + play.id + '">' + esc(stepLabel(play)) + '</a></dd>' : '') + '</dl>' +
-      '<div class="actions"><button type="button" class="btn" data-stack="' + t.id + '"></button>' +
-      (t.url ? '<a class="btn" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(t.name) + ' ↗</a>'
-             : '<a class="btn" href="#phone">See the carrier table</a>') + '</div>';
-    d.hidden = false;
-    $('[data-tool="' + id + '"]').setAttribute('aria-expanded', 'true');
-    refreshStack();
+  function toolHTML(t) {
+    const step = t.step ? STEP[t.step] : null;
+    return '<li class="tool" id="tool-' + t.id + '" data-cost="' + t.cost + '" data-text="' + esc((t.name + ' ' + t.does).toLowerCase()) + '">' +
+      '<div class="tool-top"><h3>' + esc(t.name) + '</h3><span class="badge badge-' + t.cost + '">' + COST[t.cost] + '</span></div>' +
+      '<p class="tool-does">' + esc(t.does) + '</p>' +
+      '<div class="tool-more"><p><strong>Won\'t</strong> ' + esc(t.limit.charAt(0).toLowerCase() + t.limit.slice(1)) + '</p>' +
+      (step ? '<p>Used in <a href="#task-' + step.id + '">' + esc(stepLabel(step)) + '</a></p>' : '') + '</div>' +
+      '<div class="actions"><button type="button" class="btn btn-sm" data-stack="' + t.id + '" aria-pressed="false">I use this</button>' +
+      (t.url ? '<a class="btn btn-sm" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(t.name) + '">Open' + icon('ext') + '</a>'
+             : '<a class="btn btn-sm" href="#phone">Carrier locks</a>') + '</div></li>';
+  }
+
+  function renderTools() {
+    $('#cats').innerHTML = '<button type="button" class="pill" data-cat="all" aria-pressed="true">All</button>' +
+      LAYERS.map((L) => '<button type="button" class="pill" data-cat="' + L.id + '" aria-pressed="false">' + icon(LAYER_ICON[L.id]) + esc(L.name) + '</button>').join('');
+    $('#groups').innerHTML = LAYERS.map((L) =>
+      '<section class="group" id="group-' + L.id + '"><div class="group-head"><span class="ic-wrap">' + icon(LAYER_ICON[L.id]) + '</span>' +
+      '<div><h2>' + esc(L.name) + '</h2><p>' + esc(L.blurb) + '</p></div><p class="group-count" id="groupcount-' + L.id + '"></p></div>' +
+      '<ul class="tool-grid">' + TOOLS.filter((t) => t.layer === L.id).map(toolHTML).join('') + '</ul></section>').join('');
+  }
+
+  function applyToolFilter() {
+    const q = $('#tool-search').value.trim().toLowerCase(), free = $('#free-only').checked;
+    let shown = 0;
+    LAYERS.forEach((L) => {
+      const g = $('#group-' + L.id); let n = 0;
+      $$('.tool', g).forEach((li) => {
+        const ok = (toolCat === 'all' || toolCat === L.id) && (!free || li.dataset.cost !== 'paid') && (!q || li.dataset.text.indexOf(q) >= 0);
+        li.hidden = !ok; if (ok) n++;
+      });
+      g.hidden = !n; shown += n;
+    });
+    $('#tool-empty').hidden = shown > 0;
   }
 
   function refreshStack() {
-    let total = 0; const gaps = []; const started = anyStack();
+    const started = TOOLS.some((t) => state.stack[t.id]);
+    let total = 0, cov = ''; const gaps = [];
     LAYERS.forEach((L) => {
       const mine = TOOLS.filter((t) => t.layer === L.id && state.stack[t.id]).length;
-      total += mine;
-      $('#linecount-' + L.id).textContent = mine ? mine + ' in your stack' : (started ? 'No coverage yet' : '');
-      $('#line-' + L.id).classList.toggle('gap', !mine && started);
-      if (!mine) gaps.push(L.name);
+      total += mine; if (!mine) gaps.push(L.name);
+      const gc = $('#groupcount-' + L.id);
+      gc.textContent = mine ? mine + ' in use' : (started ? 'None in use yet' : '');
+      gc.classList.toggle('on', !!mine);
+      cov += '<span class="cov' + (mine ? ' on' : started ? ' gap' : '') + '">' + icon(LAYER_ICON[L.id]) + esc(L.name) + (mine ? ' · ' + mine : '') + '</span>';
     });
-    TOOLS.forEach((t) => $('#st-' + t.id).classList.toggle('mine', !!state.stack[t.id]));
+    $('#coverage').innerHTML = started ? cov : '';
+    $('#coverage').hidden = !started;
+    TOOLS.forEach((t) => $('#tool-' + t.id).classList.toggle('mine', !!state.stack[t.id]));
     $$('[data-stack]').forEach((b) => {
       const on = !!state.stack[b.dataset.stack];
-      b.textContent = on ? 'In my stack. Remove.' : 'Add to my stack';
-      b.classList.toggle('primary', !on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = (on ? icon('check') : '') + 'I use this';
     });
     $('#stack-summary').textContent = !total
-      ? 'Mark the tools you already use. The map then shows which lines have no coverage.'
-      : 'Your stack: ' + total + (total === 1 ? ' tool' : ' tools') + ' across ' + (LAYERS.length - gaps.length) + ' of ' + LAYERS.length + ' lines. ' +
-        (gaps.length ? 'No coverage yet on: ' + gaps.join(', ') + '.' : 'Every line is covered.');
+      ? 'Mark the tools you already use. You\'ll see which of the seven jobs have no coverage yet.'
+      : 'You use ' + total + (total === 1 ? ' tool' : ' tools') + ', covering ' + (LAYERS.length - gaps.length) + ' of ' + LAYERS.length + ' jobs. ' +
+        (gaps.length ? 'Nothing yet for: ' + gaps.join(', ') + '.' : 'Every job is covered.');
   }
-  function anyStack() { return TOOLS.some((t) => state.stack[t.id]); }
 
   /* ---------------- render: log ---------------- */
   const pad = (n) => String(n).padStart(2, '0');
@@ -1236,51 +1366,45 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
   const fmt = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   const STATUSES = ['Found', 'Requested', 'Removed', 'Came back'];
   let lastDeleted = null;
-
-  function cell(text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   function renderLog() {
     const body = $('#log-body'); body.textContent = '';
-    const today = new Date(); const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const isExample = !state.log.length;
     const rows = isExample ? [
       { site: 'Example: a people-search site', exposed: 'Home address, phone, relatives', date: iso(shift(t0, -12)), status: 'Requested' },
       { site: 'Example: a marketing data broker', exposed: 'Old phone number, email', date: iso(shift(t0, -50)), status: 'Removed' }
     ] : state.log;
     rows.forEach((r, i) => {
-      const tr = document.createElement('tr'); if (isExample) tr.className = 'example';
+      const li = el('li', 'entry' + (isExample ? ' example' : ''));
+      const info = el('div', 'stack');
+      info.appendChild(el('p', 'entry-site', r.site));
+      if (r.exposed) info.appendChild(el('p', '', r.exposed));
       const req = parseISO(r.date);
-      tr.appendChild(cell(r.site)); tr.appendChild(cell(r.exposed || ''));
-      tr.appendChild(cell(req ? fmt(req) : ''));
-      const re = cell('');
       if (req) {
-        const due = shift(req, 45); const s = document.createElement('span');
-        s.textContent = fmt(due) + (due <= t0 && !isExample ? ' (due)' : '');
-        if (due <= t0 && !isExample) s.className = 'due';
-        re.appendChild(s);
+        const due = shift(req, 45), d = el('p', '', 'Requested ' + fmt(req) + ' · Re-check ' + fmt(due) + ' ');
+        if (!isExample && due <= t0) d.appendChild(el('span', 'due', 'Due now'));
+        info.appendChild(d);
       }
-      tr.appendChild(re);
-      const st = document.createElement('td');
-      if (isExample) { st.textContent = r.status; } else {
-        const sel = document.createElement('select'); sel.id = 'log-row-status-' + i; sel.dataset.logstatus = String(i);
+      li.appendChild(info);
+      const act = el('div', 'actions');
+      if (isExample) { act.appendChild(el('span', 'chip', r.status)); } else {
+        const sel = el('select'); sel.id = 'log-row-status-' + i; sel.dataset.logstatus = String(i);
         sel.setAttribute('aria-label', 'Status for ' + r.site);
-        STATUSES.forEach((x) => { const o = document.createElement('option'); o.textContent = x; if (x === r.status) o.selected = true; sel.appendChild(o); });
-        st.appendChild(sel);
+        STATUSES.forEach((x) => { const o = el('option', '', x); if (x === r.status) o.selected = true; sel.appendChild(o); });
+        act.appendChild(sel);
+        const b = el('button', 'btn btn-sm', 'Remove'); b.type = 'button'; b.dataset.logdel = String(i);
+        b.setAttribute('aria-label', 'Remove ' + r.site + ' from the log'); act.appendChild(b);
       }
-      tr.appendChild(st);
-      const del = document.createElement('td');
-      if (!isExample) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.dataset.logdel = String(i);
-        b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + r.site + ' from the log'); del.appendChild(b);
-      }
-      tr.appendChild(del); body.appendChild(tr);
+      li.appendChild(act); body.appendChild(li);
     });
     setLogLine(isExample ? 'Two examples are shown. They disappear when you add your first entry.'
       : state.log.length + (state.log.length === 1 ? ' entry' : ' entries') + ', saved in this browser.');
   }
   function setLogLine(text, undo) {
     const p = $('#log-status-line'); p.textContent = text + ' ';
-    if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn'; b.id = 'log-undo'; b.textContent = 'Undo'; p.appendChild(b); }
+    if (undo) { const b = el('button', 'linkbtn', 'Undo'); b.type = 'button'; b.id = 'log-undo'; p.appendChild(b); }
   }
   function logText() {
     return ['Site\tExposed\tRequested\tRe-check\tStatus'].concat(state.log.map((r) => {
@@ -1289,41 +1413,82 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
     })).join('\n');
   }
 
-  /* ---------------- events ---------------- */
-  function reveal(id) {
-    const el = id && document.getElementById(id); if (!el) return;
-    const ph = el.closest('.phase');
-    if (ph && state.skip[ph.dataset.phase]) {
-      delete state.skip[ph.dataset.phase]; save(); refresh();
-      requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  /* ---------------- views ---------------- */
+  let currentView = null, currentPhase = null;
+
+  function showView(id) {
+    $$('.view').forEach((v) => { v.hidden = v.id !== id; });
+    $$('.tabs a').forEach((a) => {
+      if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      else a.removeAttribute('aria-current');
+    });
+    currentView = id;
+  }
+
+  function selectPhase(id) {
+    currentPhase = id;
+    $$('.phase-panel').forEach((p) => { p.hidden = p.dataset.phase !== id; });
+    $$('.stage').forEach((s) => {
+      if (s.id === 'stage-' + id) { s.setAttribute('aria-current', 'step'); s.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      else s.removeAttribute('aria-current');
+    });
+  }
+
+  function flash(node) { node.classList.remove('flash'); void node.offsetWidth; node.classList.add('flash'); }
+
+  function go(id, focus) {
+    let target = id ? document.getElementById(id) : null;
+    if (!target || !target.closest('.view')) target = document.getElementById('home');
+    const view = target.closest('.view'), panel = target.closest('.phase-panel');
+    showView(view.id);
+    if (panel) {
+      if (panel.dataset.phase === 'h1' && target !== panel && !state.emergency) { state.emergency = true; save(); refresh(); }
+      selectPhase(panel.dataset.phase);
+    } else if (view.id === 'plan') {
+      const n = nextStep();
+      selectPhase(currentPhase || (n ? n.phase : 'd1'));
     }
-    if (el.classList.contains('play')) {
-      const det = $('details', el); if (det) det.open = true;
-      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    if (target === view || target === panel) {
+      window.scrollTo(0, 0);
+      if (focus) { const h = $('h1', view); if (h) h.focus({ preventScroll: true }); }
+    } else {
+      if (target.classList.contains('step')) { const d = $('details', target); if (d) d.open = true; flash(target); }
+      target.scrollIntoView({ block: 'start' });
     }
   }
 
+  /* ---------------- events ---------------- */
   document.addEventListener('change', (e) => {
     const t = e.target;
-    if (t.matches('[data-play]')) {
-      if (t.checked) state.done[t.dataset.play] = true; else delete state.done[t.dataset.play];
+    if (t.matches('[data-step]')) {
+      if (t.checked) state.done[t.dataset.step] = true; else delete state.done[t.dataset.step];
       save(); refresh();
     } else if (t.id === 'free-only') {
-      $('#lines').classList.toggle('free-only', t.checked);
+      applyToolFilter();
     } else if (t.matches('[data-logstatus]')) {
       const r = state.log[Number(t.dataset.logstatus)]; if (r) { r.status = t.value; save(); }
     }
   });
 
+  document.addEventListener('input', (e) => { if (e.target.id === 'tool-search') applyToolFilter(); });
+
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (a) { const id = a.getAttribute('href').slice(1); setTimeout(() => reveal(id), 0); return; }
+    if (a) {
+      if (a.dataset.emergency === 'on' && !state.emergency) { state.emergency = true; save(); refresh(); }
+      const id = a.getAttribute('href').slice(1);
+      if (location.hash.slice(1) === id) { e.preventDefault(); go(id, true); }
+      return;
+    }
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.skip) {
-      if (state.skip[b.dataset.skip]) delete state.skip[b.dataset.skip]; else state.skip[b.dataset.skip] = true;
-      save(); refresh();
-    } else if (b.dataset.tool) {
-      openTool(b.dataset.tool);
+    if (b.dataset.emergency) {
+      state.emergency = b.dataset.emergency === 'on'; save(); refresh();
+    } else if (b.dataset.done) {
+      state.done[b.dataset.done] = true; save(); refresh();
+    } else if (b.dataset.cat) {
+      toolCat = b.dataset.cat;
+      $$('#cats .pill').forEach((p) => p.setAttribute('aria-pressed', p === b ? 'true' : 'false'));
+      applyToolFilter();
     } else if (b.dataset.stack) {
       if (state.stack[b.dataset.stack]) delete state.stack[b.dataset.stack]; else state.stack[b.dataset.stack] = true;
       save(); refreshStack();
@@ -1334,17 +1499,17 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
       if (lastDeleted) { state.log.splice(lastDeleted.i, 0, lastDeleted.row); lastDeleted = null; save(); renderLog(); }
     } else if (b.id === 'log-copy') {
       if (!state.log.length) { setLogLine('Nothing to copy yet. Add your first entry above.'); return; }
-      const text = logText(); const out = $('#log-out');
+      const text = logText(), out = $('#log-out');
       const fallback = () => { out.value = text; out.hidden = false; out.focus(); out.select(); setLogLine('Copy didn\'t go through. The log is selected below, so press copy.'); };
       try { navigator.clipboard.writeText(text).then(() => setLogLine('Copied. Paste it into a note or spreadsheet.'), fallback); } catch (err) { fallback(); }
     } else if (b.id === 'reset') {
       if (b.dataset.armed) {
-        state.done = {}; state.skip = {}; state.stack = {}; state.log = []; save();
+        state.done = {}; state.emergency = false; state.stack = {}; state.log = []; save();
         delete b.dataset.armed; b.textContent = 'Progress cleared';
-        openId = null; openTool(null); refresh(); refreshStack(); renderLog();
+        refresh(); refreshStack(); renderLog();
         setTimeout(() => { b.textContent = 'Reset my progress'; }, 2500);
       } else {
-        b.dataset.armed = '1'; b.textContent = 'Confirm: erase my ticks, stack, and log';
+        b.dataset.armed = '1'; b.textContent = 'Confirm: erase my ticks, tools, and log';
         setTimeout(() => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'Reset my progress'; } }, 6000);
       }
     }
@@ -1357,18 +1522,15 @@ noscript p{padding:1rem;border:1.5px solid var(--urgent);border-radius:var(--r);
     save(); $('#log-site').value = ''; $('#log-exposed').value = ''; renderLog(); $('#log-site').focus();
   });
 
-  window.addEventListener('hashchange', () => reveal(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => go(location.hash.slice(1), true));
 
   /* ---------------- boot ---------------- */
   load();
-  renderRoute(); renderPhases(); renderMirrors(); renderMap();
-  refresh(); refreshStack();
+  renderPlan(); renderHome(); renderTools();
+  refresh(); refreshStack(); applyToolFilter();
   $('#log-date').value = iso(new Date());
   renderLog();
-  if (location.hash) {
-    const id = location.hash.slice(1);
-    requestAnimationFrame(() => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); reveal(id); } });
-  }
+  go(location.hash.slice(1), false);
 })();
 </script>
 </body>
